@@ -1,4 +1,6 @@
 # Sweet Escape item indexing and editorial plan
+- [x] 2026-12-01 PM: Why Are Black Walnuts So Hard to Crack? A shell structure and dessert-preparation story, not a product comparison.
+- Item coverage ledger: existing `black-walnut` (/scoops/black-walnut/) linked from /blog/why-black-walnuts-are-hard-to-crack.html. Milk and walnuts; shared equipment with peanuts, other tree nuts, wheat, soy and eggs. Current-label and cross-contact cautions retained. No formula, cultivar, origin, availability or stock claims and no item data change. See research/black-walnut-shell-sources.md.
 - [x] 2026-12-01 AM: What Is Creamed Honey, and Why Is It Smooth? Ingredient process and frozen-dessert application, not a menu comparison.
 - Item coverage ledger: existing `cherry-chocolate-chip-almonds` (/gelato/cherry-chocolate-chip-almonds/) linked from /blog/why-creamed-honey-is-smooth.html. Honey-roasted almonds only; milk and almond, possible soy in chocolate components, no complete published numeric nutrition, and current-label and cross-contact cautions. No local creamed honey, ingredient inference, product edit, or stock claim. See research/creamed-honey-sources.md.
 - [x] 2026-11-30 PM: Why Does a Pineapple Have So Many Eyes? A new fruit anatomy story, not a new product page, label comparison or stock report.
