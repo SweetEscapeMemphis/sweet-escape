@@ -220,6 +220,7 @@
         </div>
         <h3><a class="product-name-link" href="/scoops/${encodeURIComponent(flavor.id)}/">${escapeHTML(flavor.name)}</a></h3>
         ${nutritionGrid}
+        ${flavor.archiveLabelUnverified ? `<p class="source-line">Ask us to check the current container label for nutrition and allergen information before ordering.</p>` : ""}
         <div class="allergen-layout">
           <div class="allergen-box">
             <strong>Contains</strong>

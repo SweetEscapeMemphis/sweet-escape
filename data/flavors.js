@@ -313,7 +313,8 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "blueberry-burst",
-      "pdfPage": 72,
+      "pdfPage": null,
+      "archiveLabelUnverified": true,
       "name": "Blueberry Burst",
       "sourceName": "Blueberry Burst",
       "category": "Ice Cream",
@@ -506,7 +507,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "chocolate",
-      "pdfPage": 13,
+      "pdfPage": 16,
       "name": "Chocolate",
       "sourceName": "Chocolate",
       "category": "Ice Cream",
@@ -582,7 +583,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "chocolate-covered-strawberry",
-      "pdfPage": 15,
+      "pdfPage": 13,
       "name": "Chocolate Covered Strawberry",
       "sourceName": "Chocolate Covered Strawberry",
       "category": "Ice Cream",
@@ -620,7 +621,8 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "chocolate-malt",
-      "pdfPage": 16,
+      "pdfPage": null,
+      "archiveLabelUnverified": true,
       "name": "Chocolate Malt",
       "sourceName": "Chocolate Malt",
       "category": "Ice Cream",
@@ -696,7 +698,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "cool-mint-cookie",
-      "pdfPage": 18,
+      "pdfPage": 19,
       "name": "Cool Mint Cookie",
       "sourceName": "Cool Mint Cookie",
       "category": "Ice Cream",
@@ -734,7 +736,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "cotton-candy-twist",
-      "pdfPage": 19,
+      "pdfPage": 20,
       "name": "Cotton Candy Twist",
       "sourceName": "Cotton Candy Twist",
       "category": "Ice Cream",
@@ -772,7 +774,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "cow-tippin",
-      "pdfPage": 20,
+      "pdfPage": 21,
       "name": "Cow Tippin'",
       "sourceName": "Cow Tippin'",
       "category": "Ice Cream",
@@ -810,7 +812,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "dutch-cookie",
-      "pdfPage": 21,
+      "pdfPage": 22,
       "name": "Dutch Cookie",
       "sourceName": "Dutch Cookie",
       "category": "Ice Cream",
@@ -848,7 +850,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "eskimo-kisses",
-      "pdfPage": 22,
+      "pdfPage": 23,
       "name": "Eskimo Kisses",
       "sourceName": "Eskimo Kisses",
       "category": "Ice Cream",
@@ -887,7 +889,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "french-vanilla",
-      "pdfPage": 23,
+      "pdfPage": 24,
       "name": "French Vanilla",
       "sourceName": "French Vanilla",
       "category": "Ice Cream",
@@ -925,7 +927,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "gold-rush",
-      "pdfPage": 24,
+      "pdfPage": 25,
       "name": "Gold Rush",
       "sourceName": "Gold Rush",
       "category": "Ice Cream",
@@ -963,7 +965,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "key-lime-pie",
-      "pdfPage": 25,
+      "pdfPage": 26,
       "name": "Key Lime Pie",
       "sourceName": "Key Lime Pie",
       "category": "Ice Cream",
@@ -1001,7 +1003,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "lemon-cheesecake-bar",
-      "pdfPage": 26,
+      "pdfPage": 27,
       "name": "Lemon Cheesecake Bar",
       "sourceName": "Lemon Cheesecake Bar",
       "category": "Ice Cream",
@@ -1039,7 +1041,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "mackinac-island-fudge",
-      "pdfPage": 27,
+      "pdfPage": 28,
       "name": "Mackinac Island Fudge",
       "sourceName": "Mackinac Island Fudge",
       "category": "Ice Cream",
@@ -1077,7 +1079,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "majestic-milky-way",
-      "pdfPage": 28,
+      "pdfPage": 29,
       "name": "Majestic Milky Way",
       "sourceName": "Majestic Milky Way",
       "category": "Ice Cream",
@@ -1115,7 +1117,8 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "marion-blackberry",
-      "pdfPage": 29,
+      "pdfPage": null,
+      "archiveLabelUnverified": true,
       "name": "Marion Blackberry",
       "sourceName": "Marion Blackberry",
       "category": "Ice Cream",
@@ -1153,7 +1156,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "michigan-pot-hole",
-      "pdfPage": 30,
+      "pdfPage": 31,
       "name": "Michigan Pot Hole",
       "sourceName": "Michigan Pot Hole",
       "category": "Ice Cream",
@@ -1191,7 +1194,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "mint-chip",
-      "pdfPage": 31,
+      "pdfPage": 32,
       "name": "Mint Chip",
       "sourceName": "Mint Chip",
       "category": "Ice Cream",
@@ -1268,7 +1271,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "moose-tracks",
-      "pdfPage": 33,
+      "pdfPage": 34,
       "name": "Moose Tracks",
       "sourceName": "Moose Tracks",
       "category": "Ice Cream",
@@ -1306,7 +1309,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "butter-pecan-no-sugar-added",
-      "pdfPage": 34,
+      "pdfPage": 35,
       "name": "Butter Pecan - No Sugar Added",
       "sourceName": "NSA Butter Pecan",
       "category": "No Sugar Added",
@@ -1345,7 +1348,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "chocolate-moose-tracks-no-sugar-added",
-      "pdfPage": 35,
+      "pdfPage": 36,
       "name": "Chocolate Moose Tracks - No Sugar Added",
       "sourceName": "NSA Choc Moose Tracks",
       "category": "No Sugar Added",
@@ -1383,7 +1386,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "country-apple-no-sugar-added",
-      "pdfPage": 36,
+      "pdfPage": 37,
       "name": "Country Apple - No Sugar Added",
       "sourceName": "NSA Country Apple",
       "category": "No Sugar Added",
@@ -1421,7 +1424,8 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "o-o-cheesecake",
-      "pdfPage": 37,
+      "pdfPage": null,
+      "archiveLabelUnverified": true,
       "name": "O-O-Cheesecake",
       "sourceName": "O-O-Cheesecake",
       "category": "Ice Cream",
@@ -1573,7 +1577,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "peanut-butter-cup",
-      "pdfPage": 41,
+      "pdfPage": 15,
       "name": "Peanut Butter Cup",
       "sourceName": "Peanut Butter Cup",
       "category": "Ice Cream",
@@ -1611,7 +1615,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "pistachio-almond",
-      "pdfPage": 42,
+      "pdfPage": 41,
       "name": "Pistachio Almond",
       "sourceName": "Pistachio Almond",
       "category": "Ice Cream",
@@ -1650,7 +1654,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "play-dough",
-      "pdfPage": 43,
+      "pdfPage": 42,
       "name": "Play Dough",
       "sourceName": "Play Dough",
       "category": "Ice Cream",
@@ -1688,7 +1692,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "praline-pecan",
-      "pdfPage": 44,
+      "pdfPage": 43,
       "name": "Praline Pecan",
       "sourceName": "Praline Pecan",
       "category": "Ice Cream",
@@ -1727,7 +1731,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "puppy-chow",
-      "pdfPage": 45,
+      "pdfPage": 44,
       "name": "Puppy Chow",
       "sourceName": "Puppy Chow",
       "category": "Ice Cream",
@@ -1765,7 +1769,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "raspberry-chip-cheesecake",
-      "pdfPage": 46,
+      "pdfPage": 45,
       "name": "Raspberry Chip Cheesecake",
       "sourceName": "Raspberry Chip Cheesecake",
       "category": "Ice Cream",
@@ -1803,7 +1807,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "razpberry-rendezvous",
-      "pdfPage": 47,
+      "pdfPage": 46,
       "name": "Razpberry Rendezvous",
       "sourceName": "Razpberry Rendezvous",
       "category": "Ice Cream",
@@ -1841,7 +1845,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "rush-hour",
-      "pdfPage": 48,
+      "pdfPage": 47,
       "name": "Rush Hour",
       "sourceName": "Rush Hour",
       "category": "Ice Cream",
@@ -1879,7 +1883,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "salty-jack",
-      "pdfPage": 49,
+      "pdfPage": 48,
       "name": "Salty Jack",
       "sourceName": "Salty Jack",
       "category": "Ice Cream",
@@ -1917,7 +1921,8 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "sea-turtle",
-      "pdfPage": 50,
+      "pdfPage": null,
+      "archiveLabelUnverified": true,
       "name": "Sea Turtle",
       "sourceName": "Sea Turtle",
       "category": "Ice Cream",
@@ -1955,7 +1960,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "rainbow-sherbet",
-      "pdfPage": 51,
+      "pdfPage": 50,
       "name": "Rainbow Sherbet",
       "sourceName": "Sherbet-Rainbow",
       "category": "Sherbet",
@@ -1993,7 +1998,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "orange-sherbet",
-      "pdfPage": 52,
+      "pdfPage": 49,
       "name": "Orange Sherbet",
       "sourceName": "Sherbet-Orange",
       "category": "Sherbet",
@@ -2031,7 +2036,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "signature-vanilla",
-      "pdfPage": 53,
+      "pdfPage": 51,
       "name": "Signature Vanilla",
       "sourceName": "Signature Vanilla",
       "category": "Ice Cream",
@@ -2069,7 +2074,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "black-raspberry-pomegranate-sorbet",
-      "pdfPage": 54,
+      "pdfPage": 52,
       "name": "Black Raspberry Pomegranate Sorbet",
       "sourceName": "Sorbet-Black Raspberry Pomegranate",
       "category": "Sorbet",
@@ -2106,7 +2111,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "lemon-sorbet",
-      "pdfPage": 55,
+      "pdfPage": 53,
       "name": "Lemon Sorbet",
       "sourceName": "Sorbet-Lemon",
       "category": "Sorbet",
@@ -2143,7 +2148,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "raspberry-sorbet",
-      "pdfPage": 56,
+      "pdfPage": 54,
       "name": "Raspberry Sorbet",
       "sourceName": "Sorbet-Raspberry",
       "category": "Sorbet",
@@ -2180,7 +2185,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "sicilian-orange-sorbet",
-      "pdfPage": 57,
+      "pdfPage": 55,
       "name": "Sicilian Orange Sorbet",
       "sourceName": "Sorbet-Sicilian Orange",
       "category": "Sorbet",
@@ -2217,7 +2222,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "spumoni",
-      "pdfPage": 58,
+      "pdfPage": 56,
       "name": "Spumoni",
       "sourceName": "Spumoni",
       "category": "Ice Cream",
@@ -2256,7 +2261,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "strawberry",
-      "pdfPage": 59,
+      "pdfPage": 58,
       "name": "Strawberry",
       "sourceName": "Strawberry",
       "category": "Ice Cream",
@@ -2294,7 +2299,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "strawberry-cheesecake",
-      "pdfPage": 60,
+      "pdfPage": 57,
       "name": "Strawberry Cheesecake",
       "sourceName": "Strawberry Cheesecake",
       "category": "Ice Cream",
@@ -2332,7 +2337,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "superman",
-      "pdfPage": 61,
+      "pdfPage": 59,
       "name": "Superman",
       "sourceName": "Superman",
       "category": "Ice Cream",
@@ -2409,7 +2414,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "traffic-cone-blues",
-      "pdfPage": 63,
+      "pdfPage": 61,
       "name": "Traffic Cone Blues",
       "sourceName": "Traffic Cone Blues",
       "category": "Ice Cream",
@@ -2447,7 +2452,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "ultimate-peanut-butter-brownie",
-      "pdfPage": 64,
+      "pdfPage": 62,
       "name": "Ultimate Peanut Butter Brownie",
       "sourceName": "Ultimate Peanut Butter Brownie",
       "category": "Ice Cream",
@@ -2485,7 +2490,8 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "unicorn-stars",
-      "pdfPage": 65,
+      "pdfPage": null,
+      "archiveLabelUnverified": true,
       "name": "Unicorn Stars",
       "sourceName": "Unicorn Stars",
       "category": "Ice Cream",
@@ -2523,7 +2529,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "vanilla",
-      "pdfPage": 66,
+      "pdfPage": 64,
       "name": "Vanilla",
       "sourceName": "Vanilla",
       "category": "Ice Cream",
@@ -2561,7 +2567,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "vanilla-bean",
-      "pdfPage": 67,
+      "pdfPage": 63,
       "name": "Vanilla Bean",
       "sourceName": "Vanilla Bean",
       "category": "Ice Cream",
@@ -2599,7 +2605,8 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "yellow-cake-batter",
-      "pdfPage": 68,
+      "pdfPage": null,
+      "archiveLabelUnverified": true,
       "name": "Yellow Cake Batter",
       "sourceName": "Yellow Cake Batter",
       "category": "Ice Cream",
@@ -2637,7 +2644,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "black-cherry-yogurt",
-      "pdfPage": 69,
+      "pdfPage": 65,
       "name": "Black Cherry Yogurt",
       "sourceName": "Yogurt-Black Cherry",
       "category": "Yogurt",
@@ -2675,7 +2682,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "black-raspberry-chip-yogurt",
-      "pdfPage": 70,
+      "pdfPage": 66,
       "name": "Black Raspberry Chip Yogurt",
       "sourceName": "Yogurt-Black Raspberry Chip",
       "category": "Yogurt",
@@ -2713,7 +2720,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "vanilla-yogurt",
-      "pdfPage": 71,
+      "pdfPage": 67,
       "name": "Vanilla Yogurt",
       "sourceName": "Yogurt-Vanilla",
       "category": "Yogurt",
@@ -3143,7 +3150,7 @@ window.SWEET_ESCAPE_FLAVORS = {
 
     "allergens": {
       "contains": "MILK",
-      "equipment": "Made in a facility that processes",
+      "equipment": "Ask us to check the current container label for cross-contact information before ordering.",
       "containsFlags": [
         "Milk"
       ],
