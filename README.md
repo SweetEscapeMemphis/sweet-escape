@@ -69,6 +69,9 @@ printer routing, and completed delivery still require a real operational test.
 Customers can request a one-time email for any listed product, then confirm the
 request by email. Signed-in customers can use their Google account email directly.
 The Apps Script validates their Firebase sign-in before choosing the recipient.
+The account page shows open requests and a dated history of restock emails sent
+to the verified address. Delivery history starts with the version that first
+records it. Closed requests without a sent email do not appear in the history.
 Signups and email confirmation pages stay on the Sweet Escape website. They use
 public Apps Script requests without Google browser cookies.
 An alert requested for an item already on the live menu waits
@@ -82,10 +85,11 @@ those items on the live stock page for the first time.
 The service runs in the shop's Google Apps Script account. The source is
 `restock/Code.gs`. Deploy it as a Web app that executes as the owner with access
 set to Anyone, then run `installStockTrigger` once as the owner. Set the deployment's
-`/exec` URL in `restock-alerts.js`. The `/exec?action=health` endpoint reports the
+`/exec` URL in `restock-client.js`. The `/exec?action=health` endpoint reports the
 published stock timestamp. Google’s sending quota applies and confirmation
 emails are capped at 40 in a rolling day to leave capacity for restock alerts.
-Subscriptions are stored in Script Properties. Keep the script project private.
+Open subscriptions and compact delivery records are stored in Script Properties.
+Monitor the project’s storage quota as history grows. Keep the script project private.
 
 Run `node scripts/generate-item-pages.mjs` after adding an item. The generator
 also updates the public list of items eligible for alerts in

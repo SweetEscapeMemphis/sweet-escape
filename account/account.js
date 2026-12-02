@@ -1,4 +1,5 @@
 import { getAccountAuth } from "./firebase-auth.js?v=1";
+import { submitRestock } from "../restock-client.js?v=1";
 
 const signedOut = document.querySelector("#account-signed-out");
 const profile = document.querySelector("#account-profile");
@@ -8,6 +9,58 @@ const email = document.querySelector("#account-email");
 const status = document.querySelector("#account-status");
 const signInButton = document.querySelector("#account-sign-in");
 const signOutButton = document.querySelector("#account-sign-out");
+
+const alertStatus = document.querySelector("#account-alerts-status");
+const alertList = document.querySelector("#account-alerts-list");
+const alertRetry = document.querySelector("#account-alerts-retry");
+const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "medium" });
+const alertLabels = {
+  sent: "Email sent",
+  waiting: "Waiting for stock",
+  pending: "Confirm by email",
+};
+let alertLoad = 0;
+
+async function showAlerts(user) {
+  const load = ++alertLoad;
+  alertList.replaceChildren();
+  alertList.hidden = true;
+  alertRetry.hidden = true;
+  alertStatus.textContent = user ? "Loading your stock alerts…" : "";
+  if (!user) return;
+
+  try {
+    const idToken = await user.getIdToken();
+    const result = await submitRestock({ action: "account-history", idToken });
+    if (load !== alertLoad) return;
+    if (!result.ok || !Array.isArray(result.alerts)) {
+      throw new Error("Stock alert history unavailable");
+    }
+
+    for (const alert of result.alerts) {
+      const entry = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = `/${alert.item}/`;
+      link.textContent = alert.name;
+      const details = document.createElement("span");
+      const when = document.createElement("time");
+      const date = new Date(alert.date);
+      when.dateTime = date.toISOString();
+      when.textContent = dateFormat.format(date);
+      details.append(`${alertLabels[alert.status]} · `, when);
+      entry.append(link, details);
+      alertList.append(entry);
+    }
+
+    alertList.hidden = !result.alerts.length;
+    alertStatus.textContent = result.alerts.length ? "" : "You don’t have any stock alerts yet.";
+  } catch {
+    if (load !== alertLoad) return;
+    alertList.replaceChildren();
+    alertStatus.textContent = "Your stock alerts couldn’t load. Please try again.";
+    alertRetry.hidden = false;
+  }
+}
 
 try {
   const { auth, firebaseAuth } = await getAccountAuth();
@@ -22,6 +75,7 @@ try {
     name.textContent = user?.displayName ?? "";
     email.textContent = user?.email ?? "";
     status.textContent = "";
+    void showAlerts(user);
     if (focusAfterChange) {
       focusAfterChange = false;
       if (user) signOutButton.focus();
@@ -31,6 +85,8 @@ try {
       }
     }
   });
+
+  alertRetry.addEventListener("click", () => void showAlerts(auth.currentUser));
 
   signInButton.addEventListener("click", async () => {
     signInButton.disabled = true;

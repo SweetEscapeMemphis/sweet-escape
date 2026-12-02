@@ -1,5 +1,6 @@
 const SHOP = 'https://www.sweetescapememphis.com';
 const SIGNUP_PREFIX = 'alert:';
+const HISTORY_PREFIX = 'sent:';
 const DAY = 86400000;
 const FIREBASE_PROJECT = 'sweet-escape-accounts';
 const FIREBASE_WEB_KEY = 'AIzaSyCMXuKwPc4TyeAwG4rRuwmvDw8A0_Xep5I';
@@ -13,6 +14,7 @@ function checkPublishedStock() {
     for (const [key, value] of Object.entries(store.getProperties())) {
       if (!key.startsWith(SIGNUP_PREFIX)) continue;
       const signup = JSON.parse(value);
+      if (signup.sentAt) continue;
       if (now >= signup.expires || !catalog[signup.item]) {
         store.deleteProperty(key);
         continue;
@@ -35,7 +37,10 @@ function checkPublishedStock() {
         continue;
       }
       quota--;
-      store.deleteProperty(key);
+      store.setProperty(key, JSON.stringify({
+        receiptId: Utilities.getUuid(), emailHash: digest_(signup.email),
+        item: signup.item, name: catalog[signup.item], sentAt: Date.now(),
+      }));
     }
   });
 }
@@ -78,10 +83,10 @@ function doPost(event) {
 function processResponse_(params) {
   const { action, item, website, idToken, token, format } = params;
   if (action === 'signup') return signUp_(params);
-  if (action === 'account-signup') {
+  if (action === 'account-signup' || action === 'account-history') {
     const email = accountEmail_(idToken);
     if (!email) return { ...reply_('Sign in again', 'Open your Sweet Escape account to sign in again, then request the alert.'), signIn: true };
-    return signUp_({ item, website, email, format });
+    return action === 'account-history' ? accountHistory_(email) : signUp_({ item, website, email, format });
   }
   const expired = reply_('This link has expired', 'Open the catalog to request a new stock alert.');
   if (!['confirm', 'cancel'].includes(action) || !validToken_(token)) return expired;
@@ -127,6 +132,31 @@ function accountEmail_(idToken) {
   return user?.localId === claims.sub && user.emailVerified && !user.disabled ? user.email : null;
 }
 
+function accountHistory_(email) {
+  const address = email.trim().toLowerCase();
+  const emailHash = digest_(address);
+  const historyPrefix = HISTORY_PREFIX + emailHash + ':';
+  const now = Date.now();
+  // Read one snapshot so repeated requests can archive old sends without hiding them.
+  const properties = PropertiesService.getScriptProperties().getProperties();
+  const catalog = catalog_();
+  const alerts = new Map();
+  for (const [key, value] of Object.entries(properties)) {
+    if (!key.startsWith(SIGNUP_PREFIX) && !key.startsWith(historyPrefix)) continue;
+    const alert = JSON.parse(value);
+    if (alert.sentAt && alert.emailHash === emailHash) {
+      alerts.set(alert.receiptId, {
+        item: alert.item, name: alert.name, status: 'sent', date: alert.sentAt,
+      });
+    } else if (alert.email === address && alert.expires > now && catalog[alert.item]) {
+      alerts.set(key, {
+        item: alert.item, name: catalog[alert.item], status: alert.confirmed ? 'waiting' : 'pending', date: alert.created,
+      });
+    }
+  }
+  return { ok: true, alerts: Array.from(alerts.values()).sort((first, second) => second.date - first.date) };
+}
+
 function signUp_({ item, email, website, format }) {
   if (!/^(scoops|yogurt|gelato|specialties)\/[a-z0-9-]{1,80}$/.test(item || '') || website) return reply_('Please try again', 'Open an item on the menu to request an alert.');
   const address = String(email || '').trim().toLowerCase();
@@ -162,6 +192,10 @@ function signUp_({ item, email, website, format }) {
       ? `${SHOP}/stock-alert/#token=${encodeURIComponent(token)}`
       : `${serviceUrl_()}?token=${encodeURIComponent(token)}`;
     // Persist before sending so a confirmation link always has a record.
+    if (previous?.sentAt) {
+      const historyKey = HISTORY_PREFIX + previous.emailHash + ':' + previous.receiptId;
+      store.setProperty(historyKey, JSON.stringify(previous));
+    }
     window.count++;
     store.setProperties({ [storageKey]: JSON.stringify(signup), signupQuota: JSON.stringify(window) });
     try {

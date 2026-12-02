@@ -7,8 +7,8 @@
     <title>Your Account | Sweet Escape Memphis</title>
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
     <link rel="stylesheet" href="/home.css?v=20260822-7">
-    <link rel="stylesheet" href="/account/account.css?v=1">
-    <script type="module" src="/account/account.js?v=2"></script>
+    <link rel="stylesheet" href="/account/account.css?v=2">
+    <script type="module" src="/account/account.js?v=3"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to account</a>
@@ -37,12 +37,19 @@
             <div><dt>Email</dt><dd id="account-email"></dd></div>
           </dl>
           <button class="home-button secondary" id="account-sign-out" type="button">Sign out</button>
+          <section class="account-alerts" aria-labelledby="account-alerts-heading">
+            <h2 id="account-alerts-heading">Stock alerts</h2>
+            <p class="account-status" id="account-alerts-status" role="status"></p>
+            <ul id="account-alerts-list" hidden></ul>
+            <button class="home-button secondary" id="account-alerts-retry" type="button" hidden>Try again</button>
+            <a href="/item-directory.html">Browse the catalog</a>
+          </section>
         </div>
         <p class="account-status" id="account-status" role="status">Checking your sign-in…</p>
         <noscript><p>Enable JavaScript to sign in to Sweet Escape.</p></noscript>
         <details class="account-privacy" id="account-privacy">
           <summary>Account privacy</summary>
-          <p>Sweet Escape uses Firebase Authentication to manage sign-in and store your account name and email. To request removal of your website account, email <a href="mailto:sweetescapememphis@gmail.com">sweetescapememphis@gmail.com</a>.</p>
+          <p>Sweet Escape uses Firebase Authentication to manage sign-in and store your account name and email. Stock alert history includes requests and emails sent to your verified account address. To request removal of your website account, email <a href="mailto:sweetescapememphis@gmail.com">sweetescapememphis@gmail.com</a>.</p>
         </details>
       </div>
       <img class="account-photo" src="/assets/specialties/dubai-dream-photo-20261113.webp" alt="" width="1000" height="1000" decoding="async">

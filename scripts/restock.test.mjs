@@ -103,7 +103,10 @@ test("publishing the selected flavor sends one alert to a confirmed address", ()
   assert.equal(api.sent.length, 2);
   assert.match(api.sent[1].subject, /Chocolate is back/);
   assert.match(api.sent[1].body, /https:\/\/www\.sweetescapememphis\.com\/stock\.html/);
-  assert.equal(Object.keys(api.properties).filter((key) => key.startsWith("alert:")).length, 0);
+  const [record] = Object.entries(api.properties).filter(([key]) => key.startsWith("alert:")).map(([, value]) => JSON.parse(value));
+  assert.ok(record.sentAt);
+  assert.equal(record.email, undefined);
+  assert.equal(record.token, undefined);
 });
 
 test("an item already in stock must disappear before a later stock alert", () => {
@@ -220,4 +223,54 @@ test("website signup replaces an old pending email with working Sweet Escape lin
   assert.equal(api.sent.length, 2);
   assert.match(api.postJson(parameters(confirmUrl)).title, /Your alert is confirmed/);
   assert.match(api.postJson(parameters(cancelUrl)).title, /Alert canceled/);
+});
+
+
+test("account history tracks past sends and open alerts for the verified email only", () => {
+  const api = service();
+  const idToken = accountToken();
+  const customer = { localId: "test-user", email: email.toUpperCase(), emailVerified: true };
+  api.setFirebaseAccount(idToken, customer);
+  const item = "scoops/chocolate";
+  const history = () => api.postJson({ action: "account-history", idToken, email: "unrelated@example.com" }).alerts;
+  assert.deepEqual(history(), []);
+  signup(api, item);
+  signup(api, "scoops/black-walnut", "unrelated@example.com");
+  assert.deepEqual(history().map(({ name, status }) => [name, status]), [["Chocolate", "pending"]]);
+  const firstToken = api.token();
+  confirm(api);
+  assert.equal(history()[0].status, "waiting");
+  api.changeStock({ scoops: ["chocolate"] });
+  api.failDelivery();
+  api.poll();
+  assert.equal(history()[0].status, "waiting");
+  api.restoreDelivery();
+  api.poll();
+  const [first] = history();
+  assert.equal(first.status, "sent");
+  assert.ok(first.date > 0);
+  assert.deepEqual(Object.keys(first).sort(), ["date", "item", "name", "status"]);
+  assert.equal(api.postJson({ action: "cancel", token: firstToken }).ok, false);
+  assert.equal(api.sent.length, 3);
+
+  api.failDelivery();
+  assert.equal(api.postJson({ action: "account-signup", item, idToken }).ok, false);
+  assert.deepEqual(history(), [first]);
+  api.restoreDelivery();
+  assert.equal(api.postJson({ action: "account-signup", item, idToken }).ok, true);
+  const [, secondToken] = api.sent[3].body.match(/token=([^&]+)&action=confirm/);
+  assert.equal(api.postJson({ action: "confirm", token: secondToken }).ok, true);
+  assert.deepEqual(history().map((alert) => alert.status).sort(), ["sent", "waiting"]);
+  api.changeStock({ scoops: [] });
+  api.poll();
+  api.changeStock({ scoops: ["chocolate"] });
+  api.poll();
+  assert.equal(api.sent.length, 5);
+  assert.deepEqual(history().map((alert) => alert.status), ["sent", "sent"]);
+
+  api.setFirebaseAccount(idToken, { ...customer, email: "unrelated@example.com" });
+  assert.deepEqual(history().map((alert) => alert.item), ["scoops/black-walnut"]);
+  api.setFirebaseAccount(idToken, { ...customer, emailVerified: false });
+  assert.equal(api.postJson({ action: "account-history", idToken }).ok, false);
+  assert.equal(api.postJson({ action: "account-history", idToken: "forged" }).alerts, undefined);
 });
