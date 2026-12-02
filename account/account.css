@@ -105,3 +105,32 @@
   .account-card { border-radius: 1.2rem 1.2rem 0 0; }
   .account-photo { height: clamp(8rem, 35vw, 13rem); border-radius: 0 0 1.2rem 1.2rem; object-position: center 55%; }
 }
+
+.account-rewards {
+  margin-top: 1.6rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid #ecd5e2;
+}
+
+.account-rewards h2 { margin: 0 0 .65rem; font-size: 1.35rem; }
+.account-rewards h3 { margin: 1.25rem 0 .45rem; font-size: 1.05rem; }
+.account-rewards p { margin: .65rem 0; line-height: 1.5; }
+.account-rewards-icon { color: #9a2d59; }
+.account-rewards .rewards-connected { color: #246345; }
+.account-rewards .rewards-eligibility, #rewards-sms-note { font-size: .88rem; color: #694758; }
+
+.account-rewards form { display: grid; gap: .6rem; margin: 1rem 0; justify-items: start; }
+.account-rewards input {
+  width: min(100%, 19rem);
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: .55rem .7rem;
+  border: 1px solid #aa6488;
+  border-radius: .45rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+.account-rewards-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.account-rewards button { max-width: 100%; min-height: 44px; white-space: normal; }
+.account-rewards > a { font-weight: 750; }

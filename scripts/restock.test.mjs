@@ -175,7 +175,7 @@ test("every listed item has its own alert control in the directory and its detai
 
 function accountToken(overrides = {}) {
   const project = "sweet-escape-accounts";
-  const claims = { aud: project, iss: `https://securetoken.google.com/${project}`, sub: "test-user", exp: Math.floor(Date.now() / 1000) + 3600, ...overrides };
+  const claims = { firebase: { sign_in_provider: "google.com" }, aud: project, iss: `https://securetoken.google.com/${project}`, sub: "test-user", exp: Math.floor(Date.now() / 1000) + 3600, ...overrides };
   return `header.${Buffer.from(JSON.stringify(claims)).toString("base64url")}.signature`;
 }
 
@@ -194,6 +194,7 @@ test("account alerts reject mismatched, expired, unverified, and unrecognized ac
   const post = (idToken) => api.post({ action: "account-signup", item: "scoops/chocolate", idToken });
   assert.match(post(accountToken({ aud: "elsewhere" })), /Sign in again/);
   assert.match(post(accountToken({ exp: 1 })), /Sign in again/);
+  assert.match(post(accountToken({ firebase: { sign_in_provider: "phone" } })), /Sign in again/);
   assert.equal(api.lookupCount, 0);
   const idToken = accountToken();
   assert.match(post(idToken), /Sign in again/);

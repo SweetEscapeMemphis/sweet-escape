@@ -1,1 +1,11 @@
 .DS_Store
+
+node_modules/
+.env
+.env.*
+!.env.example
+.secret.local
+functions/clover-secret.json
+firebase-debug.log*
+firestore-debug.log*
+.firebase/

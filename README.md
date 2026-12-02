@@ -110,3 +110,10 @@ web app configuration. Keep administrative credentials out of the website.
 The Firebase Authentication authorized domain is `www.sweetescapememphis.com`.
 Recheck this setting and run a sign-in and sign-out on the live site if its
 hostname changes. The Firebase SDK loads only on the Account page.
+
+## Sweet Escape Rewards
+
+The public and account rewards catalogs, public FAQ, and rewards metadata are
+generated from `data/rewards.mjs`. Run `node scripts/generate-rewards.mjs`
+after edits. See [Clover Rewards account integration](CLOVER-REWARDS.md) for
+verification, sandbox testing, and the required Firebase and Clover setup.

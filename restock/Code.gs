@@ -124,7 +124,7 @@ function accountEmail_(idToken) {
   } catch {
     return null;
   }
-  if (claims?.aud !== FIREBASE_PROJECT || claims.iss !== `https://securetoken.google.com/${FIREBASE_PROJECT}` || typeof claims.sub !== 'string' || !claims.sub || !Number.isFinite(claims.exp) || claims.exp <= Date.now() / 1000) return null;
+  if (claims?.firebase?.sign_in_provider !== 'google.com' || claims.aud !== FIREBASE_PROJECT || claims.iss !== `https://securetoken.google.com/${FIREBASE_PROJECT}` || typeof claims.sub !== 'string' || !claims.sub || !Number.isFinite(claims.exp) || claims.exp <= Date.now() / 1000) return null;
   // These claims only select this project. Identity Platform verifies the token before we trust the account.
   const response = UrlFetchApp.fetch(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${FIREBASE_WEB_KEY}`, {
     method: 'post', contentType: 'application/json', payload: JSON.stringify({ idToken }),

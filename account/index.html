@@ -7,8 +7,9 @@
     <title>Your Account | Sweet Escape Memphis</title>
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
     <link rel="stylesheet" href="/home.css?v=20260822-7">
-    <link rel="stylesheet" href="/account/account.css?v=3">
-    <script type="module" src="/account/account.js?v=4"></script>
+    <link rel="stylesheet" href="/rewards.css?v=20261202-1">
+    <link rel="stylesheet" href="/account/account.css?v=4">
+    <script type="module" src="/account/account.js?v=5"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to account</a>
@@ -37,6 +38,53 @@
             <div><dt>Email</dt><dd id="account-email"></dd></div>
           </dl>
           <button class="home-button secondary" id="account-sign-out" type="button">Sign out</button>
+          <section class="account-rewards" id="sweet-escape-rewards" aria-labelledby="account-rewards-heading">
+            <h2 id="account-rewards-heading"><span aria-hidden="true" class="account-rewards-icon">✦</span> Sweet Escape Rewards</h2>
+            <p><strong>Your rewards, all in one place.</strong></p>
+            <p id="rewards-intro">Already earning rewards at Sweet Escape? Connect the phone number you use in-store to link your rewards account to your online profile.</p>
+            <div id="rewards-connected" hidden>
+              <p class="rewards-connected"><strong>Rewards Account Connected</strong></p>
+              <p id="rewards-connection-details"></p>
+              <div class="account-rewards-actions">
+                <button type="button" class="home-button secondary" id="rewards-change">Change Phone Number</button>
+                <button type="button" class="home-button secondary" id="rewards-unlink">Unlink Rewards Account</button>
+              </div>
+            </div>
+            <form id="rewards-phone-form" hidden>
+              <label for="rewards-phone">US mobile number</label>
+              <input id="rewards-phone" type="tel" inputmode="tel" autocomplete="tel-national" required aria-describedby="rewards-sms-note">
+              <p id="rewards-sms-note">We text a six-digit code to verify your number for account security. Google processes the number for verification and abuse prevention. This does not sign you up for marketing texts.</p>
+              <button type="submit" class="home-button primary" id="rewards-send">Link Rewards Account</button>
+            </form>
+            <form id="rewards-code-form" hidden>
+              <label for="rewards-code">Six-digit verification code</label>
+              <input id="rewards-code" type="text" inputmode="numeric" autocomplete="one-time-code" required minlength="6" maxlength="6" pattern="[0-9]{6}">
+              <button type="submit" class="home-button primary" id="rewards-verify">Verify and link</button>
+              <button type="button" class="home-button secondary" id="rewards-resend">Resend code</button>
+            </form>
+            <button type="button" class="home-button secondary" id="rewards-abandon" hidden>Cancel verification</button>
+            <button type="button" class="home-button secondary" id="rewards-reauth" hidden>Verify Google sign-in</button>
+            <button type="button" class="home-button secondary" id="rewards-retry" hidden>Try again</button>
+            <div id="rewards-recaptcha"></div>
+            <p class="account-status" id="rewards-status" role="status">Checking rewards account linking…</p>
+            <p>Check your personal balance and eligible rewards in the Clover app or at the register.</p>
+            <!-- BEGIN: clover app -->
+            <a href="https://customers.clover.com/start/">Check your points with Clover</a>
+            <!-- END: clover app -->
+            <h3>Reward tiers</h3>
+            <!-- BEGIN: rewards catalog -->
+            <ul class="rewards-account-list">
+              <li><svg class="reward-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg><span class="reward-title">10% off a future purchase</span><span class="rewards-points">25 points</span></li>
+              <li><svg class="reward-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg><span class="reward-title">15% off a future purchase</span><span class="rewards-points">50 points</span></li>
+              <li><svg class="reward-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13a3 3 0 0 1-.6-5.9 6.7 6.7 0 0 1 13.2 0A3 3 0 0 1 18 13Z"/><path d="m7.5 13 4.5 8 4.5-8"/></svg><span class="reward-title">Free Scoop</span><span class="rewards-points">75 points</span></li>
+              <li><svg class="reward-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg><span class="reward-title">20% off a future purchase</span><span class="rewards-points">100 points</span></li>
+              <li><svg class="reward-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 5 0 0 1 16 0v4a8 5 0 0 1-16 0Z"/><path d="M4 11c0 2.5 4 4.5 8 4.5s8-2 8-4.5M8 9h.01M12 11h.01M15 8.5h.01"/></svg><span class="reward-title">Free Cookie Sandwich</span><span class="rewards-points">125 points</span></li>
+              <li><svg class="reward-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14l-2 8H7ZM7 12c-2-3 2-4 4-5 1.7-.8 2-1.8 2-3 2 1 4 2.5 3 4 2 0 2.7 2.4 1 4M10 16h4"/></svg><span class="reward-title">Free Signature Cup</span><span class="rewards-points">150 points</span></li>
+              <li><svg class="reward-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14l-2.6 12H7.6ZM4 9h16m-8 0 2-5 4-1M8.5 13h7"/></svg><span class="reward-title">Free Milkshake</span><span class="rewards-points">175 points</span></li>
+            </ul>
+            <p class="rewards-eligibility">These are the advertised reward tiers. Clover determines your points, reward eligibility, and redemption.</p>
+            <!-- END: rewards catalog -->
+          </section>
           <section class="account-alerts" aria-labelledby="account-alerts-heading">
             <h2 id="account-alerts-heading">Stock alerts</h2>
             <p class="account-status" id="account-alerts-status" role="status"></p>
@@ -49,7 +97,7 @@
         <noscript><p>Enable JavaScript to sign in to Sweet Escape.</p></noscript>
         <details class="account-privacy" id="account-privacy">
           <summary>Account privacy</summary>
-          <p>Sweet Escape uses Firebase Authentication to manage sign-in and store your account name and email. Stock alert history includes requests and emails sent to your verified account address. To request removal of your website account, email <a href="mailto:sweetescapememphis@gmail.com">sweetescapememphis@gmail.com</a>.</p>
+          <p>Sweet Escape uses Firebase Authentication to manage sign-in and store your account name and email. Stock alert history includes requests and emails sent to your verified account address. If you connect Clover Rewards, Sweet Escape stores the link and a masked phone number. To request removal of your website account, email <a href="mailto:sweetescapememphis@gmail.com">sweetescapememphis@gmail.com</a>.</p>
         </details>
       </div>
       <img class="account-photo" src="/assets/specialties/dubai-dream-photo-20261113.webp" alt="" width="1000" height="1000" decoding="async">

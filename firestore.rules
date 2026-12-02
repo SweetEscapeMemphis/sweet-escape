@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // The rewards callable returns only a masked, per-user projection.
+    // This is a new database configuration; preserve any other rules on an existing database.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

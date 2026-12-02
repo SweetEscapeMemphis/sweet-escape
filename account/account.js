@@ -1,4 +1,5 @@
 import { getAccountAuth } from "./firebase-auth.js?v=1";
+import { setupRewards } from "./rewards.js?v=1";
 import { submitRestock } from "../restock-client.js?v=1";
 
 const signedOut = document.querySelector("#account-signed-out");
@@ -118,9 +119,21 @@ try {
   const { auth, firebaseAuth } = await getAccountAuth();
   const google = new firebaseAuth.GoogleAuthProvider();
   google.setCustomParameters({ prompt: "select_account" });
+  const showRewards = setupRewards({ auth, firebaseAuth, google });
   let focusAfterChange = false;
+  let accountView = 0;
 
-  firebaseAuth.onAuthStateChanged(auth, (user) => {
+  firebaseAuth.onAuthStateChanged(auth, async (signedInUser) => {
+    const account = ++accountView;
+    let user = null;
+    try {
+      if (signedInUser && (await signedInUser.getIdTokenResult()).signInProvider === "google.com") {
+        user = signedInUser;
+      }
+    } catch {
+      // An unavailable or expired session is rendered as signed out.
+    }
+    if (account !== accountView) return;
     signedOut.hidden = Boolean(user);
     profile.hidden = !user;
     nameRow.hidden = !user?.displayName;
@@ -128,6 +141,7 @@ try {
     email.textContent = user?.email ?? "";
     status.textContent = "";
     void showAlerts(user);
+    showRewards(user);
     if (focusAfterChange) {
       focusAfterChange = false;
       if (user) signOutButton.focus();
