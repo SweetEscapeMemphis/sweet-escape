@@ -13,6 +13,8 @@ const signOutButton = document.querySelector("#account-sign-out");
 const alertStatus = document.querySelector("#account-alerts-status");
 const alertList = document.querySelector("#account-alerts-list");
 const alertRetry = document.querySelector("#account-alerts-retry");
+const alertCatalog = document.querySelector("#account-alerts-catalog");
+const emptyAlerts = "You don’t have any stock alerts yet.";
 const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "medium" });
 const alertLabels = {
   sent: "Email sent",
@@ -42,23 +44,73 @@ async function showAlerts(user) {
       const link = document.createElement("a");
       link.href = `/${alert.item}/`;
       link.textContent = alert.name;
+      const summary = document.createElement("div");
+      summary.className = "account-alert-summary";
       const details = document.createElement("span");
       const when = document.createElement("time");
       const date = new Date(alert.date);
       when.dateTime = date.toISOString();
       when.textContent = dateFormat.format(date);
       details.append(`${alertLabels[alert.status]} · `, when);
-      entry.append(link, details);
+      summary.append(link, details);
+      entry.append(summary);
+      if (alert.status === "pending" || alert.status === "waiting") {
+        const stop = document.createElement("button");
+        stop.type = "button";
+        stop.className = "home-button secondary account-alert-stop";
+        stop.textContent = "Stop notifications";
+        stop.setAttribute("aria-label", `Stop notifications for ${alert.name}`);
+        stop.addEventListener("click", () => void stopAlert(user, load, alert, entry, stop));
+        entry.append(stop);
+      }
       alertList.append(entry);
     }
 
     alertList.hidden = !result.alerts.length;
-    alertStatus.textContent = result.alerts.length ? "" : "You don’t have any stock alerts yet.";
+    alertStatus.textContent = result.alerts.length ? "" : emptyAlerts;
   } catch {
     if (load !== alertLoad) return;
     alertList.replaceChildren();
     alertStatus.textContent = "Your stock alerts couldn’t load. Please try again.";
     alertRetry.hidden = false;
+  }
+}
+
+async function stopAlert(user, load, alert, entry, button) {
+  if (button.disabled || load !== alertLoad) return;
+  const returnFocus = document.activeElement === button;
+  button.disabled = true;
+  button.textContent = "Stopping…";
+  alertStatus.textContent = "";
+
+  try {
+    const idToken = await user.getIdToken();
+    if (load !== alertLoad) return;
+    const result = await submitRestock({ action: "account-cancel", item: alert.item, idToken });
+    if (load !== alertLoad) return;
+    if (!result.ok) {
+      if (result.signIn) {
+        alertStatus.textContent = "Sign in again to stop this notification.";
+        return;
+      }
+      throw new Error("Stock alert cancellation unavailable");
+    }
+
+    const neighbor = entry.nextElementSibling ?? entry.previousElementSibling;
+    const nextFocus = neighbor?.querySelector("a") ?? alertCatalog;
+    entry.remove();
+    alertList.hidden = alertList.childElementCount === 0;
+    const confirmation = `Notifications stopped for ${alert.name}.`;
+    alertStatus.textContent = alertList.hidden ? `${confirmation} ${emptyAlerts}` : confirmation;
+    if (returnFocus && document.activeElement === document.body) nextFocus.focus();
+  } catch {
+    if (load === alertLoad) {
+      alertStatus.textContent = `Couldn’t stop notifications for ${alert.name}. Try again.`;
+    }
+  } finally {
+    button.disabled = false;
+    button.textContent = "Stop notifications";
+    if (returnFocus && button.isConnected && document.activeElement === document.body) button.focus();
   }
 }
 

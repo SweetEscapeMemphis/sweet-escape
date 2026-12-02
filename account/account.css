@@ -76,10 +76,20 @@
 
 .account-alerts h2 { margin: 0 0 .65rem; font-size: 1.25rem; }
 .account-alerts ul { list-style: none; padding: 0; margin: 0 0 .8rem; }
-.account-alerts li { padding: .65rem 0; border-bottom: 1px solid #ecd5e2; }
+.account-alerts li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .9rem;
+  padding: .65rem 0;
+  border-bottom: 1px solid #ecd5e2;
+}
+
+.account-alert-summary { flex: 1 1 9rem; overflow-wrap: anywhere; }
+.account-alerts .account-alert-stop { min-height: 44px; padding: .5rem .75rem; font-size: .85rem; }
 .account-alerts li span { display: block; color: #693650; font-size: .85rem; }
 .account-alerts a { font-weight: 750; }
-.account-alerts button { margin-right: .45rem; }
+#account-alerts-retry { margin-right: .45rem; }
 
 .account-privacy {
   margin-top: 1.5rem;
