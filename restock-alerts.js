@@ -13,7 +13,7 @@
     openedBy = button;
     const form = dialog.querySelector("form");
     form.reset();
-    form.elements.item.value = button.dataset.restockItem;
+    form.elements.namedItem("item").value = button.dataset.restockItem;
     dialog.querySelector("[data-restock-title]").textContent = `Get a stock alert for ${button.dataset.restockName}`;
     dialog.querySelector("[data-restock-message]").textContent = "";
     useAccount(null);
@@ -75,7 +75,7 @@
         <div class="restock-message" data-restock-message role="status"></div>
       </form>`;
     const form = modal.querySelector("form");
-    form.action = endpoint;
+    form.setAttribute("action", endpoint);
     form.addEventListener("submit", async (event) => {
       if (!account) return;
       event.preventDefault();
