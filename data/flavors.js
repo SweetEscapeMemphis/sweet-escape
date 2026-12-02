@@ -1229,7 +1229,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "mocha-almond-fudge",
-      "pdfPage": 32,
+      "pdfPage": 33,
       "name": "Mocha Almond Fudge",
       "sourceName": "Mocha Almond Fudge",
       "category": "Ice Cream",
