@@ -69,6 +69,8 @@ printer routing, and completed delivery still require a real operational test.
 Customers can request a one-time email for any listed product, then confirm the
 request by email. Signed-in customers can use their Google account email directly.
 The Apps Script validates their Firebase sign-in before choosing the recipient.
+Signups and email confirmation pages stay on the Sweet Escape website. They use
+public Apps Script requests without Google browser cookies.
 An alert requested for an item already on the live menu waits
 for it to leave the menu and return. Confirmed requests expire after one year.
 

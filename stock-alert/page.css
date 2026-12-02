@@ -1,0 +1,26 @@
+.stock-alert-main {
+  width: min(100%, 42rem);
+  margin: clamp(2rem, 8vw, 6rem) auto 0;
+  padding-inline: 1rem;
+}
+
+.stock-alert-card {
+  padding: clamp(1.4rem, 5vw, 2.8rem);
+  border: 1px solid #edd2e0;
+  border-radius: 1.2rem;
+  background: #fff3f6;
+}
+
+.stock-alert-card h1 {
+  margin: 0 0 1rem;
+  font: 800 clamp(1.75rem, 5vw, 3rem)/1.1 var(--display-font);
+}
+
+.stock-alert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+  margin-top: 1.25rem;
+}
+
+.stock-alert-actions [hidden] { display: none; }

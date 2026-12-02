@@ -62,6 +62,7 @@ function service() {
       computeDigest: (algorithm, value) => createHash(algorithm).update(value).digest(),
       base64EncodeWebSafe: (bytes) => bytes.toString("base64url"),
     },
+    ContentService: { MimeType: { JSON: "application/json" }, createTextOutput: (content) => ({ content, setMimeType() { return this; } }) },
     HtmlService: { createHtmlOutput: (markup) => ({ markup, setTitle() { return this; }, addMetaTag() { return this; } }) },
   });
   vm.runInContext(backend, context);
@@ -70,6 +71,7 @@ function service() {
     get lookupCount() { return lookupCount; },
     setFirebaseAccount: (token, profile) => { firebaseAccount = { token, profile }; },
     post: (parameter) => context.doPost({ parameter }).markup,
+    postJson: (parameter) => JSON.parse(context.doPost({ parameter: { ...parameter, format: "json" } }).content),
     get: (parameter) => context.doGet({ parameter }).markup,
     poll: () => context.checkPublishedStock(),
     install: () => context.installStockTrigger(),
@@ -199,4 +201,23 @@ test("account alerts reject mismatched, expired, unverified, and unrecognized ac
   api.setFirebaseAccount(idToken, { localId: "test-user", email, emailVerified: true, disabled: true });
   assert.match(post(idToken), /Sign in again/);
   assert.equal(api.sent.length, 0);
+});
+
+
+test("website signup replaces an old pending email with working Sweet Escape links", () => {
+  const api = service();
+  const item = "scoops/chocolate";
+  signup(api, item);
+  const result = api.postJson({ action: "signup", item, email });
+  assert.equal(result.title, "Check your inbox");
+  assert.equal(result.ok, true);
+  assert.equal(api.sent.length, 2);
+  const [confirmUrl, cancelUrl] = api.sent[1].body.match(/https:\/\/www\.sweetescapememphis\.com\/stock-alert\/#[^\s]+/g);
+  const parameters = (url) => Object.fromEntries(new URLSearchParams(new URL(url).hash.slice(1)));
+  assert.equal(parameters(confirmUrl).action, "confirm");
+  assert.equal(parameters(cancelUrl).action, "cancel");
+  api.postJson({ action: "signup", item, email });
+  assert.equal(api.sent.length, 2);
+  assert.match(api.postJson(parameters(confirmUrl)).title, /Your alert is confirmed/);
+  assert.match(api.postJson(parameters(cancelUrl)).title, /Alert canceled/);
 });

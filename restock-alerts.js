@@ -1,5 +1,6 @@
+import { submitRestock } from "./restock-client.js?v=1";
+
 (function () {
-  const endpoint = "https://script.google.com/macros/s/AKfycbx1Q6FVrXhLL7PAGb5EpQIonuL8jigUzVyYI1B_pg03b77gA4UWHGs7eNSjtdBw6nzb4g/exec";
   document.documentElement.classList.add("restock-enabled");
   let dialog;
   let openedBy;
@@ -13,6 +14,7 @@
     openedBy = button;
     const form = dialog.querySelector("form");
     form.reset();
+    form.hidden = false;
     form.elements.namedItem("item").value = button.dataset.restockItem;
     dialog.querySelector("[data-restock-title]").textContent = `Get a stock alert for ${button.dataset.restockName}`;
     dialog.querySelector("[data-restock-message]").textContent = "";
@@ -47,7 +49,6 @@
     form.elements.email.hidden = Boolean(account);
     form.elements.email.disabled = Boolean(account);
     form.elements.action.value = account ? "account-signup" : "signup";
-    form.elements.idToken.value = "";
     submit.textContent = account ? "Send confirmation to my account email" : "Send confirmation email";
     submit.disabled = false;
   }
@@ -63,7 +64,6 @@
       <form method="post">
         <input type="hidden" name="action" value="signup">
         <input type="hidden" name="item">
-        <input type="hidden" name="idToken">
         <div hidden><label>Leave this blank <input name="website" tabindex="-1" autocomplete="off"></label></div>
         <label for="restock-email" data-restock-guest-label>Email address</label>
         <input id="restock-email" type="email" name="email" autocomplete="email" maxlength="254" required autofocus>
@@ -72,30 +72,38 @@
           <div data-restock-account-email></div>
         </div>
         <button class="restock-submit" type="submit">Send confirmation email</button>
-        <div class="restock-message" data-restock-message role="status"></div>
-      </form>`;
+      </form>
+      <p class="restock-message" data-restock-message role="status"></p>`;
     const form = modal.querySelector("form");
-    form.setAttribute("action", endpoint);
     form.addEventListener("submit", async (event) => {
-      if (!account) return;
       event.preventDefault();
       const request = ++requestNumber;
-      const { auth, user } = account;
+      const signedIn = account;
+      const fields = Object.fromEntries(new FormData(form));
       const submit = form.querySelector(".restock-submit");
-      const message = form.querySelector("[data-restock-message]");
+      const message = modal.querySelector("[data-restock-message]");
       submit.disabled = true;
-      message.textContent = "";
+      message.textContent = "Sending your confirmation email…";
       try {
-        const token = await user.getIdToken();
+        if (signedIn) {
+          const { auth, user } = signedIn;
+          fields.idToken = await user.getIdToken();
+          if (!modal.open || request !== requestNumber) return;
+          if (auth.currentUser?.uid !== user.uid) throw new Error("The active account changed");
+        }
+        const result = await submitRestock(fields);
         if (!modal.open || request !== requestNumber) return;
-        if (auth.currentUser?.uid !== user.uid) throw new Error("The active account changed");
-        form.elements.idToken.value = token;
-        HTMLFormElement.prototype.submit.call(form);
+        message.textContent = `${result.title}. ${result.message}`;
+        if (result.ok) {
+          form.hidden = true;
+          modal.querySelector(".restock-close").focus();
+        }
       } catch {
         if (modal.open && request === requestNumber) {
-          message.textContent = "We couldn’t confirm your account. Close this form and open it again to retry.";
-          submit.disabled = false;
+          message.textContent = "We couldn’t submit your alert. Please try again.";
         }
+      } finally {
+        if (request === requestNumber) submit.disabled = false;
       }
     });
     modal.querySelector(".restock-close").addEventListener("click", () => modal.close());
