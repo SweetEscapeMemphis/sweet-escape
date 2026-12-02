@@ -56,7 +56,7 @@
   stylesheet.dataset.sweetChat = "";
 
   const script = document.createElement("script");
-  script.src = new URL("chat.js?v=20260923-1", root).href;
+  script.src = new URL("chat.js?v=20261202-dietary-safe", root).href;
   script.defer = true;
   script.dataset.sweetChat = "";
 

@@ -14,7 +14,7 @@
   };
   const GROUPS = [
     { key: "scoops", catalog: "SWEET_ESCAPE_FLAVORS", path: "scoops", label: "scoop" },
-    { key: "yogurt", catalog: "SWEET_ESCAPE_YOGURT_FLAVORS", path: "yogurt", label: "yogurt" },
+    { key: "yogurt", catalog: "SWEET_ESCAPE_YOGURT_FLAVORS", path: "yogurt", label: "frozen yogurt" },
     { key: "gelato", catalog: "SWEET_ESCAPE_GELATO_FLAVORS", path: "gelato", label: "gelato" },
   ];
   const catalogScripts = {
@@ -137,6 +137,16 @@
   async function answerQuestion(question) {
     const normalized = normalize(question);
 
+    const dietaryText = String(question).toLowerCase().replace(/[‐‑‒–—-]/g, " ").replace(/\s+/g, " ");
+    if (/\b(?:vegan|vegetarian|kosher|halal|diabet(?:es|ic)|keto|celiac|lactose|eggs?|milk|dairy|allergens?|allerg(?:y|ies|ic)|gluten|wheat)\b|\b(?:no|without)\s+(?:added\s+)?(?:sugars?|nuts?|peanuts?|soy|eggs?|milk|dairy|animal products)\b|\b(?:sugars?|nuts?|peanuts?|soy|eggs?|animal products)[ -]?free\b|\b(?:low|zero)[ -](?:sugar|carb)\b|\bfree (?:of|from) (?:sugars?|nuts?|peanuts?|soy|eggs?|milk|dairy)\b|\bplant[ -]based\b|\bsugarless\b/i.test(dietaryText)) {
+      const sugarNote = /sugar|diabet/i.test(dietaryText) ? " No sugar added does not mean sugar-free." : "";
+      return [
+        textPart(`I can’t confirm which current flavors meet that dietary request.${sugarNote} Please ask our team to verify the current container label before ordering.`),
+        linkPart("Browse nutrition & allergens", "flavors.html#nutrition"),
+        linkPart("Call the shop", STORE.phoneHref),
+      ];
+    }
+
     if (matches(normalized, ["hour", "open", "close", "closing", "time"])) {
       return [textPart(STORE.hours), linkPart("Plan your visit", "visit.html")];
     }
@@ -187,21 +197,25 @@
 
   async function stockSummary() {
     const { stock, catalogs } = await loadStoreData();
+    if (!validStock(stock)) return unverifiedMenu();
     const counts = GROUPS.map((group) => {
       const all = catalogs[group.catalog]?.flavors || [];
       return availableIds(stock, group.key, all).size;
     });
     const total = counts.reduce((sum, count) => sum + count, 0);
     return [
-      textPart(`Today’s published menu lists ${total} treats: ${counts[0]} scoop flavors, ${counts[1]} frozen yogurt choices, and ${counts[2]} gelato or sorbetto choices.`),
+      textPart(`Today’s published menu lists ${total} flavors: ${counts[0]} scoop flavors, ${counts[1]} frozen yogurt choices, and ${counts[2]} gelato or sorbetto choices.`),
       linkPart("See the live menu", "stock.html"),
     ];
   }
 
   async function flavorAnswer(question) {
     const { stock, catalogs } = await loadStoreData();
+    if (!validStock(stock)) return unverifiedMenu();
+    const exact = exactFlavorAnswer(question, stock, catalogs);
+    if (exact) return exact;
     const words = meaningfulWords(question);
-    const dietaryQuery = matches(normalize(question), ["vegan", "dairy free", "dairy-free", "sorbet", "sorbetto", "no sugar", "sugar free"]);
+    const dietaryQuery = matches(normalize(question), ["sorbet", "sorbetto"]);
     const matchesByScore = [];
 
     GROUPS.forEach((group) => {
@@ -216,9 +230,7 @@
           JSON.stringify(flavor.allergens || ""),
         ].filter(Boolean).join(" "));
         let score = words.reduce((sum, word) => sum + (haystack.includes(word) ? 1 : 0), 0);
-        if (/\bvegan\b/.test(normalize(question)) && /\bvegan\b/.test(haystack)) score += 4;
         if (/\bsorbet(?:to)?\b/.test(normalize(question)) && /\bsorbet(?:to)?\b/.test(haystack)) score += 3;
-        if (/no sugar|sugar free/.test(normalize(question)) && /no sugar added/.test(haystack)) score += 4;
         if (score > 0) matchesByScore.push({ flavor, group, score });
       });
     });
@@ -236,16 +248,66 @@
       return null;
     }
 
-    const names = best.map(({ flavor }) => flavor.name);
+    const names = best.map(({ flavor, group }) => {
+      const sharedName = best.some((match) =>
+        match.flavor.name === flavor.name && match.group.key !== group.key
+      );
+      return sharedName ? `${flavor.name} (${group.label})` : flavor.name;
+    });
     const lead = names.length === 1
       ? `${names[0]} is on today’s published menu.`
       : `I found these on today’s published menu: ${formatList(names)}.`;
-    const first = best[0];
+    const firstName = best[0].flavor.name;
+    const details = best.flatMap(({ flavor, group }, index) =>
+      flavor.name === firstName
+        ? [linkPart(names[index], `${group.path}/${flavor.id}/`)]
+        : []
+    );
     return [
       textPart(lead),
-      linkPart(first.flavor.name, `${first.group.path}/${first.flavor.id}/`),
+      ...details,
       linkPart("See everything in stock", "stock.html"),
     ];
+  }
+
+  function exactFlavorAnswer(question, stock, catalogs) {
+    const query = ` ${normalize(question)} `;
+    const known = GROUPS.flatMap((group) => {
+      const flavors = catalogs[group.catalog]?.flavors || [];
+      const inStock = availableIds(stock, group.key, flavors);
+      return flavors.map((flavor) => ({
+        flavor, group, name: normalize(flavor.name), available: inStock.has(flavor.id),
+      }));
+    });
+    const names = [...new Set(known.map(({ name }) => name))]
+      .filter((name) => name && query.includes(` ${name} `))
+      .sort((a, b) => b.length - a.length);
+    const exact = names[0];
+    // Do not reinterpret a comparison between separately named products as a single match.
+    if (!exact || names.some((name) => !` ${exact} `.includes(` ${name} `))) return null;
+    const rest = query.replace(` ${exact} `, " ");
+    const qualifiers = [
+      /\b(?:scoops?|ice cream)\b/.test(rest) ? "scoops" : "",
+      /\b(?:yogurt|froyo)\b/.test(rest) ? "yogurt" : "",
+      /\bgelato\b/.test(rest) ? "gelato" : "",
+    ].filter(Boolean);
+    if (qualifiers.length > 1) return null;
+    const all = known.filter(({ name }) => name === exact);
+    // Only disambiguate names shared by different product groups.
+    if (new Set(all.map(({ group }) => group.key)).size < 2) return null;
+    const group = GROUPS.find(({ key }) => key === qualifiers[0]);
+    const choices = group ? all.filter(({ group: itemGroup }) => itemGroup.key === group.key) : all;
+    const menu = linkPart("See everything in stock", "stock.html");
+    const listed = choices.filter(({ available }) => available);
+    if (!listed.length) {
+      if (group) return [textPart(`${all[0].flavor.name} is not listed as a ${group.label} on today’s published menu.`), menu];
+      return [textPart(`${all[0].flavor.name} is not listed on today’s published menu.`), menu];
+    }
+    const label = ({ flavor, group: itemGroup }) => `${flavor.name} (${itemGroup.label})`;
+    const lead = listed.length === 1
+      ? `${label(listed[0])} is on today’s published menu.`
+      : `I found these on today’s published menu: ${formatList(listed.map(label))}.`;
+    return [textPart(lead), ...listed.map((item) => linkPart(label(item), `${item.group.path}/${item.flavor.id}/`)), menu];
   }
 
   async function loadStoreData() {
@@ -260,6 +322,9 @@
         .then((response) => {
           if (!response.ok) throw new Error("Stock unavailable");
           return response.json();
+        }).catch(() => {
+          stockPromise = null;
+          return null;
         });
     }
     return stockPromise;
@@ -279,6 +344,17 @@
       }));
     }
     return catalogPromise;
+  }
+
+  function validStock(stock) {
+    return GROUPS.every(({ key }) => stock?.[key] === "*" || (
+      Array.isArray(stock?.[key]) && stock[key].every((id) => typeof id === "string" && id.trim())
+    ));
+  }
+
+  function unverifiedMenu() {
+    return [textPart("I can’t verify the current published menu. Please check the menu or call the shop."),
+      linkPart("See the live menu", "stock.html"), linkPart("Call the shop", STORE.phoneHref)];
   }
 
   function availableIds(stock, groupKey, flavors) {
@@ -355,7 +431,7 @@
     const value = normalize(question);
     if (matches(value, ["hour", "open", "close", "time"])) return "hours";
     if (matches(value, ["address", "location", "direction", "map"])) return "location";
-    if (matches(value, ["allerg", "ingredient", "gluten", "nut", "dairy"])) return "allergens";
+    if (/\bwheat\b/.test(value) || matches(value, ["allerg", "ingredient", "gluten", "nut", "dairy"])) return "allergens";
     if (matches(value, ["stock", "menu", "flavor", "cream", "yogurt", "gelato", "sorbet", "vegan"])) return "menu";
     return "other";
   }
