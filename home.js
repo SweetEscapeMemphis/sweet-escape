@@ -58,6 +58,11 @@
     const gelatoFlavors = window.SWEET_ESCAPE_GELATO_FLAVORS?.flavors || [];
     const specialties = window.SWEET_ESCAPE_SPECIALTIES?.items || [];
     const stock = await window.SweetEscapeStock.load();
+    if (!stock) {
+      const favorites = document.querySelector(".favorites-section");
+      if (favorites) favorites.hidden = true;
+      return;
+    }
     const scoopIds = window.SweetEscapeStock.idsFor(
       stock,
       "scoops",
@@ -75,11 +80,15 @@
     );
     const specialtyIds = window.SweetEscapeStock.idsFor(stock, "specialties", specialties.map((item) => item.id));
     const total = scoopIds.size + yogurtIds.size + gelatoIds.size + specialtyIds.size;
-    const stockCount = document.querySelector("#home-stock-count");
+    const stockTitle = document.querySelector("#menu-band-title");
     const stockCta = document.querySelector("[data-stock-cta]");
     const favoritesSection = document.querySelector(".favorites-section");
 
-    if (stockCount) stockCount.textContent = String(total);
+    if (stockTitle) {
+      const count = document.createElement("strong");
+      count.textContent = String(total);
+      stockTitle.replaceChildren(count, " treats in stock");
+    }
     if (stockCta) stockCta.textContent = `See ${total} treats in stock`;
 
     let visibleFavorites = 0;

@@ -1,6 +1,5 @@
 (function () {
   const stockUrl = "data/stock.json";
-  const fallbackStock = { updatedAt: null, scoops: "*", yogurt: "*", gelato: "*" };
   const yogurtPreviewKey = "sweetEscapeYogurtPreview";
   let stockPromise = null;
 
@@ -16,7 +15,7 @@
         return response.json();
       })
       .then(normalize)
-      .catch(() => fallbackStock);
+      .catch(() => null);
 
     return stockPromise;
   }
@@ -27,14 +26,15 @@
       scoops: normalizeGroup(value?.scoops),
       yogurt: normalizeGroup(value?.yogurt),
       yogurtPairs: normalizeYogurtPairs(value?.yogurtPairs),
-      gelato: value?.gelato === undefined ? "*" : normalizeGroup(value.gelato),
+      gelato: normalizeGroup(value?.gelato),
       specialties: value?.specialties === undefined ? undefined : normalizeGroup(value.specialties),
     };
   }
 
   function normalizeGroup(value) {
     if (value === "*") return "*";
-    return Array.isArray(value) ? value.filter((id) => typeof id === "string") : [];
+    if (Array.isArray(value) && value.every((id) => typeof id === "string" && id.trim())) return value;
+    throw new Error("Invalid stock group");
   }
 
   function idsFor(stock, group, allIds) {

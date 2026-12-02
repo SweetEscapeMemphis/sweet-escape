@@ -57,6 +57,12 @@
     document.querySelector(".manager-intro > p:last-child").textContent = "Local preview. Try your twist pairings and preview the customer menu here.";
   } else {
     restoreSavedToken();
+    if (!publishedStock) {
+      document.querySelector("#manager-list").hidden = true;
+      setStatus("The current stock could not be loaded. Reload this page before editing or publishing.", "error");
+      return;
+    }
+    publishButton.disabled = false;
   }
   renderAll();
   updateCounts();
@@ -217,7 +223,7 @@
   }
 
   async function publishStock() {
-    if (isLocalPreview) return;
+    if (isLocalPreview || !publishedStock) return;
     const token = tokenInput.value.trim();
     if (!token) {
       setStatus("Enter your GitHub access token before publishing.", "error");

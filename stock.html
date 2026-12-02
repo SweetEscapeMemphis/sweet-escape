@@ -33,8 +33,8 @@
     <script defer src="data/yogurt-flavors.js?v=20260808-2"></script>
     <script defer src="data/gelato-flavors.js?v=20260827-1"></script>
     <script defer src="data/specialty-items.js?v=1"></script>
-    <script defer src="stock-store.js?v=20261202-stock"></script>
-    <script defer src="stock-page.js?v=20261202-restock"></script>
+    <script defer src="stock-store.js?v=20261202-availability-safe"></script>
+    <script defer src="stock-page.js?v=20261202-availability-safe"></script>
     <script defer src="chat.js?v=20260923-3" data-sweet-chat></script>
   <link rel="stylesheet" href="/breadcrumbs.css?v=20261027-1"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.sweetescapememphis.com/"}, {"@type": "ListItem", "position": 2, "name": "In stock", "item": "https://www.sweetescapememphis.com/stock.html"}]}</script>    <link rel="stylesheet" href="/preferred-source.css?v=20261031-1">
     <link rel="stylesheet" href="/restock-alerts.css?v=3">
@@ -72,12 +72,12 @@
         <h1 id="stock-title">In stock today</h1>
         <p>See the flavors and specialty desserts currently available at Sweet Escape.</p>
         <p class="ordering-callout"><a class="home-button primary" href="https://order.online/business/sweet-escape-25354478" data-analytics-event="order_online_click">Order pickup &amp; delivery</a><span>Delivery by DoorDash. The online menu may differ from the in-store selection.</span></p>
-        <div class="stock-summary" aria-label="Current availability summary">
-          <div><strong id="stock-total">0</strong><span>Total items</span></div>
-          <div><strong id="stock-scoop-count">0</strong><span>Scoop flavors</span></div>
-          <div><strong id="stock-yogurt-count">0</strong><span>Yogurt flavors</span></div>
-          <div><strong id="stock-gelato-count">0</strong><span>Gelato flavors</span></div>
-          <div id="stock-specialty-summary" hidden><strong id="stock-specialty-count">0</strong><span>Specialties</span></div>
+        <div class="stock-summary" data-stock-summary aria-label="Current availability summary">
+          <div><strong id="stock-total">—</strong><span>Total items</span></div>
+          <div><strong id="stock-scoop-count">—</strong><span>Scoop flavors</span></div>
+          <div><strong id="stock-yogurt-count">—</strong><span>Yogurt flavors</span></div>
+          <div><strong id="stock-gelato-count">—</strong><span>Gelato flavors</span></div>
+          <div id="stock-specialty-summary" hidden><strong id="stock-specialty-count">—</strong><span>Specialties</span></div>
         </div>
         <p class="stock-updated" id="stock-updated" aria-live="polite"></p>
       </section>

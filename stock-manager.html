@@ -13,8 +13,8 @@
     <script defer src="data/yogurt-flavors.js?v=20260808-2"></script>
     <script defer src="data/gelato-flavors.js?v=20260827-1"></script>
     <script defer src="data/specialty-items.js?v=1"></script>
-    <script defer src="stock-store.js?v=20261202-stock"></script>
-    <script defer src="stock-manager.js?v=20261202-stock"></script>
+    <script defer src="stock-store.js?v=20261202-availability-safe"></script>
+    <script defer src="stock-manager.js?v=20261202-availability-safe"></script>
   </head>
   <body class="manager-body">
     <a class="skip-link" href="#manager-list">Skip to stock controls</a>
@@ -63,7 +63,7 @@
             <button id="forget-token" type="button" disabled>Forget saved token</button>
           </div>
         </div>
-        <button class="manager-publish-button" id="publish-stock" type="button">Publish stock</button>
+        <button class="manager-publish-button" id="publish-stock" type="button" disabled>Publish stock</button>
         <output class="manager-status" id="manager-status" aria-live="polite"></output>
       </section>
 
