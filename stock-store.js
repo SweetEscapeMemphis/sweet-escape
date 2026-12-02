@@ -28,6 +28,7 @@
       yogurt: normalizeGroup(value?.yogurt),
       yogurtPairs: normalizeYogurtPairs(value?.yogurtPairs),
       gelato: value?.gelato === undefined ? "*" : normalizeGroup(value.gelato),
+      specialties: value?.specialties === undefined ? undefined : normalizeGroup(value.specialties),
     };
   }
 

@@ -99,6 +99,7 @@
         <h3><a class="product-name-link" href="/gelato/${encodeURIComponent(flavor.id)}/">${escapeHTML(flavor.name)}</a></h3>
         <p class="gelato-description">${escapeHTML(flavor.description)}</p>
         <a class="item-page-link" href="/gelato/${encodeURIComponent(flavor.id)}/">View ${escapeHTML(flavor.name)} page <span aria-hidden="true">→</span></a>
+        <button class="restock-button" type="button" data-restock-item="gelato/${escapeHTML(flavor.id)}" data-restock-name="${escapeHTML(flavor.name)}" aria-label="Notify me when ${escapeHTML(flavor.name)} is in stock">Notify me</button>
 
         <div class="gelato-allergen-summary">
           <strong>Allergen guide</strong>

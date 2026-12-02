@@ -56,6 +56,7 @@
     const scoopFlavors = window.SWEET_ESCAPE_FLAVORS?.flavors || [];
     const yogurtFlavors = window.SWEET_ESCAPE_YOGURT_FLAVORS?.flavors || [];
     const gelatoFlavors = window.SWEET_ESCAPE_GELATO_FLAVORS?.flavors || [];
+    const specialties = window.SWEET_ESCAPE_SPECIALTIES?.items || [];
     const stock = await window.SweetEscapeStock.load();
     const scoopIds = window.SweetEscapeStock.idsFor(
       stock,
@@ -72,7 +73,8 @@
       "gelato",
       gelatoFlavors.map((flavor) => flavor.id)
     );
-    const total = scoopIds.size + yogurtIds.size + gelatoIds.size;
+    const specialtyIds = window.SweetEscapeStock.idsFor(stock, "specialties", specialties.map((item) => item.id));
+    const total = scoopIds.size + yogurtIds.size + gelatoIds.size + specialtyIds.size;
     const stockCount = document.querySelector("#home-stock-count");
     const stockCta = document.querySelector("[data-stock-cta]");
     const favoritesSection = document.querySelector(".favorites-section");

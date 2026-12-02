@@ -63,3 +63,28 @@ Order links emit `order_online_click` through the existing analytics handler.
 These clicks do not confirm purchases. The delivery address prompt and available
 products were checked; no paid order was submitted, so order receipt in Clover,
 printer routing, and completed delivery still require a real operational test.
+
+## Back-in-stock email alerts
+
+Customers can request a one-time email for any listed product, then confirm the
+request by email. An alert requested for an item already on the live menu waits
+for it to leave the menu and return. Confirmed requests expire after one year.
+
+In Stock Manager, check the individual flavors and specialties that are
+available and publish stock as usual. The email service checks the live site's
+`data/stock.json` every five minutes. Use the Specialties checkboxes to publish
+those items on the live stock page for the first time.
+
+The service runs in the shop's Google Apps Script account. The source is
+`restock/Code.gs`. Deploy it as a Web app that executes as the owner with access
+set to Anyone, then run `installStockTrigger` once as the owner. Set the deployment's
+`/exec` URL in `restock-alerts.js`. The `/exec?action=health` endpoint reports the
+published stock timestamp. Google’s sending quota applies and confirmation
+emails are capped at 40 in a rolling day to leave capacity for restock alerts.
+Subscriptions are stored in Script Properties. Keep the script project private.
+
+Run `node scripts/generate-item-pages.mjs` after adding an item. The generator
+also updates the public list of items eligible for alerts in
+`data/restock-items.json`. Regenerate `item-directory.html` with
+`node scripts/generate-item-directory.mjs`. Run the alert tests with
+`node --test scripts/restock.test.mjs`.

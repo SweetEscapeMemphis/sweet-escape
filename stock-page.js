@@ -2,6 +2,7 @@
   const scoopFlavors = window.SWEET_ESCAPE_FLAVORS?.flavors || [];
   const yogurtFlavors = window.SWEET_ESCAPE_YOGURT_FLAVORS?.flavors || [];
   const gelatoFlavors = window.SWEET_ESCAPE_GELATO_FLAVORS?.flavors || [];
+  const specialties = window.SWEET_ESCAPE_SPECIALTIES?.items || [];
   const stockStore = window.SweetEscapeStock;
   const params = window.location?.search ? new URLSearchParams(window.location.search) : null;
   const draft = params?.get("preview") === "yogurt" ? stockStore.readYogurtPreview() : null;
@@ -22,6 +23,7 @@
     "gelato",
     gelatoFlavors.map((flavor) => flavor.id)
   );
+  const specialtyIds = stockStore.idsFor(stock, "specialties", specialties.map((item) => item.id));
   const items = [
     ...scoopFlavors
       .filter((flavor) => scoopIds.has(flavor.id))
@@ -63,12 +65,16 @@
         height: 512,
         href: `/gelato/${flavor.id}/`,
       })),
+    ...specialties
+      .filter((item) => specialtyIds.has(item.id))
+      .map((item) => ({ ...item, type: "Specialties", href: `/specialties/${item.id}/` })),
   ];
   const grid = document.querySelector("#stock-grid");
   const search = document.querySelector("#stock-search");
   const tabs = document.querySelector("#stock-tabs");
   const yogurtGuide = document.querySelector("#yogurt-machine-guide");
   const types = ["All", "Scoops", "Yogurt", "Gelato"];
+  if (stock.specialties !== undefined) types.push("Specialties");
   const requestedType = params?.get("type");
   const state = { query: "", type: types.find((type) => type.toLowerCase() === requestedType) || "All" };
   const availableYogurt = new Map(items.filter((item) => item.type === "Yogurt").map((item) => [item.id, item]));
@@ -87,6 +93,8 @@
   document.querySelector("#stock-scoop-count").textContent = String(scoopIds.size);
   document.querySelector("#stock-yogurt-count").textContent = String(yogurtIds.size);
   document.querySelector("#stock-gelato-count").textContent = String(gelatoIds.size);
+  document.querySelector("#stock-specialty-count").textContent = String(specialtyIds.size);
+  document.querySelector("#stock-specialty-summary").hidden = stock.specialties === undefined;
   document.querySelector("#stock-updated").textContent = draft ? "Stock Manager preview" : stock.updatedAt
     ? `Availability updated ${formatDate(stock.updatedAt)}.`
     : "Availability is ready to browse.";
@@ -140,9 +148,9 @@
       if (item.type !== lastType) {
         const heading = document.createElement("h3");
         heading.className = "stock-group-heading";
-        heading.textContent = item.type === "Yogurt"
-          ? "Frozen yogurt & sorbet"
-          : item.type === "Scoops" ? "Scoop flavors" : "Gelato flavors";
+        heading.textContent = {
+          Scoops: "Scoop flavors", Yogurt: "Frozen yogurt & sorbet", Gelato: "Gelato flavors", Specialties: "Specialties",
+        }[item.type];
         grid.append(heading);
         if (item.type === "Yogurt" && yogurtGuide?.content && !state.query) {
           grid.append(buildYogurtGuide());
@@ -150,12 +158,12 @@
         lastType = item.type;
       }
 
-      const card = document.createElement("a");
+      const card = document.createElement("article");
       card.className = "stock-card";
-      card.href = item.href;
       const partners = item.type === "Yogurt" ? twistPartners.get(item.id) : null;
       const pairing = partners?.length ? `Twist with ${partners.join(" or ")}` : "No twist listed";
       card.innerHTML = `
+        <a class="stock-card-link" href="${escapeHTML(item.href)}">
         <div class="stock-card-image">
           <img src="${escapeHTML(item.image)}"${item.srcset ? ` srcset="${escapeHTML(item.srcset)}" sizes="(max-width: 720px) 42vw, 210px"` : ""} alt="${escapeHTML(item.name)}" width="${item.width}" height="${item.height}" loading="lazy" decoding="async">
         </div>
@@ -165,6 +173,8 @@
           <p>${escapeHTML(item.type)} · ${escapeHTML(item.category)}</p>
           ${item.type === "Yogurt" ? `<p class="stock-card-pairing${partners ? " has-twist" : ""}">${escapeHTML(pairing)}</p>` : ""}
         </div>
+        </a>
+        ${draft ? "" : `<button class="restock-button" type="button" data-restock-item="${escapeHTML(item.href.slice(1, -1))}" data-restock-name="${escapeHTML(item.name)}" aria-label="Notify me when ${escapeHTML(item.name)} is in stock">Notify me</button>`}
       `;
       grid.append(card);
     }

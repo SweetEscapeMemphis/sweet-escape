@@ -233,6 +233,7 @@
         <p class="source-line">${escapeHTML(sourceDetails.join(" | "))}</p>
         ${flavor.nutritionSourceUrl ? `<p class="source-line">${escapeHTML(flavor.nutritionSource || "Manufacturer")}: <a href="${escapeHTML(flavor.nutritionSourceUrl)}" target="_blank" rel="noopener noreferrer">Official nutrition label (PDF)</a></p>` : ""}
         <a class="item-page-link" href="/scoops/${encodeURIComponent(flavor.id)}/">View ${escapeHTML(flavor.name)} page <span aria-hidden="true">→</span></a>
+        <button class="restock-button" type="button" data-restock-item="scoops/${escapeHTML(flavor.id)}" data-restock-name="${escapeHTML(flavor.name)}" aria-label="Notify me when ${escapeHTML(flavor.name)} is in stock">Notify me</button>
       </div>
     `;
   }

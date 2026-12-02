@@ -197,6 +197,7 @@
         <h3><a class="product-name-link" href="/yogurt/${encodeURIComponent(flavor.id)}/">${escapeHTML(flavor.name)}</a></h3>
         <p class="yogurt-description">${escapeHTML(flavor.description)}</p>
         <a class="item-page-link" href="/yogurt/${encodeURIComponent(flavor.id)}/">View ${escapeHTML(flavor.name)} page <span aria-hidden="true">→</span></a>
+        <button class="restock-button" type="button" data-restock-item="yogurt/${escapeHTML(flavor.id)}" data-restock-name="${escapeHTML(flavor.name)}" aria-label="Notify me when ${escapeHTML(flavor.name)} is in stock">Notify me</button>
 
         <div class="yogurt-declared" aria-label="Declared allergens">
           <strong>Allergens</strong>

@@ -1,0 +1,202 @@
+const SHOP = 'https://www.sweetescapememphis.com';
+const SIGNUP_PREFIX = 'alert:';
+const DAY = 86400000;
+
+function checkPublishedStock() {
+  const stock = publishedStock_();
+  const catalog = catalog_();
+  withLock_((store) => {
+    const now = Date.now();
+    let quota = Math.min(30, MailApp.getRemainingDailyQuota());
+    for (const [key, value] of Object.entries(store.getProperties())) {
+      if (!key.startsWith(SIGNUP_PREFIX)) continue;
+      const signup = JSON.parse(value);
+      if (now >= signup.expires || !catalog[signup.item]) {
+        store.deleteProperty(key);
+        continue;
+      }
+      const availability = availability_(stock, signup.item);
+      if (signup.waitForOutOfStock && availability === false) {
+        signup.waitForOutOfStock = false;
+        store.setProperty(key, JSON.stringify(signup));
+      }
+      if (!signup.confirmed || signup.waitForOutOfStock || availability !== true || quota <= 0) continue;
+      try {
+        MailApp.sendEmail({
+          to: signup.email,
+          name: 'Sweet Escape Memphis',
+          subject: `${catalog[signup.item]} is back at Sweet Escape`,
+          body: `${catalog[signup.item]} is listed on the live menu at Sweet Escape Memphis.\n\nSee what’s available: ${SHOP}/stock.html#stock-list\nItem details: ${SHOP}/${signup.item}/\n\nThis was the one-time alert you requested. Availability can change throughout the day.`,
+        });
+      } catch (error) {
+        console.warn('Restock email failed and will be retried.');
+        continue;
+      }
+      quota--;
+      store.deleteProperty(key);
+    }
+  });
+}
+
+function installStockTrigger() {
+  if (!ScriptApp.getProjectTriggers().some((trigger) => trigger.getHandlerFunction() === 'checkPublishedStock')) {
+    ScriptApp.newTrigger('checkPublishedStock').timeBased().everyMinutes(5).create();
+  }
+}
+
+function doGet(event) {
+  const { action, token } = event.parameter;
+  if (action === 'health') {
+    const menu = publishedStock_();
+    return ContentService.createTextOutput(JSON.stringify({ ok: true, updatedAt: menu.updatedAt })).setMimeType(ContentService.MimeType.JSON);
+  }
+  if (!['confirm', 'cancel'].includes(action) || !validToken_(token)) return expired_();
+  const signup = findSignup_(PropertiesService.getScriptProperties(), token);
+  if (!signup) return expired_();
+  const intent = action === 'confirm' ? 'Confirm my alert' : 'Cancel my alert';
+  return page_(intent, 'Select the button below to finish.', signup.item,
+    `<form method="post" action="${html_(serviceUrl_())}" target="_top"><input type="hidden" name="action" value="${action}"><input type="hidden" name="token" value="${html_(token)}"><button type="submit">${intent}</button></form>`);
+}
+
+function doPost(event) {
+  const { action, token } = event.parameter;
+  try {
+    if (action === 'signup') return signUp_(event.parameter);
+    if (!['confirm', 'cancel'].includes(action) || !validToken_(token)) return expired_();
+    return withLock_((store) => {
+      const signup = findSignup_(store, token);
+      if (!signup) return expired_();
+      const key = SIGNUP_PREFIX + token.split('.')[0];
+      if (action === 'cancel') {
+        store.deleteProperty(key);
+        return page_('Alert canceled', 'Your restock alert has been removed.', signup.item);
+      }
+      if (!signup.confirmed) {
+        signup.confirmed = true;
+        signup.expires = Date.now() + 365 * DAY;
+        store.setProperty(key, JSON.stringify(signup));
+      }
+      return page_('Your alert is confirmed', 'We’ll email you once this item next appears on the live stock page.', signup.item);
+    });
+  } catch (error) {
+    return page_('Please try again', 'We couldn’t finish your request right now.');
+  }
+}
+
+function signUp_({ item, email, website }) {
+  if (!/^(scoops|yogurt|gelato|specialties)\/[a-z0-9-]{1,80}$/.test(item || '') || website) return page_('Please try again', 'Open an item on the menu to request an alert.');
+  const address = String(email || '').trim().toLowerCase();
+  if (address.length > 254 || !/^[a-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.[a-z]{2,63}$/.test(address)) {
+    return page_('Check your email address', 'Go back to the item and enter a valid email address.', item);
+  }
+  const name = catalog_()[item];
+  if (!name) return page_('Item unavailable', 'Choose an item from the current catalog.');
+  const stock = publishedStock_();
+  const key = digest_(`${address}\n${item}`);
+  return withLock_((store) => {
+    const now = Date.now();
+    const storageKey = SIGNUP_PREFIX + key;
+    const previous = JSON.parse(store.getProperty(storageKey) || 'null');
+    const title = 'Check your inbox';
+    const copy = 'If this alert isn’t already confirmed, look for an email from Sweet Escape and open the confirmation link.';
+    if (previous?.expires > now && (previous.confirmed || now - previous.created < 15 * 60000)) return page_(title, copy, item);
+    // Bound anonymous confirmation mail so restock alerts retain sending capacity.
+    const limit = JSON.parse(store.getProperty('signupQuota') || 'null');
+    const window = limit?.until > now ? limit : { until: now + DAY, count: 0 };
+    if (window.count >= 40 || MailApp.getRemainingDailyQuota() <= 20) {
+      return page_('Please try again later', 'Restock signups have reached today’s email limit.', item);
+    }
+    const token = `${key}.${Utilities.getUuid()}${Utilities.getUuid()}`;
+    const signup = {
+      item, email: address, token, created: now, expires: now + 2 * DAY,
+      confirmed: false, waitForOutOfStock: availability_(stock, item) === true,
+    };
+    const link = `${serviceUrl_()}?token=${encodeURIComponent(token)}`;
+    // Persist before sending so a confirmation link always has a record.
+    window.count++;
+    store.setProperties({ [storageKey]: JSON.stringify(signup), signupQuota: JSON.stringify(window) });
+    try {
+      MailApp.sendEmail({
+        to: address,
+        name: 'Sweet Escape Memphis',
+        subject: `Confirm your Sweet Escape alert for ${name}`,
+        body: `You requested a one-time email when ${name} is next in stock at Sweet Escape Memphis.\n\nConfirm your alert within two days: ${link}&action=confirm\n\nCancel this request: ${link}&action=cancel\n\nIf you didn’t request this alert, you can ignore this email.`,
+      });
+    } catch (error) {
+      if (previous) store.setProperty(storageKey, JSON.stringify(previous));
+      else store.deleteProperty(storageKey);
+      throw error;
+    }
+    return page_(title, copy, item);
+  });
+}
+
+function catalog_() {
+  const cache = CacheService.getScriptCache();
+  const cached = cache.get('restockCatalog');
+  if (cached) return JSON.parse(cached);
+  const catalog = fetchJson_('/data/restock-items.json');
+  cache.put('restockCatalog', JSON.stringify(catalog), 300);
+  return catalog;
+}
+
+function publishedStock_() {
+  const stock = fetchJson_(`/data/stock.json?restock=${Date.now()}`);
+  if (!Number.isFinite(Date.parse(stock?.updatedAt)) || ['scoops', 'yogurt', 'gelato', 'specialties'].some((group) => {
+    const items = stock[group];
+    return (group !== 'specialties' || items !== undefined) && items !== '*' && (!Array.isArray(items) || items.some((id) => typeof id !== 'string'));
+  })) throw new Error('Invalid published stock');
+  return stock;
+}
+
+function fetchJson_(path) {
+  const response = UrlFetchApp.fetch(SHOP + path);
+  return JSON.parse(response.getContentText());
+}
+
+function availability_(stock, item) {
+  const [group, id] = item.split('/');
+  const available = stock[group];
+  return available === undefined ? null : available === '*' || available.includes(id);
+}
+
+function withLock_(callback) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    return callback(PropertiesService.getScriptProperties());
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function digest_(value) {
+  return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, value)).replace(/=+$/, '');
+}
+
+function validToken_(token) {
+  return /^[a-zA-Z0-9_-]{43}\.[0-9a-f-]{72}$/.test(token || '');
+}
+
+function findSignup_(store, token) {
+  const signup = JSON.parse(store.getProperty(SIGNUP_PREFIX + token.split('.')[0]) || 'null');
+  return signup?.token === token && signup.expires > Date.now() ? signup : null;
+}
+
+function serviceUrl_() {
+  return ScriptApp.getService().getUrl();
+}
+
+function expired_() {
+  return page_('This link has expired', 'Open the catalog to request a new stock alert.');
+}
+
+function page_(title, message, item, form = '') {
+  const returnUrl = item ? `${SHOP}/${item}/` : `${SHOP}/stock.html`;
+  return HtmlService.createHtmlOutput(`<html lang="en"><head><base target="_top"><style>body{font:1rem/1.5 system-ui,sans-serif;color:#341b31;background:#fffaf6;margin:0;padding:2rem 1rem}main{box-sizing:border-box;max-width:32rem;margin:8vh auto;padding:clamp(1.25rem,5vw,2.5rem);background:#fff;border:1px solid #ead6e0;border-radius:1.25rem}h1{line-height:1.1;margin:.5rem 0 1rem}a{color:#77254c}button{padding:.65rem 1rem;font:inherit;font-weight:700;color:#fff;background:#77254c;border:0;border-radius:.5rem;cursor:pointer}</style></head><body><main><strong>Sweet Escape Memphis</strong><h1>${html_(title)}</h1><p>${html_(message)}</p>${form}<p><a href="${html_(returnUrl)}">Back to Sweet Escape</a></p></main></body></html>`)
+    .setTitle(`${title} | Sweet Escape`).addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+function html_(text) {
+  return String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+}

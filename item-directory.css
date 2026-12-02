@@ -11,3 +11,6 @@
 .directory-group li span { color: var(--muted, #6b5c55); font-size: .78rem; text-align: right; }
 .directory-note { margin-top: 3rem; border: 1px solid var(--line, #f0e3dc); border-radius: 14px; background: #fff0f3; padding: 1.4rem 1.6rem; }
 @media (max-width: 540px) { .directory-group ul { grid-template-columns: 1fr; } }
+
+.restock-enabled .directory-group li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+.restock-enabled .directory-group li .restock-button { grid-column: 1 / -1; }

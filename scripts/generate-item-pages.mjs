@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { restockAssets, restockButton } from "./restock-markup.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const origin = "https://www.sweetescapememphis.com";
@@ -20,79 +21,7 @@ const yogurtPayload = load("data/yogurt-flavors.js");
 const gelatoPayload = load("data/gelato-flavors.js");
 const pngScoops = new Set(["rocky-road", "udderly-chocolate"]);
 
-const specialties = [
-  {
-    id: "cookie-dough-base",
-    name: "Cookie Dough Sundae",
-    category: "Warm specialty",
-    description: "Freshly baked chocolate-chip cookie dough with your choice of one ice cream scoop on top.",
-    image: "assets/specialties/cookie-dough-sundae-photo-20261113.webp",
-    alt: "Cookie dough sundae with vanilla ice cream in a Sweet Escape paper cup",
-    width: 1000,
-    height: 1000,
-  },
-  {
-    id: "brownie-base",
-    name: "Brownie Sundae",
-    category: "Warm specialty",
-    description: "A warm brownie topped with your choice of one ice cream scoop.",
-    image: "assets/specialties/brownie-sundae-photo-20261113.webp",
-    alt: "Brownie sundae with vanilla ice cream in a Sweet Escape paper cup",
-    width: 1000,
-    height: 1000,
-  },
-  {
-    id: "cinnamon-roll-sundae",
-    name: "Cinnamon Roll Sundae",
-    category: "Warm specialty",
-    description: "A warm cinnamon roll topped with creamy icing, a scoop of ice cream, and a finishing drizzle.",
-    image: "assets/specialties/cinnamon-roll-sundae-hero-20261113.webp",
-    alt: "Cinnamon roll sundae with icing, ice cream, and a drizzle in a compostable tray",
-    width: 1000,
-    height: 1000,
-    pageUpdated: "2026-11-13",
-  },
-  {
-    id: "dubai-dream",
-    name: "Dubai Dream",
-    category: "Signature specialty",
-    description: "Two scoops layered with rich Dubai chocolate filling, pistachio cream, and crisp kataifi.",
-    image: "assets/specialties/dubai-dream-photo-20261113.webp",
-    alt: "Dubai Dream in a Sweet Escape cup with whipped cream and pistachio drizzle",
-    width: 1000,
-    height: 1000,
-  },
-  {
-    id: "ice-cream-nachos",
-    name: "Ice Cream Nachos",
-    category: "Shareable specialty",
-    description: "Two scoops of your choice served with crisp round waffle chips for dipping.",
-    image: "assets/specialties/ice-cream-nachos.webp",
-    alt: "Two scoops of ice cream surrounded by round waffle chips",
-    width: 1000,
-    height: 1000,
-  },
-  {
-    id: "cookie-ice-cream-sandwich",
-    name: "Cookie Ice Cream Sandwich",
-    category: "Hand-built specialty",
-    description: "Your choice of ice cream pressed between two chocolate-chip cookies.",
-    image: "assets/specialties/cookie-ice-cream-sandwich.webp",
-    alt: "Chocolate-chip cookie ice cream sandwich with vanilla ice cream",
-    width: 960,
-    height: 1440,
-  },
-  {
-    id: "self-serve-frozen-yogurt",
-    name: "Self-Serve Froyo & Toppings",
-    category: "Self-serve specialty",
-    description: "Swirl your frozen yogurt, then visit the self-serve topping station to finish it your way.",
-    image: "assets/specialties/self-serve-froyo-photo-20261113.webp",
-    alt: "Pink and vanilla frozen yogurt swirl in a Sweet Escape paper cup",
-    width: 1000,
-    height: 1000,
-  },
-];
+const specialties = load("data/specialty-items.js").items;
 
 const groups = [
   {
@@ -168,6 +97,8 @@ for (const group of groups) {
 }
 
 updateSitemap(urls);
+const restockCatalog = Object.fromEntries(groups.flatMap(({ directory, items }) => items.map(({ id, name }) => [`${directory}/${id}`, name])));
+fs.writeFileSync(path.join(root, "data/restock-items.json"), `${JSON.stringify(restockCatalog, null, 2)}\n`);
 console.log(`Generated ${selectedPages.size || urls.length} standalone item pages and updated sitemap.xml.`);
 
 function renderPage(group, item, previous, next) {
@@ -225,7 +156,8 @@ function renderPage(group, item, previous, next) {
     <link rel="stylesheet" href="/home.css?v=20260903-2">
     <link rel="stylesheet" href="/site-actions.css?v=20260827-1">
     <link rel="stylesheet" href="/item-detail.css?v=20260923-1">
-    <script defer src="/item-detail.js?v=20260923-1"></script>
+    <script defer src="/item-detail.js?v=20261202-stock"></script>
+    ${restockAssets}
     <script defer src="/analytics.js?v=20260923-2"></script>
       <link rel="stylesheet" href="/preferred-source.css?v=20261031-1">
     <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
@@ -244,7 +176,7 @@ function renderPage(group, item, previous, next) {
               <h1>${escape(item.name)}</h1>
               <p class="item-description">${escape(description)}</p>
               <p class="item-status" data-item-status data-group="${group.stockKey}" data-item-id="${escape(item.id)}">Checking today’s published menu…</p>
-              <div class="item-actions"><a class="home-button primary" href="/stock.html">Check today’s menu</a><a class="home-button secondary" href="${group.back}">Browse all ${group.label.toLowerCase()}</a></div>
+              <div class="item-actions"><a class="home-button primary" href="/stock.html">Check today’s menu</a><a class="home-button secondary" href="${group.back}">Browse all ${group.label.toLowerCase()}</a>${restockButton(group.directory, item.id, item.name)}</div>
             </div>
           </div>
           ${group.details(item).trim()}

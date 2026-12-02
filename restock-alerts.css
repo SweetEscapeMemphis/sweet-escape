@@ -1,0 +1,111 @@
+html:not(.restock-enabled) .restock-button {
+  display: none;
+}
+
+.restock-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-height: 42px;
+  padding: .45rem .8rem;
+  border: 1px solid #aa6488;
+  border-radius: .45rem;
+  background: #fff;
+  color: #75224b;
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.restock-button:hover {
+  background: #fff0f6;
+}
+
+.restock-button:focus-visible,
+.restock-dialog :focus-visible {
+  outline: 2px solid #75224b;
+  outline-offset: 3px;
+}
+
+.flavor-card .restock-button,
+.yogurt-card .restock-button,
+.gelato-card .restock-button,
+.specialty-card .restock-button {
+  margin-top: .7rem;
+}
+
+.restock-dialog {
+  box-sizing: border-box;
+  width: min(32rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: clamp(1.25rem, 5vw, 2rem);
+  border: 1px solid #efccd9;
+  border-radius: 1rem;
+  background: #fffaf6;
+  color: #341b31;
+  box-shadow: 0 1rem 3rem #341b3140;
+}
+
+.restock-dialog::backdrop {
+  background: #261622a6;
+}
+
+.restock-dialog h2 {
+  margin: .1rem 2.4rem .85rem 0;
+  font-size: clamp(1.35rem, 5vw, 1.85rem);
+  line-height: 1.15;
+}
+
+.restock-dialog p {
+  margin: 0 0 1.3rem;
+  line-height: 1.55;
+}
+
+.restock-close {
+  position: absolute;
+  inset: .75rem .75rem auto auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: #ffe9f2;
+  color: #75224b;
+  font: 1.5rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.restock-dialog form {
+  display: grid;
+  gap: .5rem;
+}
+
+.restock-dialog label {
+  font-weight: 750;
+}
+
+.restock-dialog input[type='email'] {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 46px;
+  padding: .55rem .7rem;
+  border: 1px solid #aa6488;
+  border-radius: .45rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.restock-submit {
+  min-height: 46px;
+  margin-top: .4rem;
+  padding: .6rem .8rem;
+  border: 0;
+  border-radius: .45rem;
+  background: #75224b;
+  color: #fff;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
