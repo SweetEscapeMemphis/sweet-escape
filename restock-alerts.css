@@ -109,3 +109,25 @@ html:not(.restock-enabled) .restock-button {
   font-weight: 750;
   cursor: pointer;
 }
+
+.restock-dialog [hidden], .restock-message:empty {
+  display: none;
+}
+
+.restock-account {
+  padding: .55rem .7rem;
+  border: 1px solid #efccd9;
+  border-radius: .45rem;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+
+.restock-message {
+  color: #75224b;
+  font-size: .9rem;
+}
+
+.restock-submit:disabled {
+  cursor: wait;
+  opacity: .75;
+}

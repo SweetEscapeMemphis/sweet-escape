@@ -1,6 +1,8 @@
 const SHOP = 'https://www.sweetescapememphis.com';
 const SIGNUP_PREFIX = 'alert:';
 const DAY = 86400000;
+const FIREBASE_PROJECT = 'sweet-escape-accounts';
+const FIREBASE_WEB_KEY = 'AIzaSyCMXuKwPc4TyeAwG4rRuwmvDw8A0_Xep5I';
 
 function checkPublishedStock() {
   const stock = publishedStock_();
@@ -62,6 +64,13 @@ function doPost(event) {
   const { action, token } = event.parameter;
   try {
     if (action === 'signup') return signUp_(event.parameter);
+    if (action === 'account-signup') {
+      const { item, website, idToken } = event.parameter;
+      const email = accountEmail_(idToken);
+      if (!email) return page_('Sign in again', 'Open your Sweet Escape account to sign in again, then request the alert.', undefined,
+        `<p><a href="${SHOP}/account/">Open your account</a></p>`);
+      return signUp_({ item, website, email });
+    }
     if (!['confirm', 'cancel'].includes(action) || !validToken_(token)) return expired_();
     return withLock_((store) => {
       const signup = findSignup_(store, token);
@@ -81,6 +90,27 @@ function doPost(event) {
   } catch (error) {
     return page_('Please try again', 'We couldn’t finish your request right now.');
   }
+}
+
+function accountEmail_(idToken) {
+  if (!idToken || idToken.length > 4096 || !/^[\w-]+\.[\w-]+\.[\w-]+$/.test(idToken)) return null;
+  let claims;
+  try {
+    const payload = idToken.split('.')[1];
+    const padded = payload.padEnd(Math.ceil(payload.length / 4) * 4, '=');
+    claims = JSON.parse(Utilities.newBlob(Utilities.base64DecodeWebSafe(padded)).getDataAsString());
+  } catch {
+    return null;
+  }
+  if (claims?.aud !== FIREBASE_PROJECT || claims.iss !== `https://securetoken.google.com/${FIREBASE_PROJECT}` || typeof claims.sub !== 'string' || !claims.sub || !Number.isFinite(claims.exp) || claims.exp <= Date.now() / 1000) return null;
+  // These claims only select this project. Identity Platform verifies the token before we trust the account.
+  const response = UrlFetchApp.fetch(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${FIREBASE_WEB_KEY}`, {
+    method: 'post', contentType: 'application/json', payload: JSON.stringify({ idToken }),
+    muteHttpExceptions: true, followRedirects: false,
+  });
+  if (response.getResponseCode() !== 200) return null;
+  const [user] = JSON.parse(response.getContentText()).users || [];
+  return user?.localId === claims.sub && user.emailVerified && !user.disabled ? user.email : null;
 }
 
 function signUp_({ item, email, website }) {

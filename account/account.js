@@ -1,4 +1,4 @@
-import { firebaseConfig } from "./firebase-config.js?v=1";
+import { getAccountAuth } from "./firebase-auth.js?v=1";
 
 const signedOut = document.querySelector("#account-signed-out");
 const profile = document.querySelector("#account-profile");
@@ -10,12 +10,7 @@ const signInButton = document.querySelector("#account-sign-in");
 const signOutButton = document.querySelector("#account-sign-out");
 
 try {
-  if (!firebaseConfig) throw new Error("Missing Firebase web configuration");
-  const [firebaseApp, firebaseAuth] = await Promise.all([
-    import("https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js"),
-    import("https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js"),
-  ]);
-  const auth = firebaseAuth.getAuth(firebaseApp.initializeApp(firebaseConfig));
+  const { auth, firebaseAuth } = await getAccountAuth();
   const google = new firebaseAuth.GoogleAuthProvider();
   google.setCustomParameters({ prompt: "select_account" });
   let focusAfterChange = false;

@@ -15,6 +15,8 @@ function service() {
   const triggers = [];
   let stock = { updatedAt: "2026-12-02T12:00:00Z", scoops: [], yogurt: [], gelato: [] };
   let failDelivery = false;
+  let firebaseAccount;
+  let lookupCount = 0;
   const context = vm.createContext({
     console: { warn() {} },
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
@@ -30,10 +32,20 @@ function service() {
       sent.push(mail);
     } },
     CacheService: { getScriptCache: () => ({ get: () => null, put() {} }) },
-    UrlFetchApp: { fetch: (url) => ({ getContentText: () => {
-      assert.equal(new URL(url).origin, "https://www.sweetescapememphis.com");
-      return JSON.stringify(url.includes("/data/stock.json?") ? stock : catalog);
-    } }) },
+    UrlFetchApp: { fetch: (url, options) => {
+      const origin = new URL(url).origin;
+      if (origin === "https://identitytoolkit.googleapis.com") {
+        lookupCount++;
+        const { idToken } = JSON.parse(options.payload);
+        const accepted = firebaseAccount?.token === idToken;
+        return {
+          getResponseCode: () => accepted ? 200 : 400,
+          getContentText: () => JSON.stringify({ users: accepted ? [firebaseAccount.profile] : [] }),
+        };
+      }
+      assert.equal(origin, "https://www.sweetescapememphis.com");
+      return { getContentText: () => JSON.stringify(url.includes("/data/stock.json?") ? stock : catalog) };
+    } },
     ScriptApp: {
       getService: () => ({ getUrl: () => endpoint }),
       getProjectTriggers: () => triggers.map((name) => ({ getHandlerFunction: () => name })),
@@ -44,6 +56,8 @@ function service() {
     },
     Utilities: {
       getUuid: randomUUID,
+      base64DecodeWebSafe: (value) => Buffer.from(value, "base64url"),
+      newBlob: (bytes) => ({ getDataAsString: () => bytes.toString("utf8") }),
       DigestAlgorithm: { SHA_256: "sha256" },
       computeDigest: (algorithm, value) => createHash(algorithm).update(value).digest(),
       base64EncodeWebSafe: (bytes) => bytes.toString("base64url"),
@@ -53,6 +67,8 @@ function service() {
   vm.runInContext(backend, context);
   return {
     sent, properties, triggers,
+    get lookupCount() { return lookupCount; },
+    setFirebaseAccount: (token, profile) => { firebaseAccount = { token, profile }; },
     post: (parameter) => context.doPost({ parameter }).markup,
     get: (parameter) => context.doGet({ parameter }).markup,
     poll: () => context.checkPublishedStock(),
@@ -149,4 +165,38 @@ test("every listed item has its own alert control in the directory and its detai
     assert.ok(directory.includes(control), id);
     assert.ok(readFileSync(new URL(`../${id}/index.html`, import.meta.url), "utf8").includes(control), id);
   }
+});
+
+
+function accountToken(overrides = {}) {
+  const project = "sweet-escape-accounts";
+  const claims = { aud: project, iss: `https://securetoken.google.com/${project}`, sub: "test-user", exp: Math.floor(Date.now() / 1000) + 3600, ...overrides };
+  return `header.${Buffer.from(JSON.stringify(claims)).toString("base64url")}.signature`;
+}
+
+test("account alerts use the verified Firebase email and retain the confirmation flow", () => {
+  const api = service();
+  const idToken = accountToken();
+  api.setFirebaseAccount(idToken, { localId: "test-user", email, emailVerified: true });
+  assert.match(api.post({ action: "account-signup", item: "scoops/chocolate", idToken, email: "unrelated@example.com" }), /Check your inbox/);
+  assert.equal(api.sent.length, 1);
+  assert.equal(api.sent[0].to, email);
+  assert.match(confirm(api), /Your alert is confirmed/);
+});
+
+test("account alerts reject mismatched, expired, unverified, and unrecognized account tokens", () => {
+  const api = service();
+  const post = (idToken) => api.post({ action: "account-signup", item: "scoops/chocolate", idToken });
+  assert.match(post(accountToken({ aud: "elsewhere" })), /Sign in again/);
+  assert.match(post(accountToken({ exp: 1 })), /Sign in again/);
+  assert.equal(api.lookupCount, 0);
+  const idToken = accountToken();
+  assert.match(post(idToken), /Sign in again/);
+  api.setFirebaseAccount(idToken, { localId: "other-user", email, emailVerified: true });
+  assert.match(post(idToken), /Sign in again/);
+  api.setFirebaseAccount(idToken, { localId: "test-user", email, emailVerified: false });
+  assert.match(post(idToken), /Sign in again/);
+  api.setFirebaseAccount(idToken, { localId: "test-user", email, emailVerified: true, disabled: true });
+  assert.match(post(idToken), /Sign in again/);
+  assert.equal(api.sent.length, 0);
 });

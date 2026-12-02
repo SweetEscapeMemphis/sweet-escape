@@ -67,7 +67,9 @@ printer routing, and completed delivery still require a real operational test.
 ## Back-in-stock email alerts
 
 Customers can request a one-time email for any listed product, then confirm the
-request by email. An alert requested for an item already on the live menu waits
+request by email. Signed-in customers can use their Google account email directly.
+The Apps Script validates their Firebase sign-in before choosing the recipient.
+An alert requested for an item already on the live menu waits
 for it to leave the menu and return. Confirmed requests expire after one year.
 
 In Stock Manager, check the individual flavors and specialties that are
