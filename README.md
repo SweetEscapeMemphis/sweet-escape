@@ -88,3 +88,15 @@ also updates the public list of items eligible for alerts in
 `data/restock-items.json`. Regenerate `item-directory.html` with
 `node scripts/generate-item-directory.mjs`. Run the alert tests with
 `node --test scripts/restock.test.mjs`.
+
+## Customer accounts
+
+`/account/` uses Firebase Authentication and Google sign-in. The Firebase project
+`Sweet Escape Accounts` is owned by the shop's Google account. Authentication
+uses the Spark plan. The Firebase dashboard lists the customer accounts under
+Authentication → Users. The `account/firebase-config.js` file contains public
+web app configuration. Keep administrative credentials out of the website.
+
+The Firebase Authentication authorized domain is `www.sweetescapememphis.com`.
+Recheck this setting and run a sign-in and sign-out on the live site if its
+hostname changes. The Firebase SDK loads only on the Account page.

@@ -1,0 +1,84 @@
+.account-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  align-items: stretch;
+  max-width: 67rem;
+  margin: clamp(1.5rem, 6vw, 5rem) auto 0;
+  padding: 0 clamp(1rem, 5vw, 2rem);
+}
+
+.account-card {
+  min-width: 0;
+  padding: clamp(1.4rem, 5vw, 3rem);
+  border: 1px solid #ecd5e2;
+  border-radius: 1.2rem 0 0 1.2rem;
+  background: #fff3f6;
+}
+
+.account-card h1 {
+  margin: 0 0 1rem;
+  max-width: 15ch;
+  font-family: var(--display-font);
+  font-size: clamp(2.05rem, 5vw, 3.95rem);
+  line-height: 1.06;
+}
+
+.account-card p { max-width: 43ch; }
+.account-card [hidden], .account-status:empty { display: none; }
+
+.account-status {
+  color: #693650;
+  font-size: .925rem;
+  font-weight: 650;
+}
+
+.account-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 36rem;
+  object-fit: cover;
+  border-radius: 0 1.2rem 1.2rem 0;
+}
+
+.google-signin {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  border: 1px solid #747775;
+  border-radius: 4px;
+  background: #fff;
+  color: #1f1f1f;
+  font: 500 14px Roboto, Arial, sans-serif;
+  cursor: pointer;
+}
+
+.google-signin:hover:not(:disabled) { background: #f8faff; }
+.account-card button:disabled { cursor: wait; opacity: .75; }
+.account-card :focus-visible { outline: 2px solid #8d2758; outline-offset: 3px; }
+
+.account-details {
+  display: grid;
+  gap: .65rem;
+  margin: 1.25rem 0;
+}
+
+.account-details dt { font-size: .8rem; font-weight: 800; color: #693650; }
+.account-details dd { margin: 0; overflow-wrap: anywhere; }
+
+.account-privacy {
+  margin-top: 1.5rem;
+  font-size: .85rem;
+}
+
+.account-privacy summary { width: fit-content; cursor: pointer; }
+.account-privacy a { overflow-wrap: anywhere; }
+.account-footer { padding: 1.3rem 1rem; text-align: center; font-weight: 750; }
+
+@media (max-width: 670px) {
+  .account-main { grid-template-columns: minmax(0, 1fr); }
+  .account-card { border-radius: 1.2rem 1.2rem 0 0; }
+  .account-photo { height: clamp(8rem, 35vw, 13rem); border-radius: 0 0 1.2rem 1.2rem; object-position: center 55%; }
+}

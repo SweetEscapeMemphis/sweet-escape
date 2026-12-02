@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, follow">
+    <title>Your Account | Sweet Escape Memphis</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+    <link rel="stylesheet" href="/home.css?v=20260822-7">
+    <link rel="stylesheet" href="/account/account.css?v=1">
+    <script type="module" src="/account/account.js?v=1"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to account</a>
+    <header class="home-topbar" id="top">
+      <a class="home-brand" href="/" aria-label="Sweet Escape home"><span class="brand-wordmark"><span>Sweet</span> Escape</span></a>
+      <nav class="home-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/account/" aria-current="page" class="is-current">Account</a>
+        <a href="/stock.html">In stock</a>
+        <a href="/visit.html">Visit</a>
+      </nav>
+    </header>
+    <main class="account-main" id="main-content">
+      <div class="account-card">
+        <h1>Your Sweet Escape account</h1>
+        <div id="account-signed-out" hidden>
+          <p>Use your Google account to sign in or create a Sweet Escape account.</p>
+          <button class="google-signin" id="account-sign-in" type="button">
+            <img src="/account/google-g.png" alt="" width="18" height="18">
+            <span>Sign in with Google</span>
+          </button>
+        </div>
+        <div id="account-profile" hidden>
+          <dl class="account-details">
+            <div id="account-name-row" hidden><dt>Name</dt><dd id="account-name"></dd></div>
+            <div><dt>Email</dt><dd id="account-email"></dd></div>
+          </dl>
+          <button class="home-button secondary" id="account-sign-out" type="button">Sign out</button>
+        </div>
+        <p class="account-status" id="account-status" role="status">Checking your sign-in…</p>
+        <noscript><p>Enable JavaScript to sign in to Sweet Escape.</p></noscript>
+        <details class="account-privacy" id="account-privacy">
+          <summary>Account privacy</summary>
+          <p>Sweet Escape uses Firebase Authentication to manage sign-in and store your account name and email. To request removal of your website account, email <a href="mailto:sweetescapememphis@gmail.com">sweetescapememphis@gmail.com</a>.</p>
+        </details>
+      </div>
+      <img class="account-photo" src="/assets/specialties/dubai-dream-photo-20261113.webp" alt="" width="1000" height="1000" decoding="async">
+    </main>
+    <footer class="account-footer"><a href="/stock.html">Browse the live menu</a></footer>
+  </body>
+</html>
