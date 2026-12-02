@@ -1,6 +1,6 @@
 (function () {
   // Public Google Apps Script web app URL. An empty value keeps signup controls hidden.
-  const endpoint = "";
+  const endpoint = "https://script.google.com/macros/s/AKfycbx1Q6FVrXhLL7PAGb5EpQIonuL8jigUzVyYI1B_pg03b77gA4UWHGs7eNSjtdBw6nzb4g/exec";
   if (!endpoint) return;
 
   document.documentElement.classList.add("restock-enabled");
