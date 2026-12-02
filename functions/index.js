@@ -47,7 +47,7 @@ export const cloverRewardsAccount = onCall(options, async (request) => {
     const config = settings.value() ?? {};
     const db = getFirestore();
     const accessToken = createCloverTokenProvider({ db, config });
-    const ready = cloverConfigured(config) && typeof config.REWARDS_PHONE_KEY === "string" &&
+    const ready = cloverConfigured(config, { sandboxOnly: local }) && typeof config.REWARDS_PHONE_KEY === "string" &&
       config.REWARDS_PHONE_KEY.length >= 32 && Boolean(process.env.FIREBASE_WEB_API_KEY);
     const service = createRewardsService({
       db, ready, phoneKey: config.REWARDS_PHONE_KEY,

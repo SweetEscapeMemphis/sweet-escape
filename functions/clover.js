@@ -6,12 +6,23 @@ const production = "https://api.clover.com";
 const unavailable = () => new RewardsError("unavailable", "clover-unavailable");
 const BASE_URLS = new Set([sandbox, production]);
 
-export function cloverConfigured(config) {
+function directToken(config) {
+  if (config.CLOVER_API_BASE_URL === sandbox) return config.CLOVER_API_TOKEN;
+  if (config.CLOVER_API_BASE_URL === production) return config.CLOVER_MERCHANT_API_TOKEN;
+  return undefined;
+}
+
+export function cloverConfigured(config, { sandboxOnly = false } = {}) {
   const { CLOVER_API_BASE_URL: base, CLOVER_MERCHANT_ID: merchant, CLOVER_OAUTH_CLIENT_ID: appId,
-    CLOVER_INITIAL_REFRESH_TOKEN: initial, CLOVER_API_TOKEN: testToken, CLOVER_TOKEN_KEY: key } = config;
-  return BASE_URLS.has(base) && /^[A-Za-z0-9_-]{3,60}$/.test(merchant ?? "") && (
-    (base === sandbox && Boolean(testToken)) || Boolean(appId && initial && typeof key === "string" && key.length >= 32)
-  );
+    CLOVER_INITIAL_REFRESH_TOKEN: initial, CLOVER_TOKEN_KEY: key } = config;
+  if (!BASE_URLS.has(base) || (sandboxOnly && base !== sandbox) ||
+      typeof merchant !== "string" || !/^[A-Za-z0-9_-]{3,60}$/.test(merchant)) return false;
+
+  const token = directToken(config);
+  if (token !== undefined && token !== "") {
+    return typeof token === "string" && /^[A-Za-z0-9._~+/=-]{1,1024}$/.test(token);
+  }
+  return Boolean(appId && initial && typeof key === "string" && key.length >= 32);
 }
 
 async function cloverJson(fetcher, url, options) {
@@ -86,10 +97,11 @@ function tokenEncryption(value, context) {
 
 export function createCloverTokenProvider({ db, config, fetcher = fetch, now = Date.now }) {
   const { CLOVER_API_BASE_URL: base, CLOVER_MERCHANT_ID: merchant, CLOVER_OAUTH_CLIENT_ID: appId,
-    CLOVER_INITIAL_REFRESH_TOKEN: initial, CLOVER_API_TOKEN: testToken, CLOVER_TOKEN_KEY: key } = config;
+    CLOVER_INITIAL_REFRESH_TOKEN: initial, CLOVER_TOKEN_KEY: key } = config;
   return async function accessToken() {
     if (!cloverConfigured(config)) throw unavailable();
-    if (base === sandbox && testToken) return testToken;
+    const token = directToken(config);
+    if (token) return token;
     const context = `${base}/${merchant}/${appId}`;
     const encryption = tokenEncryption(key, context);
     const state = db.doc(`rewardsCredentials/${createHash("sha256").update(context).digest("hex")}`);

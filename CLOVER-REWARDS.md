@@ -19,8 +19,9 @@ The function compares the normalized, verified number with phone numbers on
 Clover's documented Customers endpoint. Clover formats numbers in more than
 one way, so the function normalizes customer phone records across pages. It
 fails closed on duplicates, incomplete pagination, or service errors. Only a
-single verified match is eligible for a link. The function does not write to
-Clover customer, rewards, order, or payment records.
+single verified match is eligible for a link. The Clover credential authorizes
+only the server's customer lookup. The customer signs into the Sweet Escape
+website with Google and verifies the in-store phone number.
 
 A Firestore transaction claims the Clover customer for one website UID and
 updates only the profile's `rewards` field. The browser gets the last four
@@ -97,32 +98,35 @@ check that permissive wildcard rules cannot grant them access.
    secret. Enable Firestore TTL on the `purgeAt` field for the
    `rewardsChallenges` and `rewardsRateLimits` collection groups. The
    application also enforces expiration before using either record.
-5. In Clover's developer dashboard, configure a private app with **Read
-   Customers** only. Get the merchant ID from the intended Clover account or
-   the authorized Clover merchant response. Start with a sandbox merchant and
-   its test API token. For production, use Clover OAuth v2 for an approved
-   private app installed by the Sweet Escape merchant. Exchange the approved
-   authorization code in your secured provisioning environment to initialize
-   the OAuth refresh token. A merchant e-commerce payment key is not a
-   substitute. See [Clover private apps](https://docs.clover.com/dev/docs/gdp-work-with-private-apps),
-   [permissions](https://docs.clover.com/dev/docs/gdp-set-app-permissions),
-   [REST environments](https://docs.clover.com/dev/docs/making-rest-api-calls),
+5. Use **Read Customers** permission for the Clover Platform API. A sandbox
+   test merchant can use its sandbox test token. The Sweet Escape backend
+   can use its own merchant-generated Platform API token for the single-store
+   lookup. For a Clover private app, use approved OAuth v2 credentials and
+   exchange the authorization code in your secured provisioning environment
+   to initialize its refresh token. See [Clover’s merchant-token FAQs](https://docs.clover.com/dev/docs/oauth-and-tokens-faqs),
+   [customer permissions](https://docs.clover.com/dev/docs/gdp-set-app-permissions),
    and [OAuth token refresh](https://docs.clover.com/dev/docs/refresh-access-tokens).
 6. Copy `functions/.env.example` to a local `functions/.env.PROJECT_ID`
    and set the intended Firebase project's Web API key for the Identity
    Toolkit service. The key must allow the backend to call the Identity
-   Toolkit API. The API does not trust the key as authentication.
-   Use the placeholders in `functions/clover-secret.json.example`
-   to provision the Firebase JSON secret `CLOVER_REWARDS_CONFIG`.
-   For sandbox, use `https://apisandbox.dev.clover.com` and a sandbox
-   `CLOVER_API_TOKEN`. For US production, use `https://api.clover.com`,
-   the approved app ID and initial OAuth refresh token, and leave
-   `CLOVER_API_TOKEN` empty. Use separate random keys for encryption and
-   phone HMAC. Never commit the filled secret file or paste tokens into
-   client code. The OAuth function seals rotated tokens using AES-GCM with
-   the Secret Manager key and keeps the ciphertext server-only. If a rotation
-   is interrupted after Clover accepts the one-time refresh token, follow
-   Clover's approved recovery process and reseed the runtime token state.
+   Toolkit API. Provision the Firebase JSON secret `CLOVER_REWARDS_CONFIG`
+   with the merchant ID and a random `REWARDS_PHONE_KEY` for rate limits.
+
+   - Sandbox uses `https://apisandbox.dev.clover.com` and a sandbox
+     `CLOVER_API_TOKEN`. The Functions emulator accepts sandbox credentials.
+   - The US merchant connection uses `https://api.clover.com` and
+     `CLOVER_MERCHANT_API_TOKEN`. Load the private JSON payload into Secret
+     Manager only for the authorized production deployment. Validate that
+     the merchant token can read Customers before enabling website linking.
+   - For OAuth v2, use `CLOVER_OAUTH_CLIENT_ID`,
+     `CLOVER_INITIAL_REFRESH_TOKEN`, and a separate random `CLOVER_TOKEN_KEY`.
+     Leave the direct token fields empty. The OAuth function seals rotated
+     tokens using AES-GCM and keeps the ciphertext server-side. If Clover
+     accepts a one-time refresh token and rotation is interrupted, follow
+     Clover's recovery process and reseed the runtime token state.
+
+   Keep filled configuration outside Git. The browser loads the website's
+   feature flag and never receives the API token.
 7. After staging approval, use the Firebase CLI with an explicit staging
    project. For example, `firebase deploy --project YOUR_STAGING_PROJECT
    --only firestore:rules,functions:rewards`. Deploy the Google-provider check

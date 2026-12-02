@@ -175,7 +175,7 @@ test("Clover matching handles expanded phone records and detects ambiguous match
   assert.equal(cloverConfigured({ ...sandbox, CLOVER_API_BASE_URL: "https://third-party.example" }), false);
 });
 
-test("production requires OAuth v2 and encrypts credentials while rotating refresh tokens", async () => {
+test("OAuth v2 production configuration encrypts credentials while rotating refresh tokens", async () => {
   const config = { ...sandbox, CLOVER_API_BASE_URL: "https://api.clover.com" };
   assert.equal(cloverConfigured(config), false);
   Object.assign(config, {
@@ -203,4 +203,40 @@ test("production requires OAuth v2 and encrypts credentials while rotating refre
   assert.equal(await access(), "access-2");
   assert.deepEqual(seen, ["initial-test-refresh", "refresh-1"]);
   assert.doesNotMatch(JSON.stringify([...db.documents.values()]), /access-2|refresh-2/);
+});
+
+
+test("a production merchant token authorizes only the server-side customer lookup", async () => {
+  const productionOrigin = "https://api.clover.com";
+  const config = {
+    CLOVER_API_BASE_URL: productionOrigin,
+    CLOVER_MERCHANT_ID: "SHOP_PRODUCTION",
+    CLOVER_MERCHANT_API_TOKEN: "mock-merchant-read-only-token",
+  };
+  assert.equal(cloverConfigured(config), true);
+  assert.equal(cloverConfigured(config, { sandboxOnly: true }), false);
+  assert.equal(cloverConfigured(sandbox, { sandboxOnly: true }), true);
+  assert.equal(cloverConfigured({ ...config, CLOVER_API_BASE_URL: sandbox.CLOVER_API_BASE_URL }), false);
+  assert.equal(cloverConfigured({ ...config, CLOVER_MERCHANT_API_TOKEN: "invalid\nheader" }), false);
+  const wrongProperty = { ...config, CLOVER_MERCHANT_API_TOKEN: "", CLOVER_API_TOKEN: sandbox.CLOVER_API_TOKEN };
+  assert.equal(cloverConfigured(wrongProperty), false);
+
+  const fetcher = async (url, options) => {
+    assert.equal(url.origin, productionOrigin);
+    assert.equal(url.pathname, "/v3/merchants/SHOP_PRODUCTION/customers");
+    assert.equal(options.method ?? "GET", "GET");
+    assert.equal(options.redirect, "error");
+    assert.equal(options.headers.Authorization, "Bearer mock-merchant-read-only-token");
+    return response({
+      elements: url.searchParams.get("offset") === "0" ? [{
+        id: "MOCK_CLOVER_CUSTOMER", phoneNumbers: { elements: [{ phoneNumber: first }] },
+      }] : [],
+    });
+  };
+  // Direct-token mode needs neither Firestore token storage nor an OAuth refresh.
+  const accessToken = createCloverTokenProvider({ config, fetcher });
+  const findCustomer = createCustomerLookup({ config, accessToken, fetcher });
+  assert.equal(await findCustomer(first), "MOCK_CLOVER_CUSTOMER");
+  const rejected = createCustomerLookup({ config, accessToken, fetcher: async () => response({}, 401) });
+  await assert.rejects(rejected(first), reason("clover-unavailable"));
 });
