@@ -2370,7 +2370,7 @@ window.SWEET_ESCAPE_FLAVORS = {
     },
     {
       "id": "tennessee-toffee",
-      "pdfPage": 62,
+      "pdfPage": 60,
       "name": "Tennessee Toffee",
       "sourceName": "Tennessee Toffee",
       "category": "Ice Cream",
