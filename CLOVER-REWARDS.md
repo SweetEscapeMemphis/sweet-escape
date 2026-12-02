@@ -160,3 +160,28 @@ callable's unavailable state as well, put
 `CLOVER_REWARDS_CONFIG={}` in the ignored `functions/.secret.local` file,
 start the Functions emulator alongside Auth and Firestore, and set
 `REWARDS_FUNCTIONS_EMULATOR=127.0.0.1:5001` for the test command.
+
+
+### End-to-end Clover sandbox check
+
+From the Clover **Sandbox** dashboard, select a dedicated test merchant. Add a
+fictional customer with a reserved North American 555-01xx phone number. Create
+a test API token with **Read Customers** alone. Use the sandbox base URL and
+merchant ID in the ignored `functions/.secret.local` file. Put the emulator-only
+key `FIREBASE_WEB_API_KEY=emulator-key` in `functions/.env.local` for this local
+run. The Firebase Auth emulator generates the code without sending a real SMS.
+
+With the test customer's E.164 number and Clover customer ID, run:
+
+```sh
+REWARDS_FUNCTIONS_EMULATOR=127.0.0.1:5001 \
+REWARDS_CLOVER_SANDBOX_TEST=1 \
+REWARDS_CLOVER_SANDBOX_PHONE=YOUR_FICTIONAL_E164_NUMBER \
+REWARDS_CLOVER_SANDBOX_CUSTOMER_ID=YOUR_SANDBOX_CUSTOMER_ID \
+firebase emulators:exec --only auth,firestore,functions --project demo-sweet-escape \
+'node --test functions/test/emulators.test.js'
+```
+
+The test confirms that the emulator's existing Google UID gets the exact
+customer ID from Clover, and that unlink releases the website claim.
+The integration uses the customer-list GET endpoint against sandbox only.
