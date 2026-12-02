@@ -98,7 +98,7 @@ export function setupRewards({ auth, firebaseAuth, google, request = rewardsRequ
   function render() {
     const connectedAccount = Boolean(link?.linked);
     connected.hidden = !connectedAccount || editing;
-    intro.hidden = connectedAccount && !editing;
+    intro.hidden = !available || (connectedAccount && !editing);
     form.hidden = !available || !editing || Boolean(challenge);
     codeForm.hidden = !available || !challenge;
     abandon.hidden = !available || !editing || (!challenge && !connectedAccount && !verifier);
