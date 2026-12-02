@@ -131,3 +131,17 @@ html:not(.restock-enabled) .restock-button {
   cursor: wait;
   opacity: .75;
 }
+
+
+.restock-button:disabled {
+  cursor: wait;
+  opacity: .75;
+}
+
+.restock-feedback {
+  display: block;
+  color: #75224b;
+  font-size: .875rem;
+}
+
+.restock-feedback:not(:empty) { margin-top: .3rem; }

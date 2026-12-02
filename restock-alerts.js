@@ -1,3 +1,4 @@
+import { getAccountAuth } from "./account/firebase-auth.js?v=1";
 import { submitRestock } from "./restock-client.js?v=1";
 
 (function () {
@@ -6,10 +7,52 @@ import { submitRestock } from "./restock-client.js?v=1";
   let openedBy;
   let account;
   let requestNumber = 0;
+  const buttonSelector = "button[data-restock-item]";
+  const authConnection = getAccountAuth();
+  let currentAccount = null;
+  let activeItems = new Set();
+  let snapshot = 0;
+
+  authConnection.then(({ auth, firebaseAuth }) => {
+    firebaseAuth.onAuthStateChanged(auth, (user) => {
+      currentAccount = user?.emailVerified && user.email ? { auth, user, stopping: new Set() } : null;
+      snapshot++;
+      activeItems.clear();
+      renderButtons();
+      void refreshAlertButtons();
+    });
+  }).catch(() => {
+    // Guests can request alerts even when Google sign-in is unavailable.
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) void refreshAlertButtons();
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) void refreshAlertButtons();
+  });
+
+  // The stock and flavor pages add and replace their cards after loading.
+  new MutationObserver((changes) => {
+    if (!currentAccount) return;
+    for (const change of changes) {
+      for (const node of change.addedNodes) {
+        if (!(node instanceof Element)) continue;
+        if (node.matches(buttonSelector)) renderButton(node);
+        for (const button of node.querySelectorAll(buttonSelector)) renderButton(button);
+      }
+    }
+  }).observe(document.body, { childList: true, subtree: true });
 
   document.addEventListener("click", (event) => {
-    const button = event.target.closest("button[data-restock-item]");
+    const button = event.target.closest(buttonSelector);
     if (!button) return;
+    if (currentAccount && activeItems.has(button.dataset.restockItem)) {
+      void stopAlert(button, currentAccount);
+      return;
+    }
+    const feedback = button.nextElementSibling;
+    if (feedback?.matches(".restock-feedback")) feedback.remove();
     if (!dialog) dialog = buildDialog();
     openedBy = button;
     const form = dialog.querySelector("form");
@@ -23,10 +66,87 @@ import { submitRestock } from "./restock-client.js?v=1";
     checkAccount(++requestNumber);
   });
 
+  function renderButton(button) {
+    const { restockItem: item, restockName: name } = button.dataset;
+    const stopping = currentAccount?.stopping.has(item) ?? false;
+    const active = activeItems.has(item);
+    const text = stopping ? "Stopping…" : active ? "Stop notifications" : "Notify me";
+    const label = stopping ? `Stopping notifications for ${name}` :
+      active ? `Stop notifications for ${name}` : `Notify me when ${name} is in stock`;
+    if (button.textContent !== text) button.textContent = text;
+    button.setAttribute("aria-label", label);
+    button.disabled = stopping;
+  }
+
+  function renderButtons() {
+    for (const button of document.querySelectorAll(buttonSelector)) renderButton(button);
+  }
+
+  async function refreshAlertButtons() {
+    const signedIn = currentAccount;
+    if (!signedIn) return;
+    const request = ++snapshot;
+    try {
+      const idToken = await signedIn.user.getIdToken();
+      if (currentAccount !== signedIn || request !== snapshot) return;
+      const result = await submitRestock({ action: "account-active-alerts", idToken });
+      if (currentAccount !== signedIn || request !== snapshot || !result.ok || !Array.isArray(result.items)) return;
+      activeItems = new Set(result.items);
+      renderButtons();
+    } catch {
+      // Keep the last known state until the account or alert list can be refreshed.
+    }
+  }
+
+  function setAlertActive(item, active) {
+    if (active) activeItems.add(item);
+    else activeItems.delete(item);
+    renderButtons();
+    void refreshAlertButtons();
+  }
+
+  async function stopAlert(button, signedIn) {
+    const { restockItem: item, restockName: name } = button.dataset;
+    if (signedIn.stopping.has(item)) return;
+    const returnFocus = document.activeElement === button;
+    signedIn.stopping.add(item);
+    renderButtons();
+
+    let feedback = button.nextElementSibling;
+    if (!feedback?.matches(".restock-feedback")) {
+      feedback = document.createElement("span");
+      feedback.className = "restock-feedback";
+      feedback.setAttribute("role", "status");
+      button.after(feedback);
+    }
+    feedback.textContent = "";
+    try {
+      const idToken = await signedIn.user.getIdToken();
+      if (currentAccount !== signedIn || signedIn.auth.currentUser?.uid !== signedIn.user.uid) return;
+      const result = await submitRestock({ action: "account-cancel", item, idToken });
+      if (currentAccount !== signedIn) return;
+      if (!result.ok) {
+        feedback.textContent = result.signIn
+          ? "Sign in again to stop this notification."
+          : "Couldn’t stop this notification. Try again.";
+        return;
+      }
+      setAlertActive(item, false);
+      feedback.textContent = `Notifications stopped for ${name}.`;
+    } catch {
+      if (currentAccount === signedIn) feedback.textContent = "Couldn’t stop this notification. Try again.";
+    } finally {
+      signedIn.stopping.delete(item);
+      if (currentAccount === signedIn) {
+        renderButtons();
+        if (returnFocus && document.activeElement === document.body) button.focus();
+      }
+    }
+  }
+
   async function checkAccount(request) {
     try {
-      const { getAccountAuth } = await import("/account/firebase-auth.js?v=1");
-      const { auth } = await getAccountAuth();
+      const { auth } = await authConnection;
       await auth.authStateReady();
       const user = auth.currentUser;
       const email = dialog.querySelector("form").elements.email;
@@ -92,6 +212,9 @@ import { submitRestock } from "./restock-client.js?v=1";
           if (auth.currentUser?.uid !== user.uid) throw new Error("The active account changed");
         }
         const result = await submitRestock(fields);
+        if (result.ok && signedIn && currentAccount?.user === signedIn.user) {
+          setAlertActive(fields.item, true);
+        }
         if (!modal.open || request !== requestNumber) return;
         message.textContent = `${result.title}. ${result.message}`;
         if (result.ok) {

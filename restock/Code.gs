@@ -83,10 +83,13 @@ function doPost(event) {
 function processResponse_(params) {
   const { action, item, website, idToken, token, format } = params;
   if (action === 'signup') return signUp_(params);
-  if (action === 'account-signup' || action === 'account-history') {
-    const email = accountEmail_(idToken);
-    if (!email) return { ...reply_('Sign in again', 'Open your Sweet Escape account to sign in again, then request the alert.'), signIn: true };
-    return action === 'account-history' ? accountHistory_(email) : signUp_({ item, website, email, format });
+  if (['account-signup', 'account-history', 'account-active-alerts', 'account-cancel'].includes(action)) {
+    const email = accountEmail_(idToken)?.trim().toLowerCase();
+    if (!email) return { ...reply_('Sign in again', 'Sign in to your Sweet Escape account and try again.'), signIn: true };
+    if (action === 'account-history') return accountHistory_(email);
+    if (action === 'account-active-alerts') return accountActiveAlerts_(email);
+    if (action === 'account-cancel') return cancelAccountAlert_(email, item);
+    return signUp_({ item, website, email, format });
   }
   const expired = reply_('This link has expired', 'Open the catalog to request a new stock alert.');
   if (!['confirm', 'cancel'].includes(action) || !validToken_(token)) return expired;
@@ -132,8 +135,7 @@ function accountEmail_(idToken) {
   return user?.localId === claims.sub && user.emailVerified && !user.disabled ? user.email : null;
 }
 
-function accountHistory_(email) {
-  const address = email.trim().toLowerCase();
+function accountHistory_(address) {
   const emailHash = digest_(address);
   const historyPrefix = HISTORY_PREFIX + emailHash + ':';
   const now = Date.now();
@@ -148,7 +150,7 @@ function accountHistory_(email) {
       alerts.set(alert.receiptId, {
         item: alert.item, name: alert.name, status: 'sent', date: alert.sentAt,
       });
-    } else if (alert.email === address && alert.expires > now && catalog[alert.item]) {
+    } else if (isOpenAlert_(alert, address, now) && catalog[alert.item]) {
       alerts.set(key, {
         item: alert.item, name: catalog[alert.item], status: alert.confirmed ? 'waiting' : 'pending', date: alert.created,
       });
@@ -157,8 +159,38 @@ function accountHistory_(email) {
   return { ok: true, alerts: Array.from(alerts.values()).sort((first, second) => second.date - first.date) };
 }
 
+function isOpenAlert_(alert, address, now) {
+  return alert?.email === address && alert.expires > now;
+}
+
+function validItem_(item) {
+  return /^(scoops|yogurt|gelato|specialties)\/[a-z0-9-]{1,80}$/.test(item || '');
+}
+
+function accountActiveAlerts_(address) {
+  const now = Date.now();
+  const items = [];
+  const properties = PropertiesService.getScriptProperties().getProperties();
+  for (const [key, value] of Object.entries(properties)) {
+    if (!key.startsWith(SIGNUP_PREFIX)) continue;
+    const alert = JSON.parse(value);
+    if (isOpenAlert_(alert, address, now)) items.push(alert.item);
+  }
+  return { ok: true, items };
+}
+
+function cancelAccountAlert_(address, item) {
+  if (!validItem_(item)) return reply_('Choose an item', 'Open the item you want to stop tracking.');
+  return withLock_((store) => {
+    const key = SIGNUP_PREFIX + digest_(`${address}\n${item}`);
+    const alert = JSON.parse(store.getProperty(key) || 'null');
+    if (isOpenAlert_(alert, address, Date.now())) store.deleteProperty(key);
+    return reply_('Alert canceled', 'You’re no longer waiting for a stock alert for this item.', item, true);
+  });
+}
+
 function signUp_({ item, email, website, format }) {
-  if (!/^(scoops|yogurt|gelato|specialties)\/[a-z0-9-]{1,80}$/.test(item || '') || website) return reply_('Please try again', 'Open an item on the menu to request an alert.');
+  if (!validItem_(item) || website) return reply_('Please try again', 'Open an item on the menu to request an alert.');
   const address = String(email || '').trim().toLowerCase();
   if (address.length > 254 || !/^[a-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.[a-z]{2,63}$/.test(address)) {
     return reply_('Check your email address', 'Go back to the item and enter a valid email address.', item);

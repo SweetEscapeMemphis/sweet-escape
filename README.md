@@ -70,7 +70,8 @@ Customers can request a one-time email for any listed product, then confirm the
 request by email. Signed-in customers can use their Google account email directly.
 The Apps Script validates their Firebase sign-in before choosing the recipient.
 The account page shows open requests and a dated history of restock emails sent
-to the verified address. Delivery history starts with the version that first
+to the verified address. For an open request, the item’s **Stop notifications**
+button cancels the alert. Delivery history starts with the version that first
 records it. Closed requests without a sent email do not appear in the history.
 Signups and email confirmation pages stay on the Sweet Escape website. They use
 public Apps Script requests without Google browser cookies.

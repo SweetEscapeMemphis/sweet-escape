@@ -274,3 +274,45 @@ test("account history tracks past sends and open alerts for the verified email o
   assert.equal(api.postJson({ action: "account-history", idToken }).ok, false);
   assert.equal(api.postJson({ action: "account-history", idToken: "forged" }).alerts, undefined);
 });
+
+
+test("a verified account can stop pending and confirmed alerts without deleting send history", () => {
+  const api = service();
+  const idToken = accountToken();
+  api.setFirebaseAccount(idToken, { localId: "test-user", email, emailVerified: true });
+  const flavor = "scoops/chocolate";
+  const yogurt = "yogurt/chocolate";
+  const gelato = "gelato/alphonso-mango";
+  const otherEmail = "unrelated@example.com";
+  const active = () => api.postJson({ action: "account-active-alerts", idToken, email: otherEmail }).items;
+  const stop = (item, token = idToken) => api.postJson({ action: "account-cancel", item, idToken: token, email: otherEmail });
+  signup(api, flavor);
+  const canceledToken = api.token();
+  assert.match(confirm(api), /Your alert is confirmed/);
+  signup(api, yogurt);
+  signup(api, gelato, otherEmail);
+  assert.deepEqual(active().sort(), [flavor, yogurt]);
+  assert.equal(stop(flavor, "invalid").ok, false);
+  assert.equal(stop("../account").ok, false);
+  assert.equal(stop(gelato).ok, true);
+  assert.ok(Object.values(api.properties).some((value) => JSON.parse(value).email === otherEmail));
+  assert.equal(stop(flavor).ok, true);
+  assert.equal(stop(flavor).ok, true);
+  assert.equal(api.postJson({ action: "confirm", token: canceledToken }).ok, false);
+  assert.equal(stop(yogurt).ok, true);
+  assert.deepEqual(active(), []);
+  api.changeStock({ scoops: ["chocolate"], yogurt: ["chocolate"] });
+  api.poll();
+  assert.equal(api.sent.length, 3);
+
+  api.changeStock({ scoops: [] });
+  signup(api, flavor);
+  const sendToken = new URL(api.sent[3].body.match(/https:\/\/script\.google\.com\/[^\s]+/)[0]).searchParams.get("token");
+  assert.equal(api.postJson({ action: "confirm", token: sendToken }).ok, true);
+  api.changeStock({ scoops: ["chocolate"] });
+  api.poll();
+  assert.equal(api.sent.length, 5);
+  assert.deepEqual(active(), []);
+  assert.equal(stop(flavor).ok, true);
+  assert.equal(api.postJson({ action: "account-history", idToken }).alerts[0].status, "sent");
+});
