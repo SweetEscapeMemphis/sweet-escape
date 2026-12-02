@@ -1,4 +1,6 @@
 # Sweet Escape item indexing and editorial plan
+- [x] 2026-12-02 PM: Why Do Some Apples Hold Their Shape When Cooked? Apple cooking science, not a product comparison.
+- Item coverage ledger: existing `bourbon-vanilla-apple-crisp` (/gelato/bourbon-vanilla-apple-crisp/) linked from /blog/why-some-apples-hold-their-shape.html. Spiced apple pieces, caramel and crisp oat crumble; milk and possible wheat/soy from the crisp, incomplete numeric nutrition and current cross-contact checks retained. No variety, local processing, alcohol-content or availability inference; catalog and stock unchanged. See research/cooking-apple-shape-sources.md.
 - [x] 2026-12-01 PM: Why Are Black Walnuts So Hard to Crack? A shell structure and dessert-preparation story, not a product comparison.
 - Item coverage ledger: existing `black-walnut` (/scoops/black-walnut/) linked from /blog/why-black-walnuts-are-hard-to-crack.html. Milk and walnuts; shared equipment with peanuts, other tree nuts, wheat, soy and eggs. Current-label and cross-contact cautions retained. No formula, cultivar, origin, availability or stock claims and no item data change. See research/black-walnut-shell-sources.md.
 - [x] 2026-12-01 AM: What Is Creamed Honey, and Why Is It Smooth? Ingredient process and frozen-dessert application, not a menu comparison.
