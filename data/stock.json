@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T00:49:44.815Z",
+  "updatedAt": "2026-12-03T20:25:01.988Z",
   "scoops": [
     "amaretto-cherry",
     "black-cherry",
@@ -12,7 +12,6 @@
     "tennessee-toffee",
     "vanilla-bean",
     "churro",
-    "cookie-monster",
     "mango-fiesta",
     "new-york-cheesecake",
     "tiramisu",
@@ -61,5 +60,6 @@
     "cookie-butter-speculaas",
     "ny-strawberry-cheesecake",
     "rosanna-raspberry"
-  ]
+  ],
+  "specialties": []
 }
