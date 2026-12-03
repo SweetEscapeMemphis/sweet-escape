@@ -1,4 +1,6 @@
 # Sweet Escape item indexing and editorial plan
+- [x] 2026-12-03 PM: Why Are Raspberries Hollow? Fruit detachment and texture choices; no new item page, data, or stock changes.
+- Item coverage ledger: existing `rosanna-raspberry` (/gelato/rosanna-raspberry/) linked from /blog/why-raspberries-are-hollow.html. Sorbetto listing, incomplete major-allergen and numeric nutrition records, and current-container, ingredient, equipment, facility, handling and cross-contact checks preserved. See research/raspberry-hollow-sources.md.
 - [x] 2026-12-03 AM: How Do Candy Canes Get Their Stripes? Hard-candy geometry, aeration and verified ice cream examples, not a stock or ingredient claim.
 - Item coverage ledger: existing `o-o-peppermint` (/scoops/o-o-peppermint/) linked from /blog/how-candy-canes-get-their-stripes.html. Catalog and November 2018 label differentiated, including serving-basis mismatch, milk/soy/wheat, archived shared-equipment statement, and current label/facility/handling checks. No product-data or stock changes. See research/candy-cane-stripe-sources.md.
 - [x] 2026-12-02 PM: Why Do Some Apples Hold Their Shape When Cooked? Apple cooking science, not a product comparison.
