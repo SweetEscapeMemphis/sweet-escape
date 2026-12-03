@@ -11,6 +11,7 @@
   const stockStore = window.SweetEscapeStock;
   const isLocalPreview = ["127.0.0.1", "localhost", "[::1]"].includes(window.location.hostname);
   const publishedStock = await stockStore.load({ fresh: true });
+  let publishedBaseline = publishedStock ? JSON.stringify(publishedStock) : null;
   const draft = isLocalPreview ? stockStore.readYogurtPreview() : null;
   const currentStock = { ...publishedStock, ...draft };
   const yogurtById = new Map(yogurtFlavors.map((flavor) => [flavor.id, flavor]));
@@ -223,7 +224,7 @@
   }
 
   async function publishStock() {
-    if (isLocalPreview || !publishedStock) return;
+    if (isLocalPreview || !publishedBaseline || publishButton.disabled) return;
     const token = tokenInput.value.trim();
     if (!token) {
       setStatus("Enter your GitHub access token before publishing.", "error");
@@ -247,6 +248,18 @@
       });
       if (!currentResponse.ok) throw await githubError(currentResponse);
       const currentFile = await currentResponse.json();
+      const staleMessage = "Stock changed since this tab loaded. Your edits weren’t published. Reload the Stock Manager and reapply them to the latest stock.";
+      if (typeof currentFile?.sha !== "string" || !currentFile.sha || currentFile.encoding !== "base64" || typeof currentFile.content !== "string") {
+        throw new Error("Couldn’t verify the current stock on GitHub. Nothing was published.");
+      }
+      let latestBaseline;
+      try {
+        const bytes = Uint8Array.from(atob(currentFile.content), (character) => character.charCodeAt(0));
+        latestBaseline = stockSnapshot(JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)));
+      } catch {
+        throw new Error("Couldn’t read the current stock on GitHub. Nothing was published.");
+      }
+      if (latestBaseline !== publishedBaseline) throw new Error(staleMessage);
       const nextStock = {
         updatedAt: new Date().toISOString(),
         scoops: scoopFlavors.map((flavor) => flavor.id).filter((id) => selected.scoops.has(id)),
@@ -255,6 +268,7 @@
         gelato: gelatoFlavors.map((flavor) => flavor.id).filter((id) => selected.gelato.has(id)),
         specialties: specialties.map((item) => item.id).filter((id) => selected.specialties.has(id)),
       };
+      const nextBaseline = stockSnapshot(nextStock);
       const content = encodeBase64(`${JSON.stringify(nextStock, null, 2)}\n`);
       const updateResponse = await fetch(apiUrl, {
         method: "PUT",
@@ -266,8 +280,10 @@
           branch,
         }),
       });
+      if (updateResponse.status === 409) throw new Error(staleMessage);
       if (!updateResponse.ok) throw await githubError(updateResponse);
 
+      publishedBaseline = nextBaseline;
       saveTokenPreference(token);
       setStatus("Published. The customer menu will update in about one minute.", "success");
     } catch (error) {
@@ -340,6 +356,10 @@
       message = "GitHub rejected the token. Check that it has Contents read and write access for this repository.";
     }
     return new Error(message);
+  }
+
+  function stockSnapshot(value) {
+    return JSON.stringify(stockStore.normalize(value));
   }
 
   function encodeBase64(value) {

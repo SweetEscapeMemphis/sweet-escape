@@ -73,5 +73,5 @@
     return null;
   }
 
-  window.SweetEscapeStock = { load, idsFor, saveYogurtPreview, readYogurtPreview };
+  window.SweetEscapeStock = { load, normalize, idsFor, saveYogurtPreview, readYogurtPreview };
 })();
