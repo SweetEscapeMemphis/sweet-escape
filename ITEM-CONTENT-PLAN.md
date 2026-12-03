@@ -1,4 +1,6 @@
 # Sweet Escape item indexing and editorial plan
+- [x] 2026-12-03 AM: How Do Candy Canes Get Their Stripes? Hard-candy geometry, aeration and verified ice cream examples, not a stock or ingredient claim.
+- Item coverage ledger: existing `o-o-peppermint` (/scoops/o-o-peppermint/) linked from /blog/how-candy-canes-get-their-stripes.html. Catalog and November 2018 label differentiated, including serving-basis mismatch, milk/soy/wheat, archived shared-equipment statement, and current label/facility/handling checks. No product-data or stock changes. See research/candy-cane-stripe-sources.md.
 - [x] 2026-12-02 PM: Why Do Some Apples Hold Their Shape When Cooked? Apple cooking science, not a product comparison.
 - Item coverage ledger: existing `bourbon-vanilla-apple-crisp` (/gelato/bourbon-vanilla-apple-crisp/) linked from /blog/why-some-apples-hold-their-shape.html. Spiced apple pieces, caramel and crisp oat crumble; milk and possible wheat/soy from the crisp, incomplete numeric nutrition and current cross-contact checks retained. No variety, local processing, alcohol-content or availability inference; catalog and stock unchanged. See research/cooking-apple-shape-sources.md.
 - [x] 2026-12-01 PM: Why Are Black Walnuts So Hard to Crack? A shell structure and dessert-preparation story, not a product comparison.
