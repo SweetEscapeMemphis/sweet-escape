@@ -1,4 +1,6 @@
 # Sweet Escape item indexing and editorial plan
+- [x] 2026-12-04 AM: Why Did Ice Cream Cups Come With Tiny Wooden Spoons? Historical packaging, not a product landing page or present-day packaging claim.
+- Item coverage ledger: no individual item is newly covered. /blog/why-ice-cream-cups-had-wooden-spoons.html links to current scoop catalog, visit and live menu with label and cross-contact cautions. Product and stock unchanged. See research/ice-cream-cup-spoon-sources.md.
 - [x] 2026-12-03 PM: Why Are Raspberries Hollow? Fruit detachment and texture choices; no new item page, data, or stock changes.
 - Item coverage ledger: existing `rosanna-raspberry` (/gelato/rosanna-raspberry/) linked from /blog/why-raspberries-are-hollow.html. Sorbetto listing, incomplete major-allergen and numeric nutrition records, and current-container, ingredient, equipment, facility, handling and cross-contact checks preserved. See research/raspberry-hollow-sources.md.
 - [x] 2026-12-03 AM: How Do Candy Canes Get Their Stripes? Hard-candy geometry, aeration and verified ice cream examples, not a stock or ingredient claim.
