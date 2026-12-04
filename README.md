@@ -66,8 +66,11 @@ printer routing, and completed delivery still require a real operational test.
 
 ## Back-in-stock email alerts
 
-Customers can request a one-time email for any listed product, then confirm the
-request by email. Signed-in customers can use their Google account email directly.
+Customers can request an email for each return to stock for any listed product,
+then confirm the request by email. Alerts repeat after the service sees the item
+out of stock and then back on the live menu. Customers can cancel via any restock
+email or from their Sweet Escape account. Previously confirmed one-time alerts
+still send once. Signed-in customers can use their Google account email directly.
 The Apps Script validates their Firebase sign-in before choosing the recipient.
 The account page shows open requests and a dated history of restock emails sent
 to the verified address. The **Stop notifications** button cancels an open
@@ -77,7 +80,7 @@ appear in the history.
 Signups and email confirmation pages stay on the Sweet Escape website. They use
 public Apps Script requests without Google browser cookies.
 An alert requested for an item already on the live menu waits
-for it to leave the menu and return. Confirmed requests expire after one year.
+for it to leave the menu and return. Recurring alerts remain active until canceled.
 
 In Stock Manager, check the individual flavors and specialties that are
 available and publish stock as usual. The email service checks the live site's

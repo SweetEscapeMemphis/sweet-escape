@@ -52,7 +52,8 @@ async function showAlerts(user) {
       const date = new Date(alert.date);
       when.dateTime = date.toISOString();
       when.textContent = dateFormat.format(date);
-      details.append(`${alertLabels[alert.status]} · `, when);
+      const label = alert.status === "waiting" && alert.recurring ? "Recurring alert on" : alertLabels[alert.status];
+      details.append(`${label} · `, when);
       summary.append(link, details);
       entry.append(summary);
       if (alert.status === "pending" || alert.status === "waiting") {

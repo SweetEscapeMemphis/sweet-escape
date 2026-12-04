@@ -180,10 +180,11 @@ import { submitRestock } from "./restock-client.js?v=1";
     modal.innerHTML = `
       <button class="restock-close" type="button" aria-label="Close stock alert">&times;</button>
       <h2 id="restock-title" data-restock-title></h2>
-      <p>Confirm your email to get a one-time alert the next time this item comes into stock on the live menu.</p>
+      <p>Confirm your email to get an alert each time this item goes out of stock and comes back. You can stop alerts anytime.</p>
       <form method="post">
         <input type="hidden" name="action" value="signup">
         <input type="hidden" name="item">
+        <input type="hidden" name="recurring" value="1">
         <div hidden><label>Leave this blank <input name="website" tabindex="-1" autocomplete="off"></label></div>
         <label for="restock-email" data-restock-guest-label>Email address</label>
         <input id="restock-email" type="email" name="email" autocomplete="email" maxlength="254" required autofocus>

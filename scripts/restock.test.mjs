@@ -15,6 +15,7 @@ function service() {
   const triggers = [];
   let stock = { updatedAt: "2026-12-02T12:00:00Z", scoops: [], yogurt: [], gelato: [] };
   let failDelivery = false;
+  let mailQuota = 100;
   let firebaseAccount;
   let lookupCount = 0;
   const context = vm.createContext({
@@ -27,7 +28,7 @@ function service() {
       setProperties: (values) => Object.assign(properties, values),
       deleteProperty: (key) => { delete properties[key]; },
     }) },
-    MailApp: { getRemainingDailyQuota: () => 100, sendEmail: (mail) => {
+    MailApp: { getRemainingDailyQuota: () => mailQuota, sendEmail: (mail) => {
       if (failDelivery) throw new Error("Mail temporarily unavailable");
       sent.push(mail);
     } },
@@ -78,6 +79,7 @@ function service() {
     changeStock: (updates) => { stock = { ...stock, ...updates }; },
     failDelivery: () => { failDelivery = true; },
     restoreDelivery: () => { failDelivery = false; },
+    setMailQuota: (quota) => { mailQuota = quota; },
     token: () => new URL(sent[0].body.match(/https:\/\/script\.google\.com\/[^\s]+/)[0]).searchParams.get("token"),
   };
 }
@@ -107,6 +109,11 @@ test("publishing the selected flavor sends one alert to a confirmed address", ()
   assert.ok(record.sentAt);
   assert.equal(record.email, undefined);
   assert.equal(record.token, undefined);
+  api.changeStock({ scoops: [] });
+  api.poll();
+  api.changeStock({ scoops: ["chocolate"] });
+  api.poll();
+  assert.equal(api.sent.length, 2, "a previously confirmed one-time signup stays one-time");
 });
 
 test("an item already in stock must disappear before a later stock alert", () => {
@@ -316,4 +323,76 @@ test("a verified account can stop pending and confirmed alerts without deleting 
   assert.deepEqual(active(), []);
   assert.equal(stop(flavor).ok, true);
   assert.equal(api.postJson({ action: "account-history", idToken }).alerts[0].status, "sent");
+});
+
+
+function websiteAlertLink(mail, action) {
+  const urls = mail.body.match(/https:\/\/www\.sweetescapememphis\.com\/stock-alert\/#[^\s]+/g) ?? [];
+  return urls.map((url) => Object.fromEntries(new URLSearchParams(new URL(url).hash.slice(1))))
+    .find((link) => link.action === action);
+}
+
+test("a recurring account alert sends once per return to stock and keeps each delivery in history", () => {
+  const api = service();
+  const idToken = accountToken();
+  api.setFirebaseAccount(idToken, { localId: "test-user", email, emailVerified: true });
+  const item = "scoops/chocolate";
+  const history = () => api.postJson({ action: "account-history", idToken }).alerts;
+  const active = () => api.postJson({ action: "account-active-alerts", idToken }).items;
+  assert.equal(api.postJson({ action: "account-signup", idToken, item, recurring: "1" }).ok, true);
+  assert.match(api.sent[0].body, /an email each time Chocolate goes out of stock and comes back/);
+  assert.match(api.postJson(websiteAlertLink(api.sent[0], "confirm")).message, /each time/);
+  assert.equal(history()[0].recurring, true);
+  api.changeStock({ scoops: ["chocolate"] });
+  api.poll();
+  api.changeStock({ updatedAt: "2026-12-02T12:30:00Z", yogurt: ["chocolate"] });
+  api.poll();
+  assert.equal(api.sent.length, 2);
+  api.changeStock({ scoops: [] });
+  api.poll();
+  api.poll();
+  assert.equal(api.sent.length, 2);
+  api.changeStock({ scoops: ["chocolate"] });
+  api.poll();
+  api.poll();
+  assert.equal(api.sent.length, 3);
+  assert.deepEqual(active(), [item]);
+  assert.equal(history().filter((alert) => alert.status === "sent").length, 2);
+
+  const oldEmailCancel = websiteAlertLink(api.sent[1], "cancel");
+  assert.equal(oldEmailCancel.token, websiteAlertLink(api.sent[2], "cancel").token);
+  assert.equal(api.postJson(oldEmailCancel).ok, true);
+  assert.deepEqual(active(), []);
+  api.changeStock({ scoops: [] });
+  api.poll();
+  api.changeStock({ scoops: ["chocolate"] });
+  api.poll();
+  assert.equal(api.sent.length, 3);
+  assert.deepEqual(history().map((alert) => alert.status), ["sent", "sent"]);
+});
+
+test("recurring guest alerts wait for a fresh return and retry after failure or quota exhaustion", () => {
+  const api = service();
+  const item = "gelato/alphonso-mango";
+  api.changeStock({ gelato: "*" });
+  api.postJson({ action: "signup", item, email, recurring: "1" });
+  assert.equal(api.postJson(websiteAlertLink(api.sent[0], "confirm")).ok, true);
+  api.poll();
+  assert.equal(api.sent.length, 1);
+  api.setMailQuota(0);
+  api.changeStock({ gelato: [] });
+  api.poll();
+  api.changeStock({ gelato: ["alphonso-mango"] });
+  api.poll();
+  assert.equal(api.sent.length, 1);
+  api.setMailQuota(100);
+  api.failDelivery();
+  api.poll();
+  assert.equal(api.sent.length, 1);
+  assert.equal(Object.keys(api.properties).filter((key) => key.startsWith("sent:")).length, 0);
+  api.restoreDelivery();
+  api.poll();
+  api.poll();
+  assert.equal(api.sent.length, 2);
+  assert.ok(websiteAlertLink(api.sent[1], "cancel"));
 });
