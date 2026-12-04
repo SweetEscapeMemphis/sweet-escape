@@ -1,4 +1,6 @@
 # Sweet Escape item indexing and editorial plan
+- [x] 2026-12-04 PM: Why Do Some Brownies Have a Shiny, Crackly Top? Surface texture and baking question, not an item or stock report.
+- Item coverage ledger: existing `brownie-base` (/specialties/brownie-base/) linked from /blog/why-brownies-have-shiny-crackly-tops.html for the documented warm brownie with one scoop only. No house-process or stock inference; component-label, equipment, facility, handling and cross-contact cautions preserved. See research/brownie-crackle-sources.md.
 - [x] 2026-12-04 AM: Why Did Ice Cream Cups Come With Tiny Wooden Spoons? Historical packaging, not a product landing page or present-day packaging claim.
 - Item coverage ledger: no individual item is newly covered. /blog/why-ice-cream-cups-had-wooden-spoons.html links to current scoop catalog, visit and live menu with label and cross-contact cautions. Product and stock unchanged. See research/ice-cream-cup-spoon-sources.md.
 - [x] 2026-12-03 PM: Why Are Raspberries Hollow? Fruit detachment and texture choices; no new item page, data, or stock changes.
