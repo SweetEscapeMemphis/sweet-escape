@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T22:35:21.740Z",
+  "updatedAt": "2026-12-04T23:10:26.410Z",
   "scoops": [
     "amaretto-cherry",
     "black-cherry",
@@ -73,5 +73,13 @@
     "ny-strawberry-cheesecake",
     "rosanna-raspberry"
   ],
-  "specialties": []
+  "specialties": [
+    "cookie-dough-base",
+    "brownie-base",
+    "cinnamon-roll-sundae",
+    "dubai-dream",
+    "ice-cream-nachos",
+    "cookie-ice-cream-sandwich",
+    "self-serve-frozen-yogurt"
+  ]
 }
