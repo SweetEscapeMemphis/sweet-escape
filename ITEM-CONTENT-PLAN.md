@@ -1,4 +1,6 @@
 # Sweet Escape item indexing and editorial plan
+- [x] 2026-12-05 AM: Why Do Churros Have Ridges? Pastry shape and frozen serving formats, not a product comparison or stock report.
+- Item coverage ledger: existing `churro` (/scoops/churro/) linked from /blog/why-churros-have-ridges.html. Documented components and current-label/equipment cautions only. No catalog or stock changes. See research/churro-ridges-sources.md.
 - [x] 2026-12-04 PM: Why Do Some Brownies Have a Shiny, Crackly Top? Surface texture and baking question, not an item or stock report.
 - Item coverage ledger: existing `brownie-base` (/specialties/brownie-base/) linked from /blog/why-brownies-have-shiny-crackly-tops.html for the documented warm brownie with one scoop only. No house-process or stock inference; component-label, equipment, facility, handling and cross-contact cautions preserved. See research/brownie-crackle-sources.md.
 - [x] 2026-12-04 AM: Why Did Ice Cream Cups Come With Tiny Wooden Spoons? Historical packaging, not a product landing page or present-day packaging claim.
