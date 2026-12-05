@@ -1,4 +1,6 @@
 # Sweet Escape item indexing and editorial plan
+- [x] 2026-12-05 PM: Why Does Melting Ice Cream Sometimes Hold Its Shape? Dessert structure, not a product or availability comparison.
+- Item coverage ledger: no individual item newly covered. /blog/why-melting-ice-cream-holds-its-shape.html links to the scoop catalog, visit and live menu, with current-label, facility, handling, equipment and cross-contact cautions. No product or stock changes. See research/ice-cream-meltdown-sources.md.
 - [x] 2026-12-05 AM: Why Do Churros Have Ridges? Pastry shape and frozen serving formats, not a product comparison or stock report.
 - Item coverage ledger: existing `churro` (/scoops/churro/) linked from /blog/why-churros-have-ridges.html. Documented components and current-label/equipment cautions only. No catalog or stock changes. See research/churro-ridges-sources.md.
 - [x] 2026-12-04 PM: Why Do Some Brownies Have a Shiny, Crackly Top? Surface texture and baking question, not an item or stock report.
