@@ -110,9 +110,13 @@
   render();
 
   search.addEventListener("input", () => {
-    state.query = search.value.trim().toLowerCase();
+    state.query = normalizeSearch(search.value);
     render();
   });
+
+  function normalizeSearch(value) {
+    return value.toLowerCase().replace(/['‘’]/g, "").replace(/[()]/g, " ").replace(/\s+/g, " ").trim();
+  }
 
   function buildTabs() {
     for (const type of types) {
@@ -135,7 +139,7 @@
     const filtered = items.filter((item) => {
       const matchesType = state.type === "All" || item.type === state.type;
       const matchesQuery =
-        !state.query || `${item.name} ${item.category} ${item.type}`.toLowerCase().includes(state.query);
+        !state.query || normalizeSearch(`${item.name} ${item.category} ${item.type}`).includes(state.query);
       return matchesType && matchesQuery;
     });
 
