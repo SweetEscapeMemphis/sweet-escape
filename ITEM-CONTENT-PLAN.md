@@ -1,4 +1,6 @@
 # Sweet Escape item indexing and editorial plan
+- [x] 2026-12-06 PM: Why Do Raisins Plump Up Before They Go Into Ice Cream? Food science and home methods, not a menu comparison.
+- Item coverage ledger: existing `rum-raisin` (/scoops/rum-raisin/) linked from /blog/why-raisins-plump-up-in-ice-cream.html. Catalog description, manufacturer label link, milk, equipment and cross-contact cautions only. No product or stock edits. See research/raisin-rehydration-sources.md.
 - [x] 2026-12-06 AM: Why Do Some Ice Cream Recipes Use Cornstarch? Kitchen technique, not a menu comparison.
 - Item coverage ledger: no individual item newly covered. /blog/why-ice-cream-recipes-use-cornstarch.html links to gelato, visit and live menu, with current-label, nutrition, facility, equipment, handling and cross-contact cautions. No product or stock changes. See research/ice-cream-cornstarch-sources.md.
 - [x] 2026-12-05 PM: Why Does Melting Ice Cream Sometimes Hold Its Shape? Dessert structure, not a product or availability comparison.
