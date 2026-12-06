@@ -1,4 +1,6 @@
 # Sweet Escape item indexing and editorial plan
+- [x] 2026-12-06 AM: Why Do Some Ice Cream Recipes Use Cornstarch? Kitchen technique, not a menu comparison.
+- Item coverage ledger: no individual item newly covered. /blog/why-ice-cream-recipes-use-cornstarch.html links to gelato, visit and live menu, with current-label, nutrition, facility, equipment, handling and cross-contact cautions. No product or stock changes. See research/ice-cream-cornstarch-sources.md.
 - [x] 2026-12-05 PM: Why Does Melting Ice Cream Sometimes Hold Its Shape? Dessert structure, not a product or availability comparison.
 - Item coverage ledger: no individual item newly covered. /blog/why-melting-ice-cream-holds-its-shape.html links to the scoop catalog, visit and live menu, with current-label, facility, handling, equipment and cross-contact cautions. No product or stock changes. See research/ice-cream-meltdown-sources.md.
 - [x] 2026-12-05 AM: Why Do Churros Have Ridges? Pastry shape and frozen serving formats, not a product comparison or stock report.
