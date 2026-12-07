@@ -1,4 +1,6 @@
 # Sweet Escape item indexing and editorial plan
+- [x] 2026-12-07 PM: Why Is a French Parfait Different From a Yogurt Parfait? Dessert history and serving comparison, not a new product page.
+- Item coverage ledger: existing `self-serve-frozen-yogurt` (/specialties/self-serve-frozen-yogurt/) linked only for the documented topping station and component-label cautions. No product or stock edits. See research/french-and-yogurt-parfait-sources.md.
 - [x] 2026-12-07 AM: Why Is Honeycomb Candy Full of Holes? Confection structure and at-home sundae idea, not a menu comparison.
 - Item coverage ledger: no new item covered. /blog/why-honeycomb-candy-has-holes.html links to the scoop catalog, existing vanilla guide, visit and live menu. Current-label, equipment, facility, handling and cross-contact cautions retained. No product or stock edits. See research/honeycomb-candy-sources.md.
 - [x] 2026-12-06 PM: Why Do Raisins Plump Up Before They Go Into Ice Cream? Food science and home methods, not a menu comparison.
