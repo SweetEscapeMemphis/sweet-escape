@@ -1,4 +1,6 @@
 # Sweet Escape item indexing and editorial plan
+- [x] 2026-12-07 AM: Why Is Honeycomb Candy Full of Holes? Confection structure and at-home sundae idea, not a menu comparison.
+- Item coverage ledger: no new item covered. /blog/why-honeycomb-candy-has-holes.html links to the scoop catalog, existing vanilla guide, visit and live menu. Current-label, equipment, facility, handling and cross-contact cautions retained. No product or stock edits. See research/honeycomb-candy-sources.md.
 - [x] 2026-12-06 PM: Why Do Raisins Plump Up Before They Go Into Ice Cream? Food science and home methods, not a menu comparison.
 - Item coverage ledger: existing `rum-raisin` (/scoops/rum-raisin/) linked from /blog/why-raisins-plump-up-in-ice-cream.html. Catalog description, manufacturer label link, milk, equipment and cross-contact cautions only. No product or stock edits. See research/raisin-rehydration-sources.md.
 - [x] 2026-12-06 AM: Why Do Some Ice Cream Recipes Use Cornstarch? Kitchen technique, not a menu comparison.
