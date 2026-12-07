@@ -62,3 +62,42 @@
 
   document.head.append(stylesheet, script);
 })();
+
+(function loadAdvertisingPixels() {
+  if (
+    !["www.sweetescapememphis.com", "sweetescapememphis.com"].includes(window.location.hostname) ||
+    navigator.globalPrivacyControl === true ||
+    window.location.pathname === "/rewards.html"
+  ) return;
+
+  if (window.ttq) return;
+
+  const pixelId = "DCBG2F3C77U7DBQVK5CG";
+  const sdkUrl = "https://analytics.tiktok.com/i18n/pixel/events.js";
+  window.TiktokAnalyticsObject = "ttq";
+  const queue = window.ttq = [];
+  queue.methods = [
+    "page", "track", "identify", "instances", "debug", "on", "off", "once",
+    "ready", "alias", "group", "enableCookie", "disableCookie", "holdConsent",
+    "revokeConsent", "grantConsent",
+  ];
+  queue.setAndDefer = (target, method) => {
+    target[method] = (...args) => target.push([method, ...args]);
+  };
+  for (const method of queue.methods) queue.setAndDefer(queue, method);
+  queue.instance = (id) => {
+    const instance = queue._i[id] || [];
+    for (const method of queue.methods) queue.setAndDefer(instance, method);
+    return instance;
+  };
+  queue._i = { [pixelId]: [] };
+  queue._i[pixelId]._u = sdkUrl;
+  queue._t = { [pixelId]: Date.now() };
+  queue._o = { [pixelId]: {} };
+
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `${sdkUrl}?sdkid=${pixelId}&lib=ttq`;
+  document.head.append(script);
+  queue.page();
+})();
