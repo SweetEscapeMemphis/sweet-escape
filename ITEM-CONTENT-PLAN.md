@@ -1,4 +1,6 @@
 # Sweet Escape item indexing and editorial plan
+- [x] 2026-12-08 AM: Why Is White Chocolate White? Ingredient and dessert method story, not an availability comparison.
+- Item coverage ledger: existing `white-chocolate-raspberry` (/scoops/white-chocolate-raspberry/) linked for the catalog name and published nutrition/allergen context only. No recipe, product, safety or stock change. See research/white-chocolate-color-sources.md.
 - [x] 2026-12-07 PM: Why Is a French Parfait Different From a Yogurt Parfait? Dessert history and serving comparison, not a new product page.
 - Item coverage ledger: existing `self-serve-frozen-yogurt` (/specialties/self-serve-frozen-yogurt/) linked only for the documented topping station and component-label cautions. No product or stock edits. See research/french-and-yogurt-parfait-sources.md.
 - [x] 2026-12-07 AM: Why Is Honeycomb Candy Full of Holes? Confection structure and at-home sundae idea, not a menu comparison.
