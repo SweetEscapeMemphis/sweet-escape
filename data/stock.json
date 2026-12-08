@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T18:30:27.489Z",
+  "updatedAt": "2026-12-08T19:11:56.986Z",
   "scoops": [
     "black-cherry",
     "blue-moon",
@@ -33,22 +33,18 @@
     "pumpkin-pie"
   ],
   "yogurt": [
-    "cheesecake",
+    "cherry-amaretto",
     "chocolate",
     "tahitian-vanilla-nsa",
     "cookie-monster",
     "cookies-n-cream",
     "home-churn-vanilla",
-    "strawberry-sensations",
+    "sea-salt-caramel-pretzel",
     "pink-lemonade-sorbet",
     "valencia-orange-sorbet",
     "watermelon-sorbet"
   ],
   "yogurtPairs": [
-    [
-      "cheesecake",
-      "strawberry-sensations"
-    ],
     [
       "chocolate",
       "tahitian-vanilla-nsa"
@@ -64,6 +60,10 @@
     [
       "pink-lemonade-sorbet",
       "watermelon-sorbet"
+    ],
+    [
+      "sea-salt-caramel-pretzel",
+      "cherry-amaretto"
     ]
   ],
   "gelato": [
