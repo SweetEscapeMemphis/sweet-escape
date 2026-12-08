@@ -1,4 +1,6 @@
 # Sweet Escape item indexing and editorial plan
+- [x] 2026-12-08 PM: Why Do People Sprinkle Salt on Ice Cream? Taste and serving methods, not an availability comparison.
+- Item coverage ledger: existing `argentine-sea-salt-caramel` (/gelato/argentine-sea-salt-caramel/) linked for the documented dulce de leche and sea salt pairing and published label limitations only. No product, process, nutrition, safety or stock change. See research/salt-on-ice-cream-sources.md.
 - [x] 2026-12-08 AM: Why Is White Chocolate White? Ingredient and dessert method story, not an availability comparison.
 - Item coverage ledger: existing `white-chocolate-raspberry` (/scoops/white-chocolate-raspberry/) linked for the catalog name and published nutrition/allergen context only. No recipe, product, safety or stock change. See research/white-chocolate-color-sources.md.
 - [x] 2026-12-07 PM: Why Is a French Parfait Different From a Yogurt Parfait? Dessert history and serving comparison, not a new product page.
