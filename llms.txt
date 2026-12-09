@@ -112,6 +112,7 @@ Live menu and current availability: https://www.sweetescapememphis.com/stock.htm
 - [Frozen yogurt](https://www.sweetescapememphis.com/yogurt.html): Self-serve frozen yogurt and sorbet catalog.
 - [Gelato](https://www.sweetescapememphis.com/gelato.html): Gelato and sorbetto catalog.
 - [Specialties](https://www.sweetescapememphis.com/specialties.html): Signature dessert formats and loaded treats.
+- [Milkshakes](https://www.sweetescapememphis.com/milkshakes.html): How to choose a scoop flavor for an in-store milkshake.
 - [Rewards](https://www.sweetescapememphis.com/rewards.html): Sweet Escape rewards program.
 - [Blog](https://www.sweetescapememphis.com/blog/): First-party Memphis dessert guides and shop updates.
 

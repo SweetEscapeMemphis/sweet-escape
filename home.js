@@ -29,7 +29,7 @@
   initializeHomeStock();
   createReviewCarousel(reviewCarousel, reduceMotion);
 
-  if (reduceMotion) {
+  if (reduceMotion || !("IntersectionObserver" in window)) {
     revealItems.forEach((item) => item.classList.add("is-visible"));
     return;
   }
@@ -133,31 +133,35 @@
     const canvas = root.querySelector("canvas");
     const stage = root.querySelector(".scroll-film-stage");
     const loader = root.querySelector(".scroll-film-loader");
-    const context = canvas?.getContext("2d", { alpha: false });
     const frameCount = Number(root.dataset.frameCount || 0);
     const framePath = root.dataset.framePath || "assets/media/cookie-dough-frames/frame-";
     const frameVersion = root.dataset.frameVersion || "1";
 
-    if (!canvas || !stage || !context || frameCount < 2) return null;
+    if (!canvas || !stage || frameCount < 2) return null;
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (prefersReducedMotion || connection?.saveData || /(?:^|-)2g$/.test(connection?.effectiveType || "")) {
+      root.classList.add("is-reduced-motion");
+      return null;
+    }
+    const context = canvas.getContext("2d", { alpha: false });
+    if (!context) {
+      root.classList.add("is-reduced-motion");
+      return null;
+    }
 
     const frames = new Array(frameCount);
     const loadingFrames = new Array(frameCount);
     const lastFrame = frameCount - 1;
-    let currentFrame = prefersReducedMotion ? lastFrame : 0;
+    let currentFrame = 0;
     let targetFrame = currentFrame;
     let renderedFrame = -1;
     let pixelRatio = 1;
     let animationFrame = 0;
     let ready = false;
     let started = false;
+    let lastPrefetch = -1;
+    let coarsePrefetchScheduled = false;
     let filmObserver = null;
-    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    const prefersReducedData = Boolean(connection?.saveData) || /(?:^|-)2g$/.test(connection?.effectiveType || "");
-
-    if (prefersReducedMotion) {
-      root.classList.add("is-reduced-motion");
-    }
-
     resizeCanvas();
     startWhenNearby();
 
@@ -167,23 +171,19 @@
     };
 
     async function initializeFrames() {
-      if (prefersReducedMotion) {
-        await loadFrame(lastFrame);
-        ready = true;
-        currentFrame = lastFrame;
-        targetFrame = lastFrame;
-        renderFrame(lastFrame);
-        root.classList.add("is-ready");
+      if (loader) loader.hidden = false;
+      const firstFrame = await loadFrame(0);
+      if (loader) loader.hidden = true;
+      if (!firstFrame) {
+        root.classList.add("is-reduced-motion");
         return;
       }
-
-      await loadFrame(0);
-      ready = true;
+      resizeCanvas();
       renderFrame(0);
+      if (renderedFrame < 0) return;
+      ready = true;
       root.classList.add("is-ready");
-      if (loader) loader.setAttribute("aria-hidden", "true");
       updateFromScroll();
-      scheduleCoarsePrefetch();
     }
 
     function loadFrame(index) {
@@ -215,7 +215,7 @@
           filmObserver.disconnect();
           filmObserver = null;
           startFilm();
-        }, { rootMargin: "20% 0px" });
+        }, { threshold: 0.01 });
         filmObserver.observe(root);
       } else {
         startFilm();
@@ -229,8 +229,7 @@
     }
 
     function prefetchCoarseFrames() {
-      if (prefersReducedData) return;
-      const step = Math.max(12, Math.ceil(frameCount / 7));
+      const step = Math.max(12, Math.ceil(frameCount / 4));
       const indices = [];
       for (let index = step; index < lastFrame; index += step) indices.push(index);
       indices.push(lastFrame);
@@ -264,8 +263,7 @@
     }
 
     function updateFromScroll() {
-      if (prefersReducedMotion) return;
-      if (!started) return;
+      if (!ready) return;
 
       const bounds = root.getBoundingClientRect();
       const stickyTop = Number.parseFloat(window.getComputedStyle(stage).top) || 0;
@@ -274,7 +272,15 @@
 
       root.style.setProperty("--film-progress", progress.toFixed(4));
       targetFrame = progress * lastFrame;
-      prefetchFrameWindow(Math.round(targetFrame));
+      const nextFrame = Math.round(targetFrame);
+      if (nextFrame > 0 && !coarsePrefetchScheduled) {
+        coarsePrefetchScheduled = true;
+        scheduleCoarsePrefetch();
+      }
+      if (nextFrame > 0 && nextFrame !== lastPrefetch) {
+        lastPrefetch = nextFrame;
+        prefetchFrameWindow(nextFrame);
+      }
       requestFilmUpdate();
     }
 

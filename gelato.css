@@ -28,6 +28,13 @@
   line-height: 0.9;
 }
 
+@media (max-width: 520px) {
+  .gelato-hero-copy h1,
+  .gelato-menu-heading h2 {
+    overflow-wrap: break-word;
+  }
+}
+
 .gelato-hero-copy > p:not(.eyebrow) {
   max-width: 48ch;
   margin: 1.5rem 0 2rem;
@@ -209,7 +216,7 @@
 }
 
 .gelato-segments button[aria-pressed="true"] {
-  background: #e94782;
+  background: #ab2d5a;
   color: #fff;
 }
 

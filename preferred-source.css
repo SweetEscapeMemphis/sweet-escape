@@ -1,4 +1,4 @@
-/* Google renders the official button; these rules only arrange its container. */
+/* The container supports the publisher widget and a plain Google preferences link. */
 .preferred-source {
   display: flex;
   flex-wrap: wrap;
@@ -30,6 +30,7 @@
   line-height: 1.5;
 }
 
+.preferred-source > a,
 .preferred-source noscript a {
   display: inline-block;
   padding: 0.75rem;

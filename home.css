@@ -32,7 +32,7 @@ body {
 .item-page-link {
   display: inline-flex;
   margin-top: 1rem;
-  color: var(--accent, #d94270);
+  color: var(--accent, #a72d52);
   font-weight: 850;
   text-underline-offset: 0.2rem;
 }
@@ -119,6 +119,8 @@ img {
 .home-nav {
   display: flex;
   flex: 1 1 760px;
+  min-width: 0;
+  max-width: 100%;
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
@@ -733,14 +735,28 @@ img {
   }
 }
 
+.scroll-film-canvas,
+.scroll-film-fallback {
+  grid-area: 1 / 1;
+}
+
+.scroll-film-fallback {
+  max-width: 100%;
+}
+
 .scroll-film-canvas {
+  visibility: hidden;
   opacity: 0;
   transition: opacity 280ms ease;
 }
 
-.scroll-film.is-ready .scroll-film-canvas,
-.scroll-film.is-reduced-motion .scroll-film-canvas {
+.scroll-film.is-ready .scroll-film-canvas {
+  visibility: visible;
   opacity: 1;
+}
+
+.scroll-film.is-ready .scroll-film-fallback {
+  visibility: hidden;
 }
 
 .scroll-film-loader {
@@ -823,7 +839,7 @@ img {
   border-top: 2px solid rgba(255, 255, 255, 0.25);
 }
 
-.category-stack span {
+.category-stack a {
   display: flex;
   align-items: center;
   min-height: 64px;
@@ -834,19 +850,19 @@ img {
   letter-spacing: 0;
 }
 
-.category-stack span:nth-child(2) {
+.category-stack a:nth-child(2) {
   color: var(--pink);
 }
 
-.category-stack span:nth-child(3) {
+.category-stack a:nth-child(3) {
   color: var(--mint);
 }
 
-.category-stack span:nth-child(4) {
+.category-stack a:nth-child(4) {
   color: var(--lemon);
 }
 
-.category-stack span:nth-child(5) {
+.category-stack a:nth-child(5) {
   color: var(--blue);
 }
 
@@ -2148,7 +2164,7 @@ img {
 
 /* Coral sunset refresh inspired by the shop's tropical script direction. */
 :root {
-  --pink: #ef4f7f;
+  --pink: #c63161;
   --blue: #f3a32b;
   --mint: #7e9c88;
   --lemon: #ffd18c;
@@ -2243,7 +2259,7 @@ body::before {
 }
 
 .eyebrow {
-  color: #c83d68;
+  color: #a72d52;
   font-family: Georgia, "Times New Roman", serif;
 }
 
@@ -2525,7 +2541,7 @@ body::before {
 }
 
 .favorite-card-copy h3,
-.category-stack span {
+.category-stack a {
   font-family: Georgia, "Times New Roman", serif;
 }
 
@@ -2540,7 +2556,7 @@ body::before {
 }
 
 .menu-band .eyebrow {
-  color: #ffb0c6;
+  color: #fff4f6;
 }
 
 .scroll-film-copy h2 {
@@ -2551,9 +2567,12 @@ body::before {
   line-height: 1.08;
 }
 
-.scroll-film-copy h2 span,
+.scroll-film-copy h2 span {
+  color: #965716;
+}
+
 .menu-band h2 strong {
-  color: #f8b344;
+  color: #ffd785;
 }
 
 .scroll-film-copy > p:not(.eyebrow) {
@@ -2561,7 +2580,7 @@ body::before {
 }
 
 .menu-band-copy > p:not(.eyebrow) {
-  color: #f4ddd4;
+  color: #fff4ec;
 }
 
 .scroll-film-canvas,
@@ -2582,7 +2601,7 @@ body::before {
 }
 
 .menu-band {
-  background: var(--pink);
+  background: #a72d52;
 }
 
 .menu-band h2 {
@@ -2596,13 +2615,13 @@ body::before {
   border-color: rgba(255, 255, 255, 0.45);
 }
 
-.category-stack span,
-.category-stack span:nth-child(n) {
+.category-stack a,
+.category-stack a:nth-child(n) {
   border-color: rgba(255, 255, 255, 0.45);
   color: white;
 }
 
-.category-stack span:nth-child(even) {
+.category-stack a:nth-child(even) {
   color: #ffe2a9;
 }
 
@@ -3175,6 +3194,12 @@ body::before {
     font-size: clamp(3rem, 12vw, 3.8rem);
   }
 
+  .soft-serve-copy h1,
+  .yogurt-menu-heading h2 {
+    font-size: clamp(2.5rem, 10vw, 3.7rem);
+    overflow-wrap: break-word;
+  }
+
   .home-hero::after,
   .soft-serve-hero::after {
     width: 24px;
@@ -3191,7 +3216,7 @@ body::before {
 .footer-wordmark {
   width: min(200px, 50vw);
   aspect-ratio: 1853 / 721;
-  background: url("/assets/sweet-escape-logo.svg?v=20261012") center / contain no-repeat;
+  background: url("/assets/sweet-escape-logo-display.webp") center / contain no-repeat;
   font-size: 0;
   line-height: 0;
   vertical-align: middle;
@@ -3201,3 +3226,6 @@ body::before {
 .brand-wordmark::after {
   display: none;
 }
+
+.category-stack a { text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.final-visit-link { color: inherit; }

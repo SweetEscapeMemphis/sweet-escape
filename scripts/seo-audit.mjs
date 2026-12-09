@@ -4,7 +4,8 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 
-const root = path.resolve(import.meta.dirname, "..");
+const sourceRoot = path.resolve(import.meta.dirname, "..");
+const root = process.argv[2] ? path.resolve(sourceRoot, process.argv[2]) : sourceRoot;
 const origin = "https://www.sweetescapememphis.com";
 const sitemapPath = path.join(root, "sitemap.xml");
 const feedUrl = `${origin}/blog/feed.xml`;
@@ -25,7 +26,7 @@ const decodeEntities = (value = "") => value
   .trim();
 
 const getAttr = (tag, name) => {
-  const match = tag.match(new RegExp(`\\b${name}\\s*=\\s*(["'])(.*?)\\1`, "i"));
+  const match = tag.match(new RegExp(`(?:^|\\s)${name}\\s*=\\s*(["'])([\\s\\S]*?)\\1`, "i"));
   return match ? decodeEntities(match[2]) : "";
 };
 
@@ -45,9 +46,71 @@ const pageUrl = (file) => {
 const sitemap = fs.readFileSync(sitemapPath, "utf8");
 const sitemapUrls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1].trim());
 const sitemapFiles = sitemapUrls.map(pageFile);
+const indexable = new Set(sitemapUrls);
+const crawlLinks = new Map();
+const aliases = new Map([
+  ["scoops/smoreswtoastedcoconut/index.html", "/scoops/s-mores-with-toasted-coconut/"],
+]);
+const stagedOnly = ["account/index.html", "stock-alert/index.html", "stock-manager.html",
+  "ice-cream-party-calculator/embed.html", "soft-serve.html", "404.html", ...aliases.keys()];
+
+if (root !== sourceRoot) {
+  const expected = new Set([...sitemapFiles, ...stagedOnly]);
+  const publicPages = fs.readdirSync(root, { recursive: true }).filter((file) => file.endsWith(".html"));
+  for (const file of publicPages) {
+    if (!expected.has(file)) errors.push(`${file}: staged HTML is missing from sitemap and intentional exclusions`);
+  }
+  for (const file of ["docs/seo", "functions", "firestore.rules", "firebase.json", ".env"]) {
+    if (fs.existsSync(path.join(root, file))) errors.push(`Private source was staged: ${file}`);
+  }
+}
 
 if (new Set(sitemapUrls).size !== sitemapUrls.length) {
   errors.push("sitemap.xml contains duplicate URLs");
+}
+for (const url of sitemapUrls) {
+  if (pageUrl(pageFile(url)) !== url) errors.push(`Noncanonical sitemap URL: ${url}`);
+}
+for (const match of sitemap.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)) {
+  const url = new URL(decodeEntities(match[1]));
+  if (url.origin !== origin || !fs.existsSync(path.join(root, pageFile(url)))) {
+    errors.push(`Missing local image declared in sitemap: ${url}`);
+  }
+}
+for (const file of stagedOnly) {
+  const filePath = path.join(root, file);
+  if (!fs.existsSync(filePath)) {
+    errors.push(`${file}: expected a crawlable noindex page`);
+    continue;
+  }
+  const html = fs.readFileSync(filePath, "utf8");
+  const tags = html.match(/<meta\b[^>]*>/gi) ?? [];
+  const robots = getAttr(tags.find((tag) => getAttr(tag, "name").toLowerCase() === "robots") ?? "", "content");
+  if (!robots.toLowerCase().split(/[\s,]+/).includes("noindex") || indexable.has(pageUrl(file))) {
+    errors.push(`${file}: expected a crawlable noindex page omitted from the sitemap`);
+  }
+  if (aliases.has(file)) {
+    const target = aliases.get(file);
+    const canonical = html.match(/<link\b[^>]*>/gi)?.find((tag) => getAttr(tag, "rel") === "canonical") ?? "";
+    const refresh = tags.find((tag) => getAttr(tag, "http-equiv").toLowerCase() === "refresh") ?? "";
+    const linksToTarget = html.match(/<a\b[^>]*>/gi)?.some((tag) => getAttr(tag, "href") === target);
+    if (!indexable.has(`${origin}${target}`) || getAttr(canonical, "href") !== `${origin}${target}` ||
+        getAttr(refresh, "content") !== `0; url=${target}` || !linksToTarget) {
+      errors.push(`${file}: expected canonical, refresh and fallback link to ${target}`);
+    }
+  }
+}
+
+function checkEntityIds(node, file) {
+  if (!node || typeof node !== "object") return;
+  if (node.name === "Sweet Escape") {
+    const type = node["@type"];
+    const anchor = { IceCreamShop: "business", Organization: "business", WebSite: "website" }[type];
+    if (anchor && node["@id"] !== `${origin}/#${anchor}`) {
+      errors.push(`${file}: Sweet Escape ${type} must reference #${anchor}`);
+    }
+  }
+  for (const value of Object.values(node)) checkEntityIds(value, file);
 }
 
 const titles = new Map();
@@ -70,6 +133,8 @@ for (const [index, file] of sitemapFiles.entries()) {
   const canonical = getAttr(links.find((tag) => getAttr(tag, "rel").toLowerCase() === "canonical") ?? "", "href");
   const rss = getAttr(links.find((tag) => getAttr(tag, "type").toLowerCase() === "application/rss+xml") ?? "", "href");
   const h1Count = (html.match(/<h1\b/gi) ?? []).length;
+  const pageLinks = new Set();
+  crawlLinks.set(sitemapUrls[index], pageLinks);
 
   if (/^blog\/.+\.html$/.test(file) && file !== "blog/index.html") {
     const articleMatch = html.match(/<article\b([^>]*)>([\s\S]*?)<\/article>/i);
@@ -79,7 +144,7 @@ for (const [index, file] of sitemapFiles.entries()) {
     const wordCount = articleText ? articleText.split(/\s+/).length : 0;
     const minWords = Number(articleAttributes.match(/data-seo-min-words=["'](\d+)["']/i)?.[1] ?? 500);
     const maxWords = Number(articleAttributes.match(/data-seo-max-words=["'](\d+)["']/i)?.[1] ?? 800);
-    if (wordCount < minWords || wordCount > maxWords) {
+    if (!wordCount || (/\bdata-seo-(?:min|max)-words=/.test(articleAttributes) && (wordCount < minWords || wordCount > maxWords))) {
       errors.push(`${file}: article length is ${wordCount} words; expected ${minWords}-${maxWords}`);
     }
   }
@@ -87,13 +152,18 @@ for (const [index, file] of sitemapFiles.entries()) {
   if (!title) errors.push(`${file}: missing title`);
   if (!description) errors.push(`${file}: missing meta description`);
   if (!canonical) errors.push(`${file}: missing canonical`);
+  if ((html.match(/<title\b/gi) ?? []).length !== 1) errors.push(`${file}: expected one title tag`);
+  if (metas.filter((tag) => getAttr(tag, "name").toLowerCase() === "description").length !== 1) errors.push(`${file}: expected one meta description`);
+  if (links.filter((tag) => getAttr(tag, "rel").toLowerCase() === "canonical").length !== 1) errors.push(`${file}: expected one canonical`);
   if ((file === "index.html" || file.startsWith("blog/")) && rss !== feedUrl) {
     errors.push(`${file}: missing canonical RSS discovery link`);
   }
   if (canonical && canonical !== sitemapUrls[index]) {
     errors.push(`${file}: canonical ${canonical} does not match sitemap URL ${sitemapUrls[index]}`);
   }
-  if (!robots.includes("index") || !robots.includes("follow")) {
+  const robotTokens = robots.split(/[\s,]+/);
+  if (!robotTokens.includes("index") || !robotTokens.includes("follow") ||
+      robotTokens.some((token) => ["noindex", "nofollow", "none"].includes(token))) {
     errors.push(`${file}: expected index, follow robots directive`);
   }
   if (h1Count !== 1) errors.push(`${file}: expected one H1, found ${h1Count}`);
@@ -113,7 +183,16 @@ for (const [index, file] of sitemapFiles.entries()) {
   for (const [scriptIndex, match] of [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].entries()) {
     const json = match[1].trim();
     try {
-      JSON.parse(json);
+      const schema = JSON.parse(json);
+      checkEntityIds(schema, file);
+      if (schema["@context"] !== "https://schema.org") errors.push(`${file}: expected Schema.org context`);
+      for (const node of schema["@graph"] ?? [schema]) {
+        if (!node["@type"]) errors.push(`${file}: schema node missing @type`);
+        if (node["@type"] === "IceCreamShop" &&
+            (node["@id"] !== `${origin}/#business` || node.name !== "Sweet Escape" || node.aggregateRating || node.review)) {
+          errors.push(`${file}: inconsistent storefront identity or unsupported self-review markup`);
+        }
+      }
     } catch (error) {
       errors.push(`${file}: JSON-LD block ${scriptIndex + 1} is invalid (${error.message})`);
     }
@@ -135,8 +214,24 @@ for (const [index, file] of sitemapFiles.entries()) {
       const value = getAttr(tag, attribute);
       if (value) references.push(value);
     }
-    const srcset = getAttr(tag, "srcset");
+    const srcset = getAttr(tag, "srcset") || getAttr(tag, "imagesrcset");
     if (srcset) references.push(...srcset.split(",").map((item) => item.trim().split(/\s+/)[0]));
+  }
+  for (const tag of metas) {
+    if (getAttr(tag, "property") === "og:image" || getAttr(tag, "name") === "twitter:image") {
+      references.push(getAttr(tag, "content"));
+    }
+  }
+
+  for (const tag of html.match(/<a\b[^>]*>/gi) ?? []) {
+    const href = getAttr(tag, "href");
+    if (!href) continue;
+    try {
+      const url = new URL(href, pageUrl(file));
+      if (url.origin === origin) pageLinks.add(pageUrl(pageFile(url)));
+    } catch {
+      // The reference check below reports invalid links with the source file.
+    }
   }
 
   for (const reference of references) {
@@ -176,7 +271,25 @@ for (const [index, file] of sitemapFiles.entries()) {
   }
 }
 
+const reachable = new Set([`${origin}/`]);
+const queue = [...reachable];
+for (const page of queue) {
+  for (const target of crawlLinks.get(page) ?? []) {
+    if (!indexable.has(target) || reachable.has(target)) continue;
+    reachable.add(target);
+    queue.push(target);
+  }
+}
+for (const page of indexable) {
+  if (!reachable.has(page)) errors.push(`Sitemap page unreachable from the homepage through HTML links: ${page}`);
+}
+
 const robots = fs.readFileSync(path.join(root, "robots.txt"), "utf8");
+for (const file of stagedOnly) {
+  if (robots.includes(`Disallow: ${new URL(pageUrl(file)).pathname}`)) {
+    errors.push(`robots.txt blocks crawling the noindex directive for ${file}`);
+  }
+}
 if (!robots.includes(`Sitemap: ${origin}/sitemap.xml`)) {
   errors.push("robots.txt does not declare the canonical sitemap URL");
 }
@@ -216,7 +329,8 @@ if (!fs.existsSync(feedPath)) {
   }
 }
 
-console.log(`Audited ${sitemapFiles.length} indexable pages from sitemap.xml.`);
+console.log(`Audited ${sitemapFiles.length} indexable pages and ${stagedOnly.length} intentional noindex pages.`);
+console.log(`${reachable.size} sitemap pages reachable from the homepage through HTML links.`);
 console.log(`Unique titles: ${titles.size}; descriptions: ${descriptions.size}; canonicals: ${canonicals.size}.`);
 if (warnings.length) {
   console.log(`Warnings (${warnings.length}):`);

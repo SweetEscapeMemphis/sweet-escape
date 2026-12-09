@@ -1,42 +1,90 @@
 (function () {
+  if (window.sweetEscapeAnalyticsAttached) return;
+  window.sweetEscapeAnalyticsAttached = true;
+
   const menuDestinations = new Set([
     "/stock.html",
     "/flavors.html",
     "/yogurt.html",
     "/gelato.html",
+    "/specialties.html",
+    "/milkshakes.html",
+    "/item-directory.html",
   ]);
+  const placeId = "ChIJBRpy6fudf4gRADWgBnrQIoU";
+  const officialSocialHosts = new Set(["www.instagram.com", "www.tiktok.com", "www.facebook.com"]);
 
   document.addEventListener("click", (event) => {
-    const link = event.target.closest("a[href]");
+    const link = event.target.closest?.("a[href]");
     if (!link) return;
 
-    const eventName = link.dataset.analyticsEvent || eventNameFor(link);
-    if (!eventName || typeof window.gtag !== "function") return;
-
     const destination = new URL(link.href, window.location.href);
-    window.gtag("event", eventName, {
+    const eventName = link.dataset.analyticsEvent || eventNameFor(destination);
+    if (!eventName) return;
+    if (destination.origin === window.location.origin && destination.pathname === window.location.pathname && !destination.hash) return;
+
+    track(eventName, {
       link_text: link.textContent.trim().replace(/\s+/g, " ").slice(0, 80),
-      link_url: `${destination.origin}${destination.pathname}${destination.hash}`,
-      page_path: window.location.pathname,
-      transport_type: "beacon",
+      link_url: eventUrl(destination),
     });
   });
 
-  function eventNameFor(link) {
-    const destination = new URL(link.href, window.location.href);
+  const product = window.location.pathname.match(/^\/(scoops|yogurt|gelato|specialties)\/([a-z0-9-]+)\/(?:index\.html)?$/);
+  if (product) {
+    const [, category, id] = product;
+    const item = document.querySelector("[data-item-status]")?.dataset;
+    if (item?.group === category && item.itemId === id) track("product_view", { item_category: category, item_id: id });
+  }
 
+  function track(name, parameters) {
+    if (typeof window.gtag !== "function") return;
+    window.gtag("event", name, {
+      ...parameters,
+      page_path: window.location.pathname,
+      page_location: eventUrl(window.location),
+      transport_type: "beacon",
+    });
+  }
+
+  function eventUrl(destination) {
+    if (destination.protocol === "tel:") return destination.href;
+    if (!["https:", "http:"].includes(destination.protocol)) return destination.protocol;
+    const url = new URL(destination);
+    url.username = "";
+    url.password = "";
+    url.search = "";
+    url.hash = "";
+    if (destination.hostname === "www.google.com" && destination.pathname === "/maps/dir/" &&
+        destination.searchParams.get("api") === "1" && destination.searchParams.get("destination_place_id") === placeId) {
+      url.searchParams.set("api", "1");
+      url.searchParams.set("destination_place_id", placeId);
+    }
+    if (destination.origin === window.location.origin && /^#[a-z][a-z0-9-]*$/.test(destination.hash)) {
+      url.hash = destination.hash;
+    }
+    return url.href;
+  }
+
+  function eventNameFor(destination) {
     if (destination.protocol === "tel:") return "phone_click";
+    if (destination.hostname === "g.page" && destination.pathname === "/r/CQA1oAZ60CKFEBM/review") return "google_reviews_click";
+    if (destination.hostname === "search.google.com" && destination.pathname === "/local/writereview") return "google_reviews_click";
+    if (destination.hostname === "www.google.com" && destination.pathname.startsWith("/maps/contrib/")) return "google_reviews_click";
+    if (destination.hostname === "order.online" && destination.pathname.startsWith("/business/sweet-escape-")) return "order_online_click";
+    if (officialSocialHosts.has(destination.hostname)) return "social_click";
+    if (destination.hostname === "www.google.com" && destination.pathname.startsWith("/maps/search/") &&
+        destination.searchParams.get("query_place_id") === placeId) return "business_profile_click";
     if (
       destination.hostname === "share.google" ||
       destination.hostname === "maps.google.com" ||
-      (destination.hostname === "www.google.com" && destination.pathname.startsWith("/maps"))
+      (destination.hostname === "www.google.com" && /^\/maps(?:\/|$)/.test(destination.pathname))
     ) {
       return "directions_click";
     }
 
     if (
       destination.origin === window.location.origin &&
-      (menuDestinations.has(destination.pathname) || /^#(?:flavors|nutrition|stock-list|yogurt-flavors|gelato-flavors)$/.test(destination.hash))
+      (menuDestinations.has(destination.pathname) && destination.hash !== "#top")
     ) {
       return "menu_view";
     }

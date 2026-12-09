@@ -9,3 +9,5 @@ functions/clover-secret.json
 firebase-debug.log*
 firestore-debug.log*
 .firebase/
+dist/
+/docs/seo/

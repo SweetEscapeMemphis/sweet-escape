@@ -5,11 +5,10 @@
   const specialties = window.SWEET_ESCAPE_SPECIALTIES?.items || [];
   const stockStore = window.SweetEscapeStock;
   const params = window.location?.search ? new URLSearchParams(window.location.search) : null;
-  const draft = params?.get("preview") === "yogurt" ? stockStore.readYogurtPreview() : null;
-  const publishedStock = await stockStore.load({ fresh: true });
-  if (!publishedStock) {
-    document.querySelector("[data-stock-summary]").remove();
-    document.querySelector("#stock-search").disabled = true;
+  const draft = params?.get("preview") === "yogurt" ? stockStore?.readYogurtPreview() : null;
+  const publishedStock = await stockStore?.load({ fresh: true });
+  if (!publishedStock || !scoopFlavors.length || !yogurtFlavors.length || !gelatoFlavors.length ||
+      (publishedStock.specialties !== undefined && !specialties.length)) {
     document.querySelector("#stock-updated").textContent = "Current availability couldn’t load. Please check back shortly or call the shop.";
     return;
   }
@@ -108,6 +107,8 @@
 
   buildTabs();
   render();
+  document.querySelector("[data-stock-summary]").hidden = false;
+  search.disabled = false;
 
   search.addEventListener("input", () => {
     state.query = normalizeSearch(search.value);

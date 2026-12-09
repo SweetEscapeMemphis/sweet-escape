@@ -117,7 +117,7 @@ function renderPage(group, item, previous, next) {
     description,
     url: canonical,
     ...(item.pageUpdated ? { dateModified: item.pageUpdated } : {}),
-    isPartOf: { "@type": "WebSite", name: "Sweet Escape", url: `${origin}/` },
+    isPartOf: { "@type": "WebSite", "@id": `${origin}/#website`, name: "Sweet Escape", url: `${origin}/` },
     about: {
       "@type": "MenuItem",
       name: item.name,
@@ -213,13 +213,20 @@ function scoopDetails(item) {
 }
 
 function yogurtDetails(item) {
+  const label = fs.readFileSync(path.join(root, item.nutritionImage));
+  if (label.length < 24 || label.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a" ||
+      label.toString("ascii", 12, 16) !== "IHDR") {
+    throw new Error(`Expected a PNG nutrition label for ${item.id}`);
+  }
+  const width = label.readUInt32BE(16);
+  const height = label.readUInt32BE(20);
   const declared = Object.entries(item.allergenStatus || {}).filter(([, status]) => status === "Yes").map(([name]) => name);
   return `
           <section class="item-section"><h2>Flavor details</h2><ul class="item-tags"><li>${escape(item.category)}</li>${item.seasonal ? "<li>Seasonal</li>" : ""}</ul></section>
           ${renderDetailSections(item)}
           <section class="item-section"><h2>Ingredients</h2><p>${escape(item.ingredients || "Ask the shop to verify the current container label.")}</p></section>
           <section class="item-section item-callout"><h2>Allergen information</h2><p><strong>Declared allergens:</strong> ${declared.length ? escape(declared.join(", ")) : "No major allergens declared in the published record"}.</p><p>${escape(item.facilityNote || "Ask the shop to verify the current container label before ordering.")}</p></section>
-          <section class="item-section"><h2>Published nutrition label</h2><p><a href="${escape(item.nutritionPdf)}" target="_blank" rel="noopener noreferrer">Open the official nutrition PDF</a>.</p><img class="item-label-image" src="/${escape(item.nutritionImage)}" alt="Nutrition Facts for ${escape(item.name)}" width="900" height="1400" loading="lazy"></section>`;
+          <section class="item-section"><h2>Published nutrition label</h2><p><a href="${escape(item.nutritionPdf)}" target="_blank" rel="noopener noreferrer">Open the official nutrition PDF</a>.</p><img class="item-label-image" src="/${escape(item.nutritionImage)}" alt="Nutrition Facts for ${escape(item.name)}" width="${width}" height="${height}" loading="lazy"></section>`;
 }
 
 // Editorial product context lives in the catalog so regeneration preserves it.

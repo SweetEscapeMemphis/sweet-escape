@@ -36,7 +36,7 @@ body {
 .item-page-link {
   display: inline-flex;
   margin-top: 1rem;
-  color: var(--accent, #d94270);
+  color: #9a2d53;
   font-weight: 850;
   text-underline-offset: 0.2rem;
 }
@@ -131,6 +131,8 @@ canvas {
 .site-nav {
   display: flex;
   flex: 1 1 760px;
+  min-width: 0;
+  max-width: 100%;
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
@@ -1012,7 +1014,7 @@ body::before {
 }
 
 .button.primary {
-  background: var(--pink);
+  background: #ab2d5a;
   color: white;
 }
 
@@ -1101,7 +1103,7 @@ body::before {
 }
 
 .flavor-number {
-  background: var(--pink);
+  background: #ab2d5a;
 }
 
 .category-pill {

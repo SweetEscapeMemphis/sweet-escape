@@ -1,0 +1,14 @@
+{
+  "name": "sweet-escape-static-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "lint": "node scripts/check-site-syntax.mjs",
+    "test": "node --test scripts/*.test.mjs",
+    "validate": "node scripts/seo-audit.mjs",
+    "build": "npm run lint && npm test && node scripts/stage-site.mjs && npm run validate -- dist"
+  }
+}

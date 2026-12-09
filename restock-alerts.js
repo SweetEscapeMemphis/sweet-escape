@@ -221,6 +221,17 @@ import { submitRestock } from "./restock-client.js?v=1";
         if (result.ok) {
           form.hidden = true;
           modal.querySelector(".restock-close").focus();
+          try {
+            if (typeof window.gtag === "function") {
+              window.gtag("event", "restock_alert_requested", {
+                item_id: fields.item,
+                page_path: window.location.pathname,
+                transport_type: "beacon",
+              });
+            }
+          } catch {
+            // An analytics failure cannot change an accepted signup.
+          }
         }
       } catch {
         if (modal.open && request === requestNumber) {

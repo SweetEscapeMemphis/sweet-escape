@@ -1,5 +1,6 @@
 .directory-main { max-width: 70rem; margin: 0 auto; padding: clamp(2.5rem, 6vw, 5rem) clamp(1.2rem, 6vw, 4rem); }
 .directory-hero { max-width: 52rem; margin-bottom: 3rem; }
+.directory-hero .blog-kicker { color: #9a2d53; }
 .directory-hero h1 { margin: .3rem 0 0; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.05; }
 .directory-hero > p:last-of-type, .directory-group > p, .directory-note p { color: #46372f; font-size: 1.02rem; line-height: 1.7; }
 .directory-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.4rem; }

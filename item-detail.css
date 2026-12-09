@@ -238,8 +238,8 @@
 }
 
 @media (max-width: 760px) {
-  .item-hero { grid-template-columns: 1fr; }
+  .item-hero { grid-template-columns: minmax(0, 1fr); }
   .item-art { min-height: 20rem; }
-  .item-pagination { grid-template-columns: 1fr; }
+  .item-pagination { grid-template-columns: minmax(0, 1fr); }
   .item-pagination a:last-child { text-align: left; }
 }

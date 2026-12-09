@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://www.sweetescapememphis.com/blog/why-pie-a-la-mode-comes-with-ice-cream.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.sweetescapememphis.com/blog/why-sprinkle-salt-on-ice-cream.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.sweetescapememphis.com/blog/why-white-chocolate-is-white.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -64,7 +64,7 @@
   <url><loc>https://www.sweetescapememphis.com/blog/ice-cream-sundae-birthplace-rivalry.html</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.sweetescapememphis.com/blog/spaghetti-ice-cream-is-not-pasta.html</loc><lastmod>2026-11-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.sweetescapememphis.com/blog/coffee-beans-seeds-inside-fruit.html</loc><lastmod>2026-11-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.sweetescapememphis.com/blog/milkshake-bendy-straw-invention.html</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.sweetescapememphis.com/blog/milkshake-bendy-straw-invention.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.sweetescapememphis.com/blog/nobel-banquet-ice-cream-parade.html</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.sweetescapememphis.com/blog/ice-cream-sandwiches-real-bread.html</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.sweetescapememphis.com/blog/why-popping-candy-pops.html</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -73,13 +73,12 @@
   <url><loc>https://www.sweetescapememphis.com/blog/fresh-pineapple-gelatin-enzyme.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url>
     <loc>https://www.sweetescapememphis.com/</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+    <priority>1.0</priority><image:image><image:loc>https://www.sweetescapememphis.com/assets/specialties/cookie-dough-sundae-photo-20261113.webp</image:loc></image:image><image:image><image:loc>https://www.sweetescapememphis.com/assets/specialties/self-serve-froyo-photo-20261113.webp</image:loc></image:image><image:image><image:loc>https://www.sweetescapememphis.com/assets/specialties/dubai-dream-photo-20261113.webp</image:loc></image:image></url>
   <url>
     <loc>https://www.sweetescapememphis.com/about.html</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -97,7 +96,7 @@
   </url>
   <url>
     <loc>https://www.sweetescapememphis.com/yogurt.html</loc>
-    <lastmod>2026-10-24</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -109,19 +108,18 @@
   </url>
   <url>
     <loc>https://www.sweetescapememphis.com/specialties.html</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
+    <priority>0.9</priority><image:image><image:loc>https://www.sweetescapememphis.com/assets/specialties/cinnamon-roll-sundae-hero-20261113.webp</image:loc></image:image><image:image><image:loc>https://www.sweetescapememphis.com/assets/specialties/brownie-sundae-photo-20261113.webp</image:loc></image:image><image:image><image:loc>https://www.sweetescapememphis.com/assets/specialties/ice-cream-nachos.webp</image:loc></image:image></url>
   <url>
     <loc>https://www.sweetescapememphis.com/stock.html</loc>
-    <lastmod>2026-09-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.sweetescapememphis.com/visit.html</loc>
-    <lastmod>2026-08-27</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -581,12 +579,12 @@
   <url><loc>https://www.sweetescapememphis.com/gelato/vegan-vanilla/</loc><lastmod>2026-09-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.sweetescapememphis.com/gelato/vegan-chocolate/</loc><lastmod>2026-09-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.sweetescapememphis.com/gelato/limoncello/</loc><lastmod>2026-09-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.sweetescapememphis.com/specialties/cookie-dough-base/</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.sweetescapememphis.com/specialties/brownie-base/</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.sweetescapememphis.com/specialties/dubai-dream/</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.sweetescapememphis.com/specialties/ice-cream-nachos/</loc><lastmod>2026-09-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.sweetescapememphis.com/specialties/cookie-dough-base/</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://www.sweetescapememphis.com/assets/specialties/cookie-dough-sundae-photo-20261113.webp</image:loc></image:image></url>
+  <url><loc>https://www.sweetescapememphis.com/specialties/brownie-base/</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://www.sweetescapememphis.com/assets/specialties/brownie-sundae-photo-20261113.webp</image:loc></image:image></url>
+  <url><loc>https://www.sweetescapememphis.com/specialties/dubai-dream/</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://www.sweetescapememphis.com/assets/specialties/dubai-dream-photo-20261113.webp</image:loc></image:image></url>
+  <url><loc>https://www.sweetescapememphis.com/specialties/ice-cream-nachos/</loc><lastmod>2026-09-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://www.sweetescapememphis.com/assets/specialties/ice-cream-nachos.webp</image:loc></image:image></url>
   <url><loc>https://www.sweetescapememphis.com/specialties/cookie-ice-cream-sandwich/</loc><lastmod>2026-09-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.sweetescapememphis.com/specialties/self-serve-frozen-yogurt/</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.sweetescapememphis.com/specialties/self-serve-frozen-yogurt/</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://www.sweetescapememphis.com/assets/specialties/self-serve-froyo-photo-20261113.webp</image:loc></image:image></url>
   <url><loc>https://www.sweetescapememphis.com/blog/why-ice-cream-gets-icy.html</loc><lastmod>2026-10-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.sweetescapememphis.com/blog/vanilla-orchid-beans-extract.html</loc><lastmod>2026-10-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.sweetescapememphis.com/blog/pumpkin-pie-vs-spiced-apple-pie.html</loc><lastmod>2026-10-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -616,7 +614,7 @@
     <loc>https://www.sweetescapememphis.com/ice-cream-party-calculator/</loc>
     <lastmod>2026-11-02</lastmod>
   </url>
-<url><loc>https://www.sweetescapememphis.com/blog/ice-cream-flavor-tasting-guide.html</loc><lastmod>2026-10-18</lastmod></url>
+<url><loc>https://www.sweetescapememphis.com/blog/ice-cream-flavor-tasting-guide.html</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://www.sweetescapememphis.com/blog/do-astronauts-eat-real-ice-cream.html</loc><lastmod>2026-10-19</lastmod></url>
 <url><loc>https://www.sweetescapememphis.com/blog/chocolate-starts-inside-cacao-fruit.html</loc><lastmod>2026-10-20</lastmod></url>
 <url><loc>https://www.sweetescapememphis.com/blog/ice-cream-before-electric-freezers.html</loc><lastmod>2026-10-21</lastmod></url>
@@ -639,4 +637,5 @@
 <url><loc>https://www.sweetescapememphis.com/blog/parmesan-ice-cream-history.html</loc><lastmod>2026-11-02</lastmod></url>
   <url><loc>https://www.sweetescapememphis.com/scoops/pumpkin-pie/</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.sweetescapememphis.com/specialties/cinnamon-roll-sundae/</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.sweetescapememphis.com/milkshakes.html</loc><lastmod>2026-12-09</lastmod></url>
 </urlset>

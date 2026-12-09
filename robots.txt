@@ -1,5 +1,5 @@
 # Major search engines and AI discovery/training crawlers are welcome.
-# The private stock manager is the only intentionally excluded page.
+# Account, alert, and stock tools send page-level noindex signals.
 User-agent: Googlebot
 User-agent: Bingbot
 User-agent: Applebot
@@ -21,11 +21,9 @@ User-agent: meta-externalagent
 User-agent: CCBot
 User-agent: cohere-ai
 Allow: /
-Disallow: /stock-manager.html
 
 User-agent: *
 Allow: /
-Disallow: /stock-manager.html
 
 Sitemap: https://www.sweetescapememphis.com/sitemap.xml
 Sitemap: https://www.sweetescapememphis.com/blog/feed.xml

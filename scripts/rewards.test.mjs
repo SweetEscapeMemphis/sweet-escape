@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import { rewards, eligibility, rewardsFaq } from "../data/rewards.mjs";
 
 test("both public and account catalogs show the confirmed seven ascending Clover tiers", () => {
@@ -24,5 +25,5 @@ test("both public and account catalogs show the confirmed seven ascending Clover
 });
 
 test("generated rewards pages match the central configuration", () => {
-  execFileSync(process.execPath, [new URL("./generate-rewards.mjs", import.meta.url).pathname, "--check"]);
+  execFileSync(process.execPath, [fileURLToPath(new URL("./generate-rewards.mjs", import.meta.url)), "--check"]);
 });

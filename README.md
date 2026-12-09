@@ -1,6 +1,19 @@
 # Sweet escape
 My Sweet Escape website
 
+## Local site build and SEO verification
+
+Use Node.js 24 and run `npm run build` to check syntax, run the site tests,
+validate the sitemap and internal HTML links, and stage public pages in
+`dist/`. The staging step keeps customer accounts, stock alerts and the
+calculator available. It excludes source-only backend and planning files.
+For local preview run `python3 -m http.server 8768 --directory dist`.
+This command is independent of GitHub Pages branch-based deployment.
+Use `npm --prefix functions test` for the existing backend test suite.
+
+An SEO handoff, when present in the local worktree, lives in the ignored
+`docs/seo/` directory. Keep this directory outside the public deployment.
+
 ## Ice cream party calculator
 
 The calculator at `/ice-cream-party-calculator/` provides quick pint/gallon

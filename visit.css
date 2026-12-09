@@ -29,7 +29,7 @@
 .visit-kicker,
 .visit-section-kicker {
   margin: 0 0 0.7rem;
-  color: #c83d68;
+  color: #a72d52;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 0.78rem;
   font-weight: 850;
@@ -141,7 +141,7 @@
 }
 
 .visit-hours strong {
-  color: #c83d68;
+  color: #a72d52;
 }
 
 .visit-map {
@@ -257,7 +257,7 @@
 
 .not-found-code {
   margin: 0;
-  color: #c83d68;
+  color: #a72d52;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1rem;
   font-weight: 850;
@@ -285,7 +285,7 @@
   .visit-hero,
   .visit-details,
   .visit-experience {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .visit-hero {
@@ -324,7 +324,12 @@
   }
 
   .visit-hero h1 {
-    font-size: clamp(3rem, 14vw, 4.5rem);
+    font-size: clamp(2.5rem, 11vw, 4rem);
+  }
+
+  .visit-section h2 {
+    font-size: clamp(2.15rem, 9vw, 3.5rem);
+    overflow-wrap: break-word;
   }
 
   .visit-card {
@@ -341,3 +346,8 @@
     gap: 0.2rem;
   }
 }
+
+.visit-experience a { color: #972748; }
+.milkshake-flavor-art { margin: 0; text-align: center; }
+.milkshake-flavor-art img { display: block; width: min(100%, 28rem); height: auto; margin-inline: auto; }
+.milkshake-flavor-art figcaption { color: #5c4556; }
