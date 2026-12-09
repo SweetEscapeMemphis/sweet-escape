@@ -1,4 +1,6 @@
 # Sweet Escape item indexing and editorial plan
+- [x] 2026-12-09 AM: Why Does Pie à la Mode Come With Ice Cream? Dessert language and plating history, not a new item page.
+- Item coverage ledger: existing `apple-crisp` (/scoops/apple-crisp/) linked only to distinguish a scoop flavor name from pie served with ice cream; published nutrition and allergy context preserved. No ingredients, service, product or stock update. See research/pie-a-la-mode-sources.md.
 - [x] 2026-12-08 PM: Why Do People Sprinkle Salt on Ice Cream? Taste and serving methods, not an availability comparison.
 - Item coverage ledger: existing `argentine-sea-salt-caramel` (/gelato/argentine-sea-salt-caramel/) linked for the documented dulce de leche and sea salt pairing and published label limitations only. No product, process, nutrition, safety or stock change. See research/salt-on-ice-cream-sources.md.
 - [x] 2026-12-08 AM: Why Is White Chocolate White? Ingredient and dessert method story, not an availability comparison.
