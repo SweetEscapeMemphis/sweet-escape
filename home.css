@@ -2162,7 +2162,7 @@ img {
   }
 }
 
-/* Coral sunset refresh inspired by the shop's tropical script direction. */
+/* Coral sunset palette and typography. */
 :root {
   --pink: #c63161;
   --blue: #f3a32b;
@@ -2174,7 +2174,6 @@ img {
   --paper: #fffefd;
   --line: rgba(75, 36, 24, 0.15);
   --display-font: Georgia, "Times New Roman", serif;
-  --script-font: "Snell Roundhand", "Apple Chancery", "Brush Script MT", cursive;
   --radius: 6px;
 }
 
@@ -2203,8 +2202,8 @@ body::before {
 .footer-wordmark {
   display: inline-block;
   color: var(--blue);
-  font-family: var(--script-font);
-  font-weight: 500;
+  font-family: var(--display-font);
+  font-weight: 700;
   line-height: 0.85;
   white-space: nowrap;
 }
@@ -2487,14 +2486,15 @@ body::before {
 .soft-serve-copy h1,
 .yogurt-menu-heading h2 {
   color: var(--pink);
-  font-family: var(--script-font);
-  font-weight: 500;
-  line-height: 0.88;
+  font-family: var(--display-font);
+  font-weight: 700;
+  line-height: 1.02;
+  text-wrap: balance;
 }
 
 .section-intro h2,
 .yogurt-menu-heading h2 {
-  font-size: clamp(3.2rem, 7vw, 6.7rem);
+  font-size: clamp(2.2rem, 5vw, 4.8rem);
 }
 
 .text-link {
@@ -2606,9 +2606,11 @@ body::before {
 
 .menu-band h2 {
   color: white;
-  font-family: var(--script-font);
-  font-weight: 500;
-  line-height: 0.88;
+  font-family: var(--display-font);
+  font-size: clamp(2.5rem, 6vw, 5.8rem);
+  font-weight: 700;
+  line-height: 1.02;
+  text-wrap: balance;
 }
 
 .category-stack {
@@ -2694,10 +2696,10 @@ body::before {
   max-width: 12ch;
   margin: 0;
   color: var(--pink);
-  font-family: var(--script-font);
+  font-family: var(--display-font);
   font-size: clamp(2.6rem, 5.4vw, 5.2rem);
-  font-weight: 500;
-  line-height: 0.88;
+  font-weight: 700;
+  line-height: 1.02;
 }
 
 .reviews-intro {
@@ -2943,7 +2945,7 @@ body::before {
 }
 
 .soft-serve-copy h1 {
-  font-size: clamp(4.8rem, 10vw, 9.5rem);
+  font-size: clamp(3rem, 6vw, 6.2rem);
 }
 
 .soft-serve-copy > p:not(.eyebrow),

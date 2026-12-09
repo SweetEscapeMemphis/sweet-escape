@@ -867,7 +867,6 @@ button:focus-visible {
   --shadow: 0 18px 42px rgba(75, 36, 24, 0.1);
   --radius: 6px;
   --display-font: Georgia, "Times New Roman", serif;
-  --script-font: "Snell Roundhand", "Apple Chancery", "Brush Script MT", cursive;
 }
 
 body {
@@ -893,8 +892,8 @@ body::before {
 .footer-wordmark {
   display: inline-block;
   color: var(--blue);
-  font-family: var(--script-font);
-  font-weight: 500;
+  font-family: var(--display-font);
+  font-weight: 700;
   line-height: 0.85;
   white-space: nowrap;
 }
@@ -980,18 +979,19 @@ body::before {
 .hero h1,
 .section-heading h2 {
   color: var(--pink);
-  font-family: var(--script-font);
-  font-weight: 500;
-  line-height: 0.88;
+  font-family: var(--display-font);
+  font-weight: 700;
+  line-height: 1.02;
+  text-wrap: balance;
 }
 
 .hero h1 {
-  max-width: 10ch;
-  font-size: clamp(4.7rem, 9.5vw, 9.4rem);
+  max-width: 15ch;
+  font-size: clamp(3.1rem, 7vw, 6.5rem);
 }
 
 .section-heading h2 {
-  font-size: clamp(3.5rem, 7vw, 6.7rem);
+  font-size: clamp(2.2rem, 5vw, 4.8rem);
 }
 
 .hero-copy p:not(.eyebrow),
@@ -1157,7 +1157,7 @@ body::before {
   }
 
   .hero h1 {
-    font-size: clamp(4rem, 18vw, 6.5rem);
+    font-size: clamp(2.6rem, 10vw, 4rem);
   }
 
   .hero::before {
