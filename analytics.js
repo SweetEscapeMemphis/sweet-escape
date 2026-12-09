@@ -26,6 +26,7 @@
     track(eventName, {
       link_text: link.textContent.trim().replace(/\s+/g, " ").slice(0, 80),
       link_url: eventUrl(destination),
+      ...(eventName === "google_reviews_click" && { review_action: isReviewWritingLink(destination) ? "write" : "read" }),
     });
   });
 
@@ -65,10 +66,14 @@
     return url.href;
   }
 
+  function isReviewWritingLink(destination) {
+    return (destination.hostname === "g.page" && destination.pathname === "/r/CQA1oAZ60CKFEBM/review") ||
+      (destination.hostname === "search.google.com" && destination.pathname === "/local/writereview");
+  }
+
   function eventNameFor(destination) {
     if (destination.protocol === "tel:") return "phone_click";
-    if (destination.hostname === "g.page" && destination.pathname === "/r/CQA1oAZ60CKFEBM/review") return "google_reviews_click";
-    if (destination.hostname === "search.google.com" && destination.pathname === "/local/writereview") return "google_reviews_click";
+    if (isReviewWritingLink(destination)) return "google_reviews_click";
     if (destination.hostname === "www.google.com" && destination.pathname.startsWith("/maps/contrib/")) return "google_reviews_click";
     if (destination.hostname === "order.online" && destination.pathname.startsWith("/business/sweet-escape-")) return "order_online_click";
     if (officialSocialHosts.has(destination.hostname)) return "social_click";

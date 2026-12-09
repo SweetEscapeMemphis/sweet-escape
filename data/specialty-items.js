@@ -32,6 +32,8 @@ window.SWEET_ESCAPE_SPECIALTIES = { items: [
   },
   {
     id: "dubai-dream",
+    pageTitle: "Dubai Chocolate Ice Cream in Memphis | Sweet Escape",
+    metaDescription: "Try Dubai Dream at Sweet Escape on Whitten Road in Memphis, with two ice cream scoops, Dubai chocolate filling, pistachio cream and crisp kataifi.",
     name: "Dubai Dream",
     category: "Signature specialty",
     description: "Two scoops layered with rich Dubai chocolate filling, pistachio cream, and crisp kataifi.",
@@ -42,6 +44,8 @@ window.SWEET_ESCAPE_SPECIALTIES = { items: [
   },
   {
     id: "ice-cream-nachos",
+    pageTitle: "Ice Cream Nachos in Memphis | Sweet Escape",
+    metaDescription: "Choose two ice cream scoops with crisp waffle chips for dipping at Sweet Escape on Whitten Road in Memphis. Check today’s menu before visiting.",
     name: "Ice Cream Nachos",
     category: "Shareable specialty",
     description: "Two scoops of your choice served with crisp round waffle chips for dipping.",
@@ -62,6 +66,8 @@ window.SWEET_ESCAPE_SPECIALTIES = { items: [
   },
   {
     id: "self-serve-frozen-yogurt",
+    pageTitle: "Self-Serve Frozen Yogurt & Toppings | Sweet Escape Memphis",
+    metaDescription: "Swirl your own frozen yogurt and add toppings at Sweet Escape in Memphis near Bartlett. Browse current options and find the Whitten Road shop.",
     name: "Self-Serve Froyo & Toppings",
     category: "Self-serve specialty",
     description: "Swirl your frozen yogurt, then visit the self-serve topping station to finish it your way.",

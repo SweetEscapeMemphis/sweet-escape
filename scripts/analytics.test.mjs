@@ -44,6 +44,16 @@ test("primary customer actions each send one event and preserve existing event n
   assert.equal(events[3][2].link_url, "https://www.google.com/maps/dir/?api=1&destination_place_id=ChIJBRpy6fudf4gRADWgBnrQIoU");
 });
 
+test("the official review invitation is distinct from browsing existing reviews", () => {
+  const { events, click } = load("/visit.html");
+  click("https://g.page/r/CQA1oAZ60CKFEBM/review");
+  click("https://www.google.com/maps/contrib/public-profile/reviews");
+  assert.deepEqual(events.map(([, name, { review_action }]) => [name, review_action]), [
+    ["google_reviews_click", "write"],
+    ["google_reviews_click", "read"],
+  ]);
+});
+
 test("only catalog product pages send an item view and exclude URL query data", () => {
   const [{ 2: parameters }] = load("/scoops/chocolate/?email=private", { group: "scoops", itemId: "chocolate" }).events;
   assert.equal(parameters.item_id, "chocolate");

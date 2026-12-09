@@ -110,6 +110,14 @@ function renderPage(group, item, previous, next) {
   const detailedTitle = `${item.name} ${item.category} | Sweet Escape Memphis`;
   const title = item.pageTitle || (detailedTitle.length <= 65 ? detailedTitle : `${item.name} | Sweet Escape`);
   const metaDescription = item.metaDescription || `See ${item.name} ${group.singular} details and current menu availability at Sweet Escape in Memphis, Tennessee.`;
+  const menuItem = {
+    "@type": "MenuItem",
+    name: item.name,
+    category: item.category,
+    description,
+    image: imageUrl,
+  };
+  const isSpecialty = group.directory === "specialties";
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -118,13 +126,10 @@ function renderPage(group, item, previous, next) {
     url: canonical,
     ...(item.pageUpdated ? { dateModified: item.pageUpdated } : {}),
     isPartOf: { "@type": "WebSite", "@id": `${origin}/#website`, name: "Sweet Escape", url: `${origin}/` },
-    about: {
-      "@type": "MenuItem",
-      name: item.name,
-      category: item.category,
-      description,
-      image: imageUrl,
-    },
+    ...(isSpecialty ? {
+      about: { "@id": `${origin}/#business` },
+      mainEntity: { ...menuItem, "@id": `${canonical}#item`, url: canonical },
+    } : { about: menuItem }),
   };
   const imageAlt = image.alt || `${item.name} ${String(item.category).toLowerCase()}`;
   return `<!doctype html>
@@ -254,7 +259,7 @@ function gelatoDetails(item) {
 
 function specialtyDetails(item) {
   return `
-          <section class="item-section"><h2>How it’s served</h2><p>${escape(item.description)} Flavor choices, toppings, and availability may change throughout the day.</p></section>
+          <section class="item-section"><h2>How it’s served</h2><p>${escape(item.description)} Flavor choices, toppings, and availability may change throughout the day.</p><p>Find this specialty at Sweet Escape, 1674 Whitten Rd, Suite 106, Memphis, TN 38134. <a href="/visit.html#directions">Get directions to the shop</a>.</p></section>
           <section class="item-section item-callout"><h2>Before you order</h2><p>This specialty may combine several products. Ask the shop to verify each current ingredient and container label when an allergy or dietary need matters.</p><p><a href="tel:+19017185812">Call Sweet Escape at (901) 718-5812</a> with questions.</p></section>`;
 }
 
