@@ -1,4 +1,6 @@
 # Sweet Escape item indexing and editorial plan
+- [x] 2026-12-09 PM: The 20-Cent Peppermint Scoop on a 1956 Memphis Menu. Local food history; not a product guide or availability post.
+- Item coverage ledger: existing `o-o-peppermint` (/scoops/o-o-peppermint/) linked as a separate Sweet Escape listing with label limits, not as Calvary’s ice cream, a shop sauce offering or a stock claim. See research/calvary-waffle-shop-peppermint-sources.md.
 - [x] 2026-12-09 AM: Why Does Pie à la Mode Come With Ice Cream? Dessert language and plating history, not a new item page.
 - Item coverage ledger: existing `apple-crisp` (/scoops/apple-crisp/) linked only to distinguish a scoop flavor name from pie served with ice cream; published nutrition and allergy context preserved. No ingredients, service, product or stock update. See research/pie-a-la-mode-sources.md.
 - [x] 2026-12-08 PM: Why Do People Sprinkle Salt on Ice Cream? Taste and serving methods, not an availability comparison.
