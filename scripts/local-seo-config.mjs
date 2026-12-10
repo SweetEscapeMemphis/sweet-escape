@@ -106,4 +106,5 @@ export const articleRelations = {
   "milkshake-bendy-straw-invention": { primaryService: "milkshakes" },
   "why-ice-cream-makes-soda-foam": { primaryService: "scoops" },
   "why-pie-a-la-mode-comes-with-ice-cream": { primaryService: "scoops" },
+  "why-orange-peel-sprays-oil": { primaryService: "scoops" },
 };

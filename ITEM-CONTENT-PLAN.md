@@ -1,4 +1,6 @@
 # Sweet Escape item indexing and editorial plan
+- [x] 2026-12-10 AM: Why Does Orange Peel Spray Oil When You Bend It? A citrus anatomy and serving story, not a menu update.
+- Item coverage ledger: existing `sicilian-orange-sorbet` (/scoops/sicilian-orange-sorbet/) linked for the documented catalog name, label and separate shared-equipment caution only. No peel, recipe, fruit-origin, dietary-safety, or stock inference. No product data changed. See research/orange-peel-oil-sources.md.
 - [x] 2026-12-09 PM: The 20-Cent Peppermint Scoop on a 1956 Memphis Menu. Local food history; not a product guide or availability post.
 - Item coverage ledger: existing `o-o-peppermint` (/scoops/o-o-peppermint/) linked as a separate Sweet Escape listing with label limits, not as Calvary’s ice cream, a shop sauce offering or a stock claim. See research/calvary-waffle-shop-peppermint-sources.md.
 - [x] 2026-12-09 AM: Why Does Pie à la Mode Come With Ice Cream? Dessert language and plating history, not a new item page.
