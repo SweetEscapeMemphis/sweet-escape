@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const folders = ["", "account", "stock-alert", "data", "scripts"];
+const folders = ["", "account", "stock-alert", "stock-alert-dashboard", "data", "scripts"];
 let count = 0;
 for (const folder of folders) {
   const directory = path.join(root, folder);

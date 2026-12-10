@@ -52,7 +52,7 @@ const crawlLinks = new Map();
 const aliases = new Map([
   ["scoops/smoreswtoastedcoconut/index.html", "/scoops/s-mores-with-toasted-coconut/"],
 ]);
-const stagedOnly = ["account/index.html", "stock-alert/index.html", "stock-manager.html",
+const stagedOnly = ["account/index.html", "stock-alert/index.html", "stock-alert-dashboard/index.html", "stock-manager.html",
   "ice-cream-party-calculator/embed.html", "soft-serve.html", "404.html", ...aliases.keys()];
 
 if (root !== sourceRoot) {

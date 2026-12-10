@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Stock alert dashboard | Sweet Escape</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="stylesheet" href="./dashboard.css?v=1">
+  <script type="module" src="./dashboard.js?v=1"></script>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <a href="/" class="brand" aria-label="Sweet Escape home"><span>Sweet</span> Escape</a>
+      <div class="topbar-actions">
+        <span class="preview">Store access</span>
+        <button id="sign-out" class="control-button" type="button" hidden>Sign out</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <h1>Stock alert dashboard</h1>
+    <p class="description">See which flavors signed-in customers asked to hear about.</p>
+    <section class="card sign-in-panel" id="access" aria-label="Dashboard access">
+      <p id="access-status" role="status">Checking your sign-in…</p>
+      <div class="sign-in-actions" id="access-actions" hidden>
+        <button id="sign-in" class="control-button" type="button"><img src="/account/google-g.png" class="login-icon" alt="">Sign in with Google</button>
+        <button id="retry" class="control-button" type="button" hidden>Try again</button>
+      </div>
+    </section>
+    <div id="report" hidden>
+      <ul class="counts" aria-label="Alert totals">
+        <li class="count active-count"><strong id="active-count">0</strong><span>Active alerts</span></li>
+        <li class="count pending-count"><strong id="pending-count">0</strong><span>Pending confirmation</span></li>
+        <li class="count canceled-count"><strong id="canceled-count">0</strong><span>Canceled alerts</span></li>
+      </ul>
+      <section class="card" aria-labelledby="requests-heading">
+        <div class="controls">
+          <div class="card-title">
+            <h2 id="requests-heading">Customer requests</h2>
+            <button id="refresh" class="control-button" type="button">Refresh</button>
+          </div>
+          <div class="filters">
+            <label>Search requests <input id="search" type="search" placeholder="Name, email, or flavor" autocomplete="off"></label>
+            <label>Flavor <select id="flavor"><option value="">All flavors</option></select></label>
+            <label>Status <select id="status"><option value="">All statuses</option><option value="active">Active</option><option value="pending">Pending</option><option value="canceled">Canceled</option><option value="expired">Expired</option><option value="sent">One-time alert sent</option></select></label>
+          </div>
+          <p id="result-count" class="result-count" role="status"></p>
+          <p id="freshness" class="freshness"></p>
+          <p id="refresh-status" class="activity" role="status" hidden></p>
+        </div>
+        <table id="table" hidden>
+          <caption class="sr-only">Stock alert requests from signed-in customers</caption>
+          <thead><tr><th scope="col">Customer</th><th scope="col">Flavor</th><th scope="col">Status</th><th scope="col">Requested</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p id="empty" class="empty" hidden></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

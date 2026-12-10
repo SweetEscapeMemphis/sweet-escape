@@ -6,7 +6,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const output = path.join(root, "dist");
 const publicFolders = [
   "account", "assets", "blog", "data", "gelato", "ice-cream-party-calculator",
-  "scoops", "specialties", "stock-alert", "yogurt",
+  "scoops", "specialties", "stock-alert", "stock-alert-dashboard", "yogurt",
 ];
 const rootFiles = new Set([
   ".nojekyll", "CNAME", "BingSiteAuth.xml", "robots.txt", "sitemap.xml", "llms.txt",

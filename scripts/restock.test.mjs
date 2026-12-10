@@ -214,6 +214,64 @@ test("account alerts reject mismatched, expired, unverified, and unrecognized ac
   assert.equal(api.sent.length, 0);
 });
 
+test("only the verified store sign-in can read the owner alert dashboard", () => {
+  const api = service();
+  const item = "scoops/chocolate";
+  const idToken = accountToken();
+  const owner = "sweetescapememphis@gmail.com";
+  const request = { action: "owner-alert-requests", email: owner };
+  assert.equal(api.postJson(request).signIn, true);
+  api.setFirebaseAccount(idToken, { localId: "test-user", email, emailVerified: true, displayName: "Example Customer" });
+  assert.equal(api.postJson({ action: "account-signup", item, idToken }).ok, true);
+  const denied = api.postJson({ ...request, idToken });
+  assert.equal(denied.forbidden, true);
+  assert.equal("requests" in denied, false);
+  api.setFirebaseAccount(idToken, { localId: "test-user", email: owner, emailVerified: false });
+  assert.equal(api.postJson({ ...request, idToken }).signIn, true);
+  api.setFirebaseAccount(idToken, { localId: "test-user", email: owner, emailVerified: true });
+  const { requests } = api.postJson({ ...request, idToken });
+  assert.deepEqual(Object.keys(requests[0]).sort(), ["customer", "email", "flavor", "item", "requestedAt", "status"]);
+  assert.equal(requests[0].customer, "Example Customer");
+  assert.equal(requests[0].email, email);
+  assert.equal(requests[0].flavor, "Chocolate");
+  assert.equal(requests[0].status, "pending");
+});
+
+test("the store dashboard tracks confirmations and both cancellation paths without including guests", () => {
+  const api = service();
+  const customerToken = accountToken();
+  const ownerToken = accountToken({ sub: "store-test-user" });
+  const selectCustomer = () => api.setFirebaseAccount(customerToken, { localId: "test-user", email, emailVerified: true });
+  const report = () => {
+    api.setFirebaseAccount(ownerToken, { localId: "store-test-user", email: "sweetescapememphis@gmail.com", emailVerified: true });
+    return api.postJson({ action: "owner-alert-requests", idToken: ownerToken }).requests;
+  };
+  signup(api, "scoops/vanilla", "guest@example.net");
+  assert.deepEqual(report(), []);
+  selectCustomer();
+  const register = (item) => api.postJson({ action: "account-signup", idToken: customerToken, item, recurring: "1" });
+  assert.equal(register("scoops/chocolate").ok, true);
+  assert.equal(register("scoops/chocolate").ok, true);
+  assert.equal(api.sent.length, 2);
+  const linkToken = new URL(api.sent.at(-1).body.match(/https:\/\/www\.sweetescapememphis\.com\/stock-alert\/#[^\s]+/)[0]);
+  const token = new URLSearchParams(linkToken.hash.slice(1)).get("token");
+  const pending = report();
+  assert.deepEqual(pending.map((request) => request.status), ["pending"]);
+  assert.equal(api.postJson({ action: "confirm", token }).ok, true);
+  assert.deepEqual(report().map((request) => request.status), ["active"]);
+  selectCustomer();
+  assert.equal(api.postJson({ action: "account-cancel", item: "scoops/chocolate", idToken: customerToken }).ok, true);
+  assert.deepEqual(report().map((request) => request.status), ["canceled"]);
+  selectCustomer();
+  assert.equal(register("scoops/chocolate").ok, true);
+  const secondLink = new URL(api.sent.at(-1).body.match(/https:\/\/www\.sweetescapememphis\.com\/stock-alert\/#[^\s]+/)[0]);
+  const secondToken = new URLSearchParams(secondLink.hash.slice(1)).get("token");
+  assert.equal(api.postJson({ action: "cancel", token: secondToken }).ok, true);
+  const closed = report();
+  assert.deepEqual(closed.map((request) => request.status), ["canceled", "canceled"]);
+  assert.equal(closed[1].requestedAt, pending[0].requestedAt);
+});
+
 
 test("website signup replaces an old pending email with working Sweet Escape links", () => {
   const api = service();

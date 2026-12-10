@@ -116,6 +116,14 @@ emails are capped at 40 in a rolling day to leave capacity for restock alerts.
 Open subscriptions and compact delivery records are stored in Script Properties.
 Monitor the project’s storage quota as history grows. Keep the script project private.
 
+The store account can open `/stock-alert-dashboard/` to see and filter requests
+submitted with a verified Google sign-in. The dashboard refreshes every 30
+seconds while open. Apps Script checks the verified Firebase identity against
+`STOCK_ALERT_OWNER` on every dashboard request. Guest signups and old requests
+without signed-in attribution are excluded. A signed-in customer who submits
+again for an existing alert can appear from that request date. Canceled,
+expired, and completed one-time requests remain in the store report.
+
 Run `node scripts/generate-item-pages.mjs` after adding an item. The generator
 also updates the public list of items eligible for alerts in
 `data/restock-items.json`. Regenerate `item-directory.html` with

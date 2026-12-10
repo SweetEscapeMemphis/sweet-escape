@@ -1,6 +1,8 @@
 const SHOP = 'https://www.sweetescapememphis.com';
 const SIGNUP_PREFIX = 'alert:';
 const HISTORY_PREFIX = 'sent:';
+const CLOSED_REQUEST_PREFIX = 'request:';
+const STOCK_ALERT_OWNER = 'sweetescapememphis@gmail.com';
 const DAY = 86400000;
 const FIREBASE_PROJECT = 'sweet-escape-accounts';
 const FIREBASE_WEB_KEY = 'AIzaSyCMXuKwPc4TyeAwG4rRuwmvDw8A0_Xep5I';
@@ -17,6 +19,7 @@ function checkPublishedStock() {
       const signup = JSON.parse(value);
       if (signup.sentAt) continue;
       if (!currentAlert_(signup, now) || !catalog[signup.item]) {
+        archiveAccountRequest_(store, signup, 'expired');
         store.deleteProperty(key);
         continue;
       }
@@ -64,7 +67,12 @@ function sendRestock_(store, key, signup, name) {
     console.warn('Restock email failed and will be retried.');
     return false;
   }
-  store.setProperty(recurring ? receiptKey : key, JSON.stringify(receipt));
+  if (recurring) {
+    store.setProperty(receiptKey, JSON.stringify(receipt));
+  } else {
+    const closed = closedAccountRequest_(signup, 'sent');
+    store.setProperties({ [key]: JSON.stringify(receipt), ...closed });
+  }
   return true;
 }
 
@@ -106,13 +114,19 @@ function doPost(event) {
 function processResponse_(params) {
   const { action, item, website, idToken, token, format, recurring } = params;
   if (action === 'signup') return signUp_(params);
-  if (['account-signup', 'account-history', 'account-active-alerts', 'account-cancel'].includes(action)) {
-    const email = accountEmail_(idToken)?.trim().toLowerCase();
-    if (!email) return { ...reply_('Sign in again', 'Sign in to your Sweet Escape account and try again.'), signIn: true };
+  if (['account-signup', 'account-history', 'account-active-alerts', 'account-cancel', 'owner-alert-requests'].includes(action)) {
+    const account = verifiedAccount_(idToken);
+    if (!account) return { ...reply_('Sign in again', 'Sign in to your Sweet Escape account and try again.'), signIn: true };
+    const { email, name } = account;
+    if (action === 'owner-alert-requests') {
+      return email === STOCK_ALERT_OWNER
+        ? ownerRequests_()
+        : { ...reply_('Access restricted', 'Sign in with the Sweet Escape store account.'), forbidden: true };
+    }
     if (action === 'account-history') return accountHistory_(email);
     if (action === 'account-active-alerts') return accountActiveAlerts_(email);
     if (action === 'account-cancel') return cancelAccountAlert_(email, item);
-    return signUp_({ item, website, email, format, recurring });
+    return signUp_({ item, website, email, format, recurring }, { name });
   }
   const expired = reply_('This link has expired', 'Open the catalog to request a new stock alert.');
   if (!['confirm', 'cancel'].includes(action) || !validToken_(token)) return expired;
@@ -121,6 +135,7 @@ function processResponse_(params) {
     if (!signup) return expired;
     const key = SIGNUP_PREFIX + token.split('.')[0];
     if (action === 'cancel') {
+      archiveAccountRequest_(store, signup, 'canceled');
       store.deleteProperty(key);
       return reply_('Alert canceled', 'Your restock alert has been removed.', signup.item, true);
     }
@@ -140,7 +155,7 @@ function reply_(title, message, item, ok = false) {
   return { title, message, item, ok };
 }
 
-function accountEmail_(idToken) {
+function verifiedAccount_(idToken) {
   if (!idToken || idToken.length > 4096 || !/^[\w-]+\.[\w-]+\.[\w-]+$/.test(idToken)) return null;
   let claims;
   try {
@@ -158,7 +173,52 @@ function accountEmail_(idToken) {
   });
   if (response.getResponseCode() !== 200) return null;
   const [user] = JSON.parse(response.getContentText()).users || [];
-  return user?.localId === claims.sub && user.emailVerified && !user.disabled ? user.email : null;
+  if (user?.localId !== claims.sub || user.emailVerified !== true || user.disabled || typeof user.email !== 'string') return null;
+  const email = user.email.trim().toLowerCase();
+  if (!email) return null;
+  const name = typeof user.displayName === 'string' ? user.displayName.trim().slice(0, 120) : '';
+  return { email, name };
+}
+
+function accountRequestRow_(signup, status) {
+  if (!signup.accountRequest || !signup.email) return null;
+  return {
+    customer: signup.accountRequest.name,
+    email: signup.email,
+    item: signup.item,
+    requestedAt: signup.accountRequest.at,
+    status,
+  };
+}
+
+function closedAccountRequest_(signup, status) {
+  const row = accountRequestRow_(signup, status);
+  return row ? { [CLOSED_REQUEST_PREFIX + digest_(signup.token)]: JSON.stringify(row) } : {};
+}
+
+function archiveAccountRequest_(store, signup, status) {
+  if (signup.accountRequest) store.setProperties(closedAccountRequest_(signup, status));
+}
+
+function ownerRequests_() {
+  const now = Date.now();
+  const snapshot = PropertiesService.getScriptProperties().getProperties();
+  const catalog = catalog_();
+  const rows = new Map();
+  for (const [key, value] of Object.entries(snapshot)) {
+    if (key.startsWith(CLOSED_REQUEST_PREFIX)) {
+      rows.set(key, JSON.parse(value));
+    } else if (key.startsWith(SIGNUP_PREFIX)) {
+      const signup = JSON.parse(value);
+      if (!signup.accountRequest) continue;
+      const status = !currentAlert_(signup, now) || !catalog[signup.item] ? 'expired' : signup.confirmed ? 'active' : 'pending';
+      const requestKey = CLOSED_REQUEST_PREFIX + digest_(signup.token);
+      if (!rows.has(requestKey)) rows.set(requestKey, accountRequestRow_(signup, status));
+    }
+  }
+  const requests = Array.from(rows.values(), (row) => ({ ...row, flavor: catalog[row.item] || row.item }));
+  requests.sort((first, second) => second.requestedAt - first.requestedAt);
+  return { ok: true, requests };
 }
 
 function accountHistory_(address) {
@@ -215,12 +275,16 @@ function cancelAccountAlert_(address, item) {
   return withLock_((store) => {
     const key = SIGNUP_PREFIX + digest_(`${address}\n${item}`);
     const alert = JSON.parse(store.getProperty(key) || 'null');
-    if (isOpenAlert_(alert, address, Date.now())) store.deleteProperty(key);
+    const now = Date.now();
+    if (isOpenAlert_(alert, address, now)) {
+      archiveAccountRequest_(store, alert, 'canceled');
+      store.deleteProperty(key);
+    }
     return reply_('Alert canceled', 'You’re no longer waiting for a stock alert for this item.', item, true);
   });
 }
 
-function signUp_({ item, email, website, format, recurring: mode }) {
+function signUp_({ item, email, website, format, recurring: mode }, account) {
   if (!validItem_(item) || website) return reply_('Please try again', 'Open an item on the menu to request an alert.');
   const address = String(email || '').trim().toLowerCase();
   if (address.length > 254 || !/^[a-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.[a-z]{2,63}$/.test(address)) {
@@ -236,10 +300,15 @@ function signUp_({ item, email, website, format, recurring: mode }) {
     const now = Date.now();
     const storageKey = SIGNUP_PREFIX + key;
     const previous = JSON.parse(store.getProperty(storageKey) || 'null');
+    const current = currentAlert_(previous, now);
     const title = 'Check your inbox';
     const copy = 'If this alert isn’t already confirmed, look for an email from Sweet Escape and open the confirmation link.';
-    if (currentAlert_(previous, now) && (previous.confirmed ||
+    if (current && (previous.confirmed ||
         (now - previous.created < 15 * 60000 && (!websiteLink || previous.websiteLink) && (!recurring || previous.recurring)))) {
+      if (account && !previous.accountRequest) {
+        previous.accountRequest = { name: account.name, at: now };
+        store.setProperty(storageKey, JSON.stringify(previous));
+      }
       return reply_(title, copy, item, true);
     }
     // Bound anonymous confirmation mail so restock alerts retain sending capacity.
@@ -253,6 +322,8 @@ function signUp_({ item, email, website, format, recurring: mode }) {
       item, email: address, token, created: now, expires: now + 2 * DAY,
       confirmed: false, waitForOutOfStock: availability_(stock, item) === true, websiteLink, recurring,
     };
+    if (current && previous.accountRequest) signup.accountRequest = previous.accountRequest;
+    else if (account) signup.accountRequest = { name: account.name, at: now };
     const link = alertLink_(signup);
     const requested = recurring
       ? `You requested an email each time ${name} goes out of stock and comes back at Sweet Escape Memphis.`
@@ -261,6 +332,8 @@ function signUp_({ item, email, website, format, recurring: mode }) {
     if (previous?.sentAt) {
       const historyKey = HISTORY_PREFIX + previous.emailHash + ':' + previous.receiptId;
       store.setProperty(historyKey, JSON.stringify(previous));
+    } else if (previous && !current) {
+      archiveAccountRequest_(store, previous, 'expired');
     }
     window.count++;
     store.setProperties({ [storageKey]: JSON.stringify(signup), signupQuota: JSON.stringify(window) });
