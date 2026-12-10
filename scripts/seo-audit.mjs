@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import { brand, locations } from "./local-seo-config.mjs";
 
 const sourceRoot = path.resolve(import.meta.dirname, "..");
 const root = process.argv[2] ? path.resolve(sourceRoot, process.argv[2]) : sourceRoot;
@@ -105,9 +106,9 @@ function checkEntityIds(node, file) {
   if (!node || typeof node !== "object") return;
   if (node.name === "Sweet Escape") {
     const type = node["@type"];
-    const anchor = { IceCreamShop: "business", Organization: "business", WebSite: "website" }[type];
-    if (anchor && node["@id"] !== `${origin}/#${anchor}`) {
-      errors.push(`${file}: Sweet Escape ${type} must reference #${anchor}`);
+    const id = { Organization: brand.id, WebSite: `${origin}/#website` }[type];
+    if (id && node["@id"] !== id) {
+      errors.push(`${file}: Sweet Escape ${type} must reference ${id}`);
     }
   }
   for (const value of Object.values(node)) checkEntityIds(value, file);
@@ -188,9 +189,12 @@ for (const [index, file] of sitemapFiles.entries()) {
       if (schema["@context"] !== "https://schema.org") errors.push(`${file}: expected Schema.org context`);
       for (const node of schema["@graph"] ?? [schema]) {
         if (!node["@type"]) errors.push(`${file}: schema node missing @type`);
-        if (node["@type"] === "IceCreamShop" &&
-            (node["@id"] !== `${origin}/#business` || node.name !== "Sweet Escape" || node.aggregateRating || node.review)) {
-          errors.push(`${file}: inconsistent storefront identity or unsupported self-review markup`);
+        if (Object.values(locations).some((loc) => loc.schemaType === node["@type"])) {
+          const loc = Object.values(locations).find((location) => location.entityId === node["@id"]);
+          if (!loc || loc.name !== node.name || new URL(loc.page, origin).href !== node.url ||
+              node.parentOrganization?.["@id"] !== brand.id || node.aggregateRating || node.review) {
+            errors.push(`${file}: inconsistent storefront identity or unsupported self-review markup`);
+          }
         }
       }
     } catch (error) {

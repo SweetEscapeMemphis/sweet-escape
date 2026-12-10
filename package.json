@@ -8,7 +8,10 @@
   "scripts": {
     "lint": "node scripts/check-site-syntax.mjs",
     "test": "node --test scripts/*.test.mjs",
+    "generate:local-seo": "node scripts/local-seo.mjs --write",
+    "check:local-seo": "node scripts/local-seo.mjs --check",
+    "gbp": "node scripts/gbp-publisher.mjs",
     "validate": "node scripts/seo-audit.mjs",
-    "build": "npm run lint && npm test && node scripts/stage-site.mjs && npm run validate -- dist"
+    "build": "npm run lint && npm run check:local-seo && npm test && node scripts/stage-site.mjs && npm run validate -- dist"
   }
 }

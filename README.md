@@ -11,6 +11,13 @@ For local preview run `python3 -m http.server 8768 --directory dist`.
 This command is independent of GitHub Pages branch-based deployment.
 Use `npm --prefix functions test` for the existing backend test suite.
 
+The location registry, curated blog associations, static link generator and
+optional approval-gated Business Profile publisher are documented in
+[`research/local-seo-entity-system.md`](research/local-seo-entity-system.md).
+After changing a blog article, service page, or location, run
+`npm run generate:local-seo` and commit the generated HTML. The build checks
+that the source checkout is current without contacting Google.
+
 An SEO handoff, when present in the local worktree, lives in the ignored
 `docs/seo/` directory. Keep this directory outside the public deployment.
 

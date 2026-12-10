@@ -1,0 +1,63 @@
+# Sweet Escape local SEO implementation
+
+## Audit findings and decisions
+
+- This is a static HTML/JavaScript site published from a GitHub Pages branch, not a CMS. The archive, its RSS feed, the sitemap, and the checked-in blog HTML are separate publishing inputs. `npm run build` builds a safe public preview in `dist/`; it does not deploy the live branch.
+- There is **one documented storefront**: Sweet Escape, 1674 Whitten Rd, Suite 106, Memphis, TN 38134, (901) 718-5812. Its existing canonical landing page is `/visit.html`. The public listing link already used on the site is [Sweet Escape on Google](https://share.google/4KF1GDH3zOARV0nm1). It resolves to a Sweet Escape Google result; the site's Maps search, directions, and existing review destination use Place ID `ChIJBRpy6fudf4gRADWgBnrQIoU`. Bartlett, Cordova and nearby landmarks are travel references, not branches. The site does not establish a delivery or Google service area.
+- The existing services are documented on `/flavors.html`, `/yogurt.html`, `/gelato.html`, `/milkshakes.html`, and `/specialties.html`. The availability page is `/stock.html`. It is a menu, not a new location or a Service. Catalog entries still do not guarantee stock.
+- Store facts and Google URLs previously appeared as separate literals; the homepage defined the only storefront graph. Blogs published under the same business ID and lacked a connected page-level record and consistent service/location relationships. The visit and service pages lacked curated reciprocal article links. No baseline ranking or Business Profile management state was assumed: only Google Ads was connected through the available Windsor account.
+
+## What ships
+
+1. **Registry:** `scripts/local-seo-config.mjs` owns the published entity definitions, approved public listing/directions URLs, place IDs, pages, contact details, service areas where documented, services and article selection. Existing navigation, review links, catalog availability, and URLs remain intact. The current untracked website field target for the storefront is **https://www.sweetescapememphis.com/visit.html**. It is a recommendation for an authorized manager to verify and set after deployment; this project does not change the Business Profile.
+2. **Static link and schema generation:** `scripts/local-seo.mjs` updates the checked-in HTML. One Organization is the editorial publisher; the legacy `/#business` still identifies the physical `IceCreamShop` and now links to its parent organization. The homepage and visit page refer to the same storefront rather than introducing competing IDs. The WebSite, Blog, WebPage, BlogPosting, Service, and breadcrumb records use stable IDs. Existing FAQ and menu data remain in place. `sameAs` identifies the Google listing and verified profiles; `hasMap` points to Maps; services identify the storefront provider and covered on-site city. `areaServed` on these services describes in-store service in Memphis, not a delivery promise. Local-history posts mention the linked shop without claiming the shop made or hosted the historical story.
+3. **Editorial relevance first:** 17 existing articles have reviewed location associations. A generic article is not tagged geographically just because the footer mentions Memphis. Where no service is selected, a unique dominant direct link to actual item detail pages inside the authored article can identify one menu category. Ties, generic stock/visit links and unmatched stories yield no inferred category. No location is inferred. At most one service category is added per article, and a service-only note is omitted if the body already links to that landing page. Location and service pages show at most four and three reviewed article links, respectively. Each list reserves space for new stories before filling the remaining spots with evergreen guides.
+4. **Reusable component:** The local card is ordinary HTML with a keyboard-focusable visit action, a relevant service, public contact info, the Google listing and directions, inside the existing layout. It loads no client script, web font, or map iframe. Landing-page cross-links are ordinary anchors; the existing corporate footer links are untouched.
+
+The original canonical URLs, archive, sitemap, feed, and robots policy are unchanged by this integration. Do not create neighborhood variants just to target keywords.
+
+## Publishing a new blog article or adding a real location
+
+1. Use the existing blog HTML, index, RSS and sitemap workflow. Give the article a dated BlogPosting and a same-site canonical and featured image. Add an explicit entry in `articleRelations` for an editorially meaningful local or service connection. Select `about` only where that entity is a main subject; linked incidental entities are `mentions`. Use `place` only where the specific place is actually part of the story.
+2. For a new verified physical location, create a useful canonical visit page before adding a registry row. Give the new place its own stable ID, real location-specific facts, public address if appropriate, and independently verified profile, Map and directions URLs. Add that location to only the services it offers. Keep private-address locations out of public address, coordinate, map and directions fields. Do not copy Whitten Road links or addresses. Add required sitemap and discovery entries through the site's normal workflow.
+3. Run `npm run generate:local-seo` from Node.js 24, review the changes and commit the generated pages with the original publication. Run `npm run build` as the release gate. The optional validation workflow from the implementation branch is not installed on the production branch; adding it requires GitHub workflow permission. It only runs checks and cannot publish. In the branch-based Pages setup, changing the script alone does not regenerate the live pages.
+4. Preserve canonical URL consistency when editing a location's Business Profile. Open the exact landing page first and verify the name, public address, phone, directions and live-menu link. Then have an authorized profile manager confirm the clean location URL in that profile's Website field. Do not change categories, hours or service areas as part of this change.
+
+## Optional Google Business Profile workflow (disabled by default)
+
+The site does not contain API credentials, private Google IDs, or a posting endpoint. No live Google mutation happens in the build, CI, or blog scheduler. The CLI below is an owner-operated integration using [Google’s Local Posts API](https://developers.google.com/my-business/content/posts-data), not IndexNow, Google Search Console, or a Windsor subscription. Use an owner-approved [Business Profile API project](https://developers.google.com/my-business/content/basic-setup) with Local Posts and Business Information API access, the `business.manage` OAuth scope, and an authenticated manager. See the [API policy](https://developers.google.com/my-business/content/policies). A published website does not establish Google API access.
+
+### Prepare and discover
+
+- For an eligible local story, add a `gbp` entry with one verified fact and a short invitation per relevant location in the registry. The composer combines these with the verified location label to produce unique, deterministic text. It never scrapes or fabricates a local claim. Exclude stories that would be misleading as a profile update. The CMS-free publisher selects only these explicitly opted-in articles.
+- Run `npm run gbp -- prepare-image --article <slug>` before website deployment. This preserves the actual featured image, uses an eligible same-site JPEG/PNG directly, or prepares an optimized JPEG derivative under `assets/gbp/`. It uses macOS `sips` or ImageMagick 7’s `magick` on other platforms; the core site build needs neither. Review usage rights and that the preview is representative before committing it. The included Calvary article uses an existing Sweet Escape scoop catalog image, not a photograph of Calvary's serving. The new JPEG does not change the site's social image or canonical.
+- After the website deploys, run `npm run gbp -- discover --since YYYY-MM-DD` to find opted-in records by Chicago publication date. It checks public HTTP 200, clean self-canonicals, blog-index linkage, no noindex, and matching deployed photo bytes/MIME. A result is **ready for review**, not posted. Use an explicit lookback cutoff and the retained private state on repeated runs; do not backfill old stories or publish updates in bulk.
+
+### Review, approve, and publish one update
+
+Create an owner-only directory outside all Git checkouts, e.g. an absolute path to an owner-controlled directory under your system user profile. The default is `.sweet-escape-gbp` under your user profile. Create an owner-only (`chmod 600`) `locations.json` inside it, and replace the clearly marked example resource with the real manager-visible Google account and location IDs:
+
+```json
+{
+  "whitten-road": "accounts/<GOOGLE_ACCOUNT_ID>/locations/<GOOGLE_LOCATION_ID>"
+}
+```
+
+Give the CLI a short-lived access token through `SWEET_GBP_ACCESS_TOKEN` from an approved credential broker or private shell environment. To permit a write, set `SWEET_GBP_ENABLE=1` only for the intentional manual process. Never put tokens in command arguments, configuration, chat, repository files, or logs. Leave the flag unset otherwise.
+
+```sh
+npm run gbp -- plan --article <slug> --location whitten-road
+npm run gbp -- publish --article <slug> --location whitten-road --approve <approved-sha256>
+```
+
+If using a non-default state directory, add `--state /absolute/private/path` to both commands. The plan must display the exact copy, photo, canonical-derived Learn More destination and mapped Profile. The owner must explicitly approve this particular content and location before executing `publish` with the displayed hash. Changes to the copy, photo bytes, URL, public identity or management resource invalidate approval. No approval hash is issued for an unconfigured location. In the post CTA only, the link carries Google/organic UTM tags and location ID; the index, RSS, sitemap and article canonical remain clean.
+
+The write checks the account/location mapping against Google’s live business title and Place ID, then pages through existing posts. A matching CTA URL, with or without UTM tags, prevents a duplicate. A private per-article/location receipt and exclusive lock prevent concurrent/repeated sends from the same state directory. Use one owner-controlled runner/state directory for a location; a different external app or runner cannot share that lock. The script does not retry ambiguous writes. Use `npm run gbp -- reconcile --article <slug> --location whitten-road` to look for a pending attempt. If Google has no matching record yet, verify in the owner's Business Profile UI; do not resend on a timeout. A stale lock after a crash needs manual review. `publish.jsonl` records time, identity of the outbound article/location, and operational outcome, not tokens or Google response bodies. Keep the private state backed up so deduplication survives restarts.
+
+Treat `PROCESSING`, `REJECTED` and unknown states as not confirmed live. Google may review posts. Do not claim a ranking boost or report a post as live based on successful API delivery alone. If the profile or credentials are unavailable, use the reviewable copy manually in [Google’s Posts interface](https://support.google.com/business/answer/7342169), or leave it unpublished.
+
+## Verification and follow-up
+
+- The automated checks cover canonical consistency, generated-markup drift, a clean sitemap-linked crawl, JSON-LD and breadcrumb references, relationship accuracy, static HTML link caps, RSS, key shopper workflows, duplicate protection, wrong-location mapping, missing approval, noindex, altered image bytes, and ambiguous Google writes. The API tests use synthetic responses; they do not establish credentials or actual Google posting.
+- Before deployment, verify the Google listing URL and correct profile in the owner account; after deployment, spot-check the visit and blog pages from the public hostname and inspect the current canonical in Search Console if available. Verify the Business Profile points at the intended location page, not a stock snapshot or tracking redirect.
+- Watch business-profile referral visits carrying the campaign tags and visit/menu clicks over time. Use real Search Console/analytics and profile data when available. Local visibility depends on multiple factors including [relevance, distance, and prominence](https://support.google.com/business/answer/7091); a link, a post, or valid markup does not guarantee rankings or inclusion.
