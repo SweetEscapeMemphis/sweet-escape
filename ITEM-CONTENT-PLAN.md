@@ -1,4 +1,6 @@
 # Sweet Escape item indexing and editorial plan
+- [x] 2026-12-10 PM: One Memphis Ice Cream Plant, Three Labels. Local manufacturing and retail history, not a product guide.
+- Item coverage ledger: no new individual item. The post links to the scoop catalog and live menu with current label, facility, handling, equipment, and cross-contact cautions. Any Sweet Escape social thumbnail illustrates a modern scoop only. No stock, product, or supplier change.
 - [x] 2026-12-10 AM: Why Does Orange Peel Spray Oil When You Bend It? A citrus anatomy and serving story, not a menu update.
 - Item coverage ledger: existing `sicilian-orange-sorbet` (/scoops/sicilian-orange-sorbet/) linked for the documented catalog name, label and separate shared-equipment caution only. No peel, recipe, fruit-origin, dietary-safety, or stock inference. No product data changed. See research/orange-peel-oil-sources.md.
 - [x] 2026-12-09 PM: The 20-Cent Peppermint Scoop on a 1956 Memphis Menu. Local food history; not a product guide or availability post.

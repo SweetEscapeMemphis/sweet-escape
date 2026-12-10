@@ -107,4 +107,5 @@ export const articleRelations = {
   "why-ice-cream-makes-soda-foam": { primaryService: "scoops" },
   "why-pie-a-la-mode-comes-with-ice-cream": { primaryService: "scoops" },
   "why-orange-peel-sprays-oil": { primaryService: "scoops" },
+  "memphis-ice-cream-plant-three-labels": local("scoops", { place: "memphis-tn", priority: 16 }),
 };
