@@ -12,3 +12,8 @@
 - [Fortune’s, c. 1930 postcard, University of Memphis Libraries](https://digitalcommons.memphis.edu/speccoll-mss-mccarver1/30/): item description identifies the original restaurant/parlor at Union and Belvedere and the property’s later plant-only use in the 1960s. Separate business from Sealtest.
 - [Memphis Public Libraries, Piggly Wiggly grocery collection guide](https://memphislibrary.contentdm.oclc.org/digital/api/collection/p13039coll1/id/3/download#page=5): box one, folder nine lists an August 1966 Malone and Hyde newsletter. No newsletter content inferred without opening the item.
 - Sweet Escape: documented Whitten Road storefront, verified public Google profile, scoop catalog, and live menu only. Existing Vanilla Bean social image marked as a modern catalog photo, not an archival image or supplier connection. No product, inventory, ingredients, recipe, dietary-safety, or affiliation claim.
+
+## Deployment and discovery
+
+- 2026-12-10 22:07 UTC: [GitHub Pages deployment](https://github.com/SweetEscapeMemphis/sweet-escape/actions/runs/48658573726) succeeded for `d02f630`. Live HTTP 200, self-canonical, no noindex, and the exact Whitten Road Google Business Profile destination verified. The blog index, Visit page, and scoop catalog link to the article; RSS contains the twenty newest entries; sitemap, llms.txt, and robots checks passed.
+- IndexNow returned HTTP 200 for the new article and blog index only, using the site’s live key file. GSC Wizard's inactive subscription prevented authenticated Google/Bing verification. Public exact-URL checks did not confirm indexing for the new URL or the three prior posts, which still returned HTTP 200. No Google Business Profile content or settings changed.
