@@ -50,7 +50,7 @@ window.SWEET_ESCAPE_SPECIALTIES = { items: [
     category: "Shareable specialty",
     description: "Two scoops of your choice served with crisp round waffle chips for dipping.",
     image: "assets/specialties/ice-cream-nachos.webp",
-    alt: "Two scoops of ice cream surrounded by round waffle chips",
+    alt: "Two ice cream scoops with drizzle and crumbs beside stacked waffle chips in an open takeout box",
     width: 1000,
     height: 1000,
   },

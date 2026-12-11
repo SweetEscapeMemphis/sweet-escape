@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Build a Sweet Escape cookie dough sundae or a cookie ice cream sandwich, layer by layer, with our interactive dessert builder.">
+  <link rel="canonical" href="https://www.sweetescapememphis.com/build-a-sundae.html">
+  <title>Build Your Own Sundae | Sweet Escape Memphis</title>
+  <link rel="stylesheet" href="sundae-builder.css">
+  <script src="sundae-builder.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="/#cookie-dough-story" aria-label="Sweet Escape home"><img src="assets/sweet-escape-logo-display.webp" alt="Sweet Escape" width="120" height="47"></a>
+    <a class="back" href="/#cookie-dough-story">Back to the sundae</a>
+  </header>
+  <main>
+    <section id="build" aria-labelledby="build-title" class="builder">
+      <div class="instructions">
+        <h1 id="build-title">Build a <br>dessert<span>.</span></h1>
+        <p>Pick a dessert, then drag the slider to put it together.</p>
+        <div class="choices" role="group" aria-label="Pick a dessert">
+          <button type="button" data-dessert="sundae" aria-pressed="true">Cookie dough sundae</button>
+          <button type="button" data-dessert="sandwich" aria-pressed="false">Cookie sandwich</button>
+        </div>
+      </div>
+      <figure class="builder-stage">
+        <img id="builder-photo" src="assets/media/cookie-dough-mobile/frame-004.webp" alt="Cookie dough sundae" width="576" height="768">
+        <figcaption>
+          <label for="assembly">Build progress</label>
+          <output for="assembly" id="percent" aria-live="off">0%</output>
+          <input type="range" id="assembly" min="0" max="100" value="0">
+        </figcaption>
+      </figure>
+    </section>
+
+  </main>
+</body>
+</html>

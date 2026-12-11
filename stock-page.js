@@ -1,80 +1,14 @@
 (async function () {
-  const scoopFlavors = window.SWEET_ESCAPE_FLAVORS?.flavors || [];
-  const yogurtFlavors = window.SWEET_ESCAPE_YOGURT_FLAVORS?.flavors || [];
-  const gelatoFlavors = window.SWEET_ESCAPE_GELATO_FLAVORS?.flavors || [];
-  const specialties = window.SWEET_ESCAPE_SPECIALTIES?.items || [];
   const stockStore = window.SweetEscapeStock;
   const params = window.location?.search ? new URLSearchParams(window.location.search) : null;
   const draft = params?.get("preview") === "yogurt" ? stockStore?.readYogurtPreview() : null;
   const publishedStock = await stockStore?.load({ fresh: true });
-  if (!publishedStock || !scoopFlavors.length || !yogurtFlavors.length || !gelatoFlavors.length ||
-      (publishedStock.specialties !== undefined && !specialties.length)) {
+  const stock = publishedStock && { ...publishedStock, ...draft };
+  const items = stockStore?.availableItems(stock);
+  if (!items) {
     document.querySelector("#stock-updated").textContent = "Current availability couldn’t load. Please check back shortly or call the shop.";
     return;
   }
-  const stock = { ...publishedStock, ...draft };
-  const pngScoopIds = new Set(["udderly-chocolate", "rocky-road"]);
-  const scoopIds = window.SweetEscapeStock.idsFor(
-    stock,
-    "scoops",
-    scoopFlavors.map((flavor) => flavor.id)
-  );
-  const yogurtIds = window.SweetEscapeStock.idsFor(
-    stock,
-    "yogurt",
-    yogurtFlavors.map((flavor) => flavor.id)
-  );
-  const gelatoIds = window.SweetEscapeStock.idsFor(
-    stock,
-    "gelato",
-    gelatoFlavors.map((flavor) => flavor.id)
-  );
-  const specialtyIds = stockStore.idsFor(stock, "specialties", specialties.map((item) => item.id));
-  const items = [
-    ...scoopFlavors
-      .filter((flavor) => scoopIds.has(flavor.id))
-      .map((flavor) => {
-        const extension = pngScoopIds.has(flavor.id) ? "png" : "webp";
-        return {
-          id: flavor.id,
-          name: flavor.name,
-          category: flavor.category,
-          type: "Scoops",
-          image: flavor.nutritionSource ? `assets/scoops/generated/${flavor.id}.png` : flavor.imageUrl || `assets/scoops/responsive/${flavor.id}-300.${extension}`,
-          srcset: flavor.nutritionSource || flavor.imageUrl ? "" : `assets/scoops/responsive/${flavor.id}-300.${extension} 300w, assets/scoops/responsive/${flavor.id}-600.${extension} 600w`,
-          width: 600,
-          height: 600,
-          href: `/scoops/${flavor.id}/`,
-        };
-      }),
-    ...yogurtFlavors
-      .filter((flavor) => yogurtIds.has(flavor.id))
-      .map((flavor) => ({
-        id: flavor.id,
-        name: flavor.name,
-        category: flavor.category,
-        type: "Yogurt",
-        image: flavor.image,
-        width: 600,
-        height: 600,
-        href: `/yogurt/${flavor.id}/`,
-      })),
-    ...gelatoFlavors
-      .filter((flavor) => gelatoIds.has(flavor.id))
-      .map((flavor) => ({
-        id: flavor.id,
-        name: flavor.name,
-        category: flavor.category,
-        type: "Gelato",
-        image: flavor.image,
-        width: 512,
-        height: 512,
-        href: `/gelato/${flavor.id}/`,
-      })),
-    ...specialties
-      .filter((item) => specialtyIds.has(item.id))
-      .map((item) => ({ ...item, type: "Specialties", href: `/specialties/${item.id}/` })),
-  ];
   const grid = document.querySelector("#stock-grid");
   const search = document.querySelector("#stock-search");
   const tabs = document.querySelector("#stock-tabs");
@@ -96,10 +30,10 @@
   }
 
   document.querySelector("#stock-total").textContent = String(items.length);
-  document.querySelector("#stock-scoop-count").textContent = String(scoopIds.size);
-  document.querySelector("#stock-yogurt-count").textContent = String(yogurtIds.size);
-  document.querySelector("#stock-gelato-count").textContent = String(gelatoIds.size);
-  document.querySelector("#stock-specialty-count").textContent = String(specialtyIds.size);
+  document.querySelector("#stock-scoop-count").textContent = String(items.filter((item) => item.type === "Scoops").length);
+  document.querySelector("#stock-yogurt-count").textContent = String(items.filter((item) => item.type === "Yogurt").length);
+  document.querySelector("#stock-gelato-count").textContent = String(items.filter((item) => item.type === "Gelato").length);
+  document.querySelector("#stock-specialty-count").textContent = String(items.filter((item) => item.type === "Specialties").length);
   document.querySelector("#stock-specialty-summary").hidden = stock.specialties === undefined;
   document.querySelector("#stock-updated").textContent = draft ? "Stock Manager preview" : stock.updatedAt
     ? `Availability updated ${formatDate(stock.updatedAt)}.`

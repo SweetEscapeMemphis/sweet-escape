@@ -1,31 +1,26 @@
 (function () {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const revealItems = Array.from(document.querySelectorAll("[data-reveal]"));
-  const driftItems = Array.from(document.querySelectorAll("[data-drift]"));
-  const logo = document.querySelector("[data-logo-scroll]");
-  const hero = document.querySelector(".home-hero");
   const reviewCarousel = document.querySelector("[data-review-carousel]");
-  const filmControllers = Array.from(document.querySelectorAll("[data-scroll-film]"))
-    .map((root) => createScrollFilm(root, reduceMotion))
-    .filter(Boolean);
-  let scrollFrame = 0;
+  initializeSundaeFilm();
 
-  // Wrapped navigation and browser zoom can change the sticky header height.
-  const filmHeader = document.querySelector(".home-topbar");
-  function updateFilmViewport() {
-    const headerHeight = filmHeader && getComputedStyle(filmHeader).position === "sticky"
-      ? filmHeader.getBoundingClientRect().height : 0;
-    document.documentElement.style.setProperty("--film-header-height", `${headerHeight}px`);
-    filmControllers.forEach((controller) => controller.resize());
+  const menu = document.querySelector(".shop-menu");
+  if (menu) {
+    document.addEventListener("click", (event) => {
+      if (!menu.contains(event.target)) menu.open = false;
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary").focus();
+      }
+    });
+    menu.addEventListener("focusout", (event) => {
+      if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+    });
   }
-  updateFilmViewport();
-  if ("ResizeObserver" in window) {
-    const filmResizeObserver = new ResizeObserver(updateFilmViewport);
-    if (filmHeader) filmResizeObserver.observe(filmHeader);
-    document.querySelectorAll(".scroll-film-visual").forEach((visual) => filmResizeObserver.observe(visual));
-  }
-  window.addEventListener("resize", updateFilmViewport);
 
+  initializeSpecialtyCarousel();
   initializeHomeStock();
   createReviewCarousel(reviewCarousel, reduceMotion);
 
@@ -47,316 +42,193 @@
   );
 
   revealItems.forEach((item) => observer.observe(item));
-  window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
-  window.addEventListener("resize", handleResize);
-  scheduleScrollUpdate();
+
+  function initializeSpecialtyCarousel() {
+    const carousel = document.querySelector("[data-specialty-carousel]");
+    const items = window.SWEET_ESCAPE_SPECIALTIES?.items || [];
+    if (!carousel || items.length < 2) return;
+
+    const stage = carousel.querySelector(".specialty-photos");
+    const link = carousel.querySelector(".specialty-caption");
+    const name = carousel.querySelector("[data-specialty-name]");
+    const playback = carousel.querySelector("[data-playback]");
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let index = 0;
+    let playing = !motion.matches;
+    let timer;
+
+    const images = items.map((item, position) => {
+      const image = position === 0 ? stage.querySelector("img") : new Image();
+      image.src = item.image;
+      image.alt = item.alt || item.name;
+      image.width = item.width;
+      image.height = item.height;
+      if (position > 0) {
+        image.decoding = "async";
+        image.setAttribute("aria-hidden", "true");
+        stage.append(image);
+      }
+      return image;
+    });
+
+    function show(next) {
+      images[index].classList.remove("current-photo");
+      images[index].setAttribute("aria-hidden", "true");
+      index = (next + items.length) % items.length;
+      images[index].classList.add("current-photo");
+      images[index].removeAttribute("aria-hidden");
+      name.textContent = items[index].name;
+      link.href = `/specialties/${items[index].id}/`;
+    }
+
+    function updatePlayback() {
+      clearInterval(timer);
+      const action = playing ? "Pause" : "Play";
+      playback.textContent = action;
+      playback.setAttribute("aria-label", `${action} specialty carousel`);
+      if (playing && !document.hidden) {
+        timer = setInterval(() => show(index + 1), 2000);
+      }
+    }
+
+    function step(direction) {
+      playing = false;
+      updatePlayback();
+      show(index + direction);
+    }
+
+    playback.addEventListener("click", () => {
+      playing = !playing;
+      updatePlayback();
+    });
+    carousel.querySelector("[data-previous]").addEventListener("click", () => step(-1));
+    carousel.querySelector("[data-next]").addEventListener("click", () => step(1));
+    link.addEventListener("focus", () => {
+      playing = false;
+      updatePlayback();
+    });
+    motion.addEventListener("change", () => {
+      if (motion.matches) {
+        playing = false;
+        updatePlayback();
+      }
+    });
+    document.addEventListener("visibilitychange", updatePlayback);
+    carousel.querySelector(".specialty-controls").hidden = false;
+    show(0);
+    updatePlayback();
+  }
 
   async function initializeHomeStock() {
-    if (!window.SweetEscapeStock) return;
-    const scoopFlavors = window.SWEET_ESCAPE_FLAVORS?.flavors || [];
-    const yogurtFlavors = window.SWEET_ESCAPE_YOGURT_FLAVORS?.flavors || [];
-    const gelatoFlavors = window.SWEET_ESCAPE_GELATO_FLAVORS?.flavors || [];
-    const specialties = window.SWEET_ESCAPE_SPECIALTIES?.items || [];
-    const stock = await window.SweetEscapeStock.load();
-    if (!stock) {
-      const favorites = document.querySelector(".favorites-section");
-      if (favorites) favorites.hidden = true;
-      return;
-    }
-    const scoopIds = window.SweetEscapeStock.idsFor(
-      stock,
-      "scoops",
-      scoopFlavors.map((flavor) => flavor.id)
-    );
-    const yogurtIds = window.SweetEscapeStock.idsFor(
-      stock,
-      "yogurt",
-      yogurtFlavors.map((flavor) => flavor.id)
-    );
-    const gelatoIds = window.SweetEscapeStock.idsFor(
-      stock,
-      "gelato",
-      gelatoFlavors.map((flavor) => flavor.id)
-    );
-    const specialtyIds = window.SweetEscapeStock.idsFor(stock, "specialties", specialties.map((item) => item.id));
-    const total = scoopIds.size + yogurtIds.size + gelatoIds.size + specialtyIds.size;
-    const stockTitle = document.querySelector("#menu-band-title");
-    const stockCta = document.querySelector("[data-stock-cta]");
-    const favoritesSection = document.querySelector(".favorites-section");
+    const store = window.SweetEscapeStock;
+    if (!store) return;
+    const items = store.availableItems(await store.load());
+    if (!items) return;
 
+    const total = items.length;
+    const noun = total === 1 ? "treat" : "treats";
+    const stockTitle = document.querySelector("#menu-band-title");
     if (stockTitle) {
       const count = document.createElement("strong");
       count.textContent = String(total);
-      stockTitle.replaceChildren(count, " treats in stock");
+      stockTitle.replaceChildren(count, ` ${noun} in stock`);
     }
-    if (stockCta) stockCta.textContent = `See ${total} treats in stock`;
-
-    let visibleFavorites = 0;
-    for (const card of document.querySelectorAll(".favorite-card[data-flavor-id]")) {
-      const isAvailable = scoopIds.has(card.dataset.flavorId);
-      card.hidden = !isAvailable;
-      if (isAvailable) visibleFavorites += 1;
+    const section = document.querySelector(".case-today");
+    if (!section || !total) return;
+    const template = section.querySelector("#case-card-template");
+    const grid = section.querySelector("[data-case-items]");
+    const labels = { Scoops: "Super premium scoop", Yogurt: "Frozen yogurt", Gelato: "Gelato", Specialties: "Specialty" };
+    const available = items.filter((item) => item.image);
+    const featured = [];
+    for (const type of Object.keys(labels)) {
+      const item = available.find((candidate) => candidate.type === type);
+      if (item) featured.push(item);
     }
-    if (favoritesSection) favoritesSection.hidden = visibleFavorites === 0;
+    const picks = [...new Set([...featured, ...available])].slice(0, 3);
+    for (const item of picks) {
+      const card = template.content.firstElementChild.cloneNode(true);
+      card.href = item.href;
+      const photo = card.querySelector("img");
+      photo.src = item.image;
+      if (item.srcset) {
+        photo.sizes = "(max-width: 640px) 100px, 240px";
+        photo.srcset = item.srcset;
+      }
+      card.querySelector(".case-type").textContent = item.type === "Gelato" ? item.category : labels[item.type];
+      card.querySelector("h3").textContent = item.name;
+      grid.append(card);
+    }
+    section.querySelector("[data-stock-cta]").textContent = `See all ${total} ${noun}`;
+    section.hidden = !picks.length;
   }
 
-  function handleResize() {
-    filmControllers.forEach((controller) => controller.resize());
-    scheduleScrollUpdate();
-  }
+  function initializeSundaeFilm() {
+    const story = document.querySelector(".sundae-film");
+    if (!story) return;
+    const stage = story.querySelector(".sundae-film-stage");
+    const video = story.querySelector("video");
+    const poster = video.poster;
+    const header = document.querySelector(".home-topbar");
 
-  function scheduleScrollUpdate() {
-    if (scrollFrame) return;
-    scrollFrame = requestAnimationFrame(() => {
-      scrollFrame = 0;
-      const scrollY = window.scrollY;
+    function updateHeaderHeight() {
+      const height = header && getComputedStyle(header).position === "sticky" ? header.offsetHeight : 0;
+      story.style.setProperty("--film-header-height", height + "px");
+    }
+    updateHeaderHeight();
+    if (header && "ResizeObserver" in window) new ResizeObserver(updateHeaderHeight).observe(header);
+    else window.addEventListener("resize", updateHeaderHeight);
 
-      for (const item of driftItems) {
-        const amount = Number(item.dataset.drift || 0.1);
-        item.style.setProperty("--scroll-shift", `${(scrollY * amount).toFixed(1)}px`);
+    if (!("IntersectionObserver" in window) || navigator.connection?.saveData) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let inView = false;
+    let scheduled = 0;
+
+    function syncWithScroll() {
+      scheduled = 0;
+      const distance = story.offsetHeight - stage.offsetHeight;
+      if (distance <= 0 || !Number.isFinite(video.duration) || video.seeking) return;
+      const top = parseFloat(getComputedStyle(stage).top) || 0;
+      const progress = Math.min(1, Math.max(0, (top - story.getBoundingClientRect().top) / distance));
+      const time = Math.round(progress * video.duration * 60) / 60;
+      if (Math.abs(time - video.currentTime) > 1 / 120) video.currentTime = time;
+    }
+
+    function scheduleSync() {
+      if (inView && !motion.matches && !scheduled) {
+        scheduled = requestAnimationFrame(syncWithScroll);
       }
+    }
 
-      if (logo && hero) {
-        const progress = Math.min(1, Math.max(0, scrollY / Math.max(1, hero.offsetHeight * 0.8)));
-        logo.style.setProperty("--logo-scroll-y", `${(-36 * progress).toFixed(1)}px`);
-        logo.style.setProperty("--logo-scroll-tilt", `${(-2.4 * progress).toFixed(2)}deg`);
-        logo.style.setProperty("--logo-scroll-scale", (1 - 0.08 * progress).toFixed(3));
-      }
+    function updateCupVisibility() {
+      // Frame 28 is the first 60 fps frame with the entire cup inside the picture.
+      const entering = !motion.matches && !video.error && Math.round(video.currentTime * 60) < 28;
+      story.classList.toggle("cup-entering", entering);
+    }
 
-      filmControllers.forEach((controller) => controller.update());
+    function updateMode() {
+      const enabled = !motion.matches && !video.error && Number.isFinite(video.duration);
+      story.classList.toggle("scroll-enabled", enabled);
+      if (enabled) video.removeAttribute("poster");
+      else video.poster = poster;
+      updateCupVisibility();
+      scheduleSync();
+    }
+
+    video.addEventListener("play", () => video.pause());
+    video.addEventListener("loadedmetadata", updateMode);
+    video.addEventListener("error", updateMode);
+    video.addEventListener("seeked", () => {
+      updateCupVisibility();
+      scheduleSync();
     });
-  }
-
-  function createScrollFilm(root, prefersReducedMotion) {
-    if (!root) return null;
-
-    const canvas = root.querySelector("canvas");
-    const stage = root.querySelector(".scroll-film-stage");
-    const loader = root.querySelector(".scroll-film-loader");
-    const frameCount = Number(root.dataset.frameCount || 0);
-    const framePath = root.dataset.framePath || "assets/media/cookie-dough-frames/frame-";
-    const frameVersion = root.dataset.frameVersion || "1";
-
-    if (!canvas || !stage || frameCount < 2) return null;
-    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    if (prefersReducedMotion || connection?.saveData || /(?:^|-)2g$/.test(connection?.effectiveType || "")) {
-      root.classList.add("is-reduced-motion");
-      return null;
-    }
-    const context = canvas.getContext("2d", { alpha: false });
-    if (!context) {
-      root.classList.add("is-reduced-motion");
-      return null;
-    }
-
-    const frames = new Array(frameCount);
-    const loadingFrames = new Array(frameCount);
-    const lastFrame = frameCount - 1;
-    let currentFrame = 0;
-    let targetFrame = currentFrame;
-    let renderedFrame = -1;
-    let pixelRatio = 1;
-    let animationFrame = 0;
-    let ready = false;
-    let started = false;
-    let lastPrefetch = -1;
-    let coarsePrefetchScheduled = false;
-    let filmObserver = null;
-    resizeCanvas();
-    startWhenNearby();
-
-    return {
-      resize: resizeCanvas,
-      update: updateFromScroll,
-    };
-
-    async function initializeFrames() {
-      if (loader) loader.hidden = false;
-      const firstFrame = await loadFrame(0);
-      if (loader) loader.hidden = true;
-      if (!firstFrame) {
-        root.classList.add("is-reduced-motion");
-        return;
-      }
-      resizeCanvas();
-      renderFrame(0);
-      if (renderedFrame < 0) return;
-      ready = true;
-      root.classList.add("is-ready");
-      updateFromScroll();
-    }
-
-    function loadFrame(index) {
-      if (index < 0 || index >= frameCount) return Promise.resolve(null);
-      if (frames[index]) return Promise.resolve(frames[index]);
-      if (loadingFrames[index]) return loadingFrames[index];
-
-      loadingFrames[index] = new Promise((resolve) => {
-        const image = new Image();
-        image.decoding = "async";
-        image.onload = () => {
-          frames[index] = image;
-          resolve(image);
-        };
-        image.onerror = () => resolve(null);
-        image.src = `${framePath}${String(index).padStart(3, "0")}.webp?v=${frameVersion}`;
-      }).finally(() => {
-        loadingFrames[index] = null;
-      });
-
-      return loadingFrames[index];
-    }
-
-    function startWhenNearby() {
-      if (started) return;
-      if ("IntersectionObserver" in window) {
-        filmObserver = new IntersectionObserver((entries) => {
-          if (!entries.some((entry) => entry.isIntersecting)) return;
-          filmObserver.disconnect();
-          filmObserver = null;
-          startFilm();
-        }, { threshold: 0.01 });
-        filmObserver.observe(root);
-      } else {
-        startFilm();
-      }
-    }
-
-    function startFilm() {
-      if (started) return;
-      started = true;
-      initializeFrames();
-    }
-
-    function prefetchCoarseFrames() {
-      const step = Math.max(12, Math.ceil(frameCount / 4));
-      const indices = [];
-      for (let index = step; index < lastFrame; index += step) indices.push(index);
-      indices.push(lastFrame);
-
-      const loadNext = async () => {
-        while (indices.length) await loadFrame(indices.shift());
-      };
-
-      Promise.all([loadNext(), loadNext()]).then(requestFilmUpdate);
-    }
-
-    function scheduleCoarsePrefetch() {
-      const queuePrefetch = () => {
-        if ("requestIdleCallback" in window) {
-          window.requestIdleCallback(prefetchCoarseFrames, { timeout: 2500 });
-        } else {
-          window.setTimeout(prefetchCoarseFrames, 500);
-        }
-      };
-
-      if (document.readyState === "complete") {
-        queuePrefetch();
-      } else {
-        window.addEventListener("load", queuePrefetch, { once: true });
-      }
-    }
-
-    function prefetchFrameWindow(center) {
-      const nearby = [center, center + 1, center - 1, center + 2, center - 2, center + 3, center - 3];
-      Promise.all(nearby.map(loadFrame)).then(requestFilmUpdate);
-    }
-
-    function updateFromScroll() {
-      if (!ready) return;
-
-      const bounds = root.getBoundingClientRect();
-      const stickyTop = Number.parseFloat(window.getComputedStyle(stage).top) || 0;
-      const travel = Math.max(1, root.offsetHeight - stage.offsetHeight);
-      const progress = Math.min(1, Math.max(0, (stickyTop - bounds.top) / travel));
-
-      root.style.setProperty("--film-progress", progress.toFixed(4));
-      targetFrame = progress * lastFrame;
-      const nextFrame = Math.round(targetFrame);
-      if (nextFrame > 0 && !coarsePrefetchScheduled) {
-        coarsePrefetchScheduled = true;
-        scheduleCoarsePrefetch();
-      }
-      if (nextFrame > 0 && nextFrame !== lastPrefetch) {
-        lastPrefetch = nextFrame;
-        prefetchFrameWindow(nextFrame);
-      }
-      requestFilmUpdate();
-    }
-
-    function requestFilmUpdate() {
-      if (!ready || animationFrame) return;
-      animationFrame = requestAnimationFrame(animateToTarget);
-    }
-
-    function animateToTarget() {
-      animationFrame = 0;
-      const distance = targetFrame - currentFrame;
-
-      if (Math.abs(distance) < 0.08) {
-        currentFrame = targetFrame;
-      } else {
-        currentFrame += distance * 0.24;
-      }
-
-      renderFrame(Math.round(currentFrame));
-
-      if (Math.abs(targetFrame - currentFrame) >= 0.08) {
-        requestFilmUpdate();
-      }
-    }
-
-    function resizeCanvas() {
-      const bounds = canvas.getBoundingClientRect();
-      if (!bounds.width || !bounds.height) return;
-
-      pixelRatio = Math.min(2, window.devicePixelRatio || 1);
-      const nextWidth = Math.round(bounds.width * pixelRatio);
-      const nextHeight = Math.round(bounds.height * pixelRatio);
-
-      if (canvas.width !== nextWidth || canvas.height !== nextHeight) {
-        canvas.width = nextWidth;
-        canvas.height = nextHeight;
-        renderedFrame = -1;
-      }
-
-      renderFrame(Math.round(currentFrame));
-    }
-
-    function renderFrame(index) {
-      const safeIndex = Math.min(lastFrame, Math.max(0, index));
-      const loadedFrame = findNearestLoadedFrame(safeIndex);
-      if (!loadedFrame || renderedFrame === loadedFrame.index) return;
-      const image = loadedFrame.image;
-
-      const width = canvas.width / pixelRatio;
-      const height = canvas.height / pixelRatio;
-      const scale = Math.min(width / image.naturalWidth, height / image.naturalHeight);
-      const drawWidth = image.naturalWidth * scale;
-      const drawHeight = image.naturalHeight * scale;
-      const x = (width - drawWidth) / 2;
-      const y = (height - drawHeight) / 2;
-
-      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-      context.imageSmoothingEnabled = true;
-      context.imageSmoothingQuality = "high";
-      context.fillStyle = "#fffdfb";
-      context.fillRect(0, 0, width, height);
-      context.drawImage(image, x, y, drawWidth, drawHeight);
-      renderedFrame = loadedFrame.index;
-      canvas.dataset.renderedFrame = String(loadedFrame.index);
-    }
-
-    function findNearestLoadedFrame(index) {
-      if (frames[index]) return { image: frames[index], index };
-
-      for (let offset = 1; offset < frameCount; offset += 1) {
-        if (frames[index - offset]) return { image: frames[index - offset], index: index - offset };
-        if (frames[index + offset]) return { image: frames[index + offset], index: index + offset };
-      }
-
-      return null;
-    }
+    motion.addEventListener("change", updateMode);
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      scheduleSync();
+    }).observe(story);
+    window.addEventListener("scroll", scheduleSync, { passive: true });
+    window.addEventListener("resize", scheduleSync);
+    updateMode();
   }
 
   function createReviewCarousel(root, prefersReducedMotion) {

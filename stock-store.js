@@ -73,5 +73,76 @@
     return null;
   }
 
-  window.SweetEscapeStock = { load, normalize, idsFor, saveYogurtPreview, readYogurtPreview };
+  function availableItems(stock) {
+    const scoopFlavors = window.SWEET_ESCAPE_FLAVORS?.flavors || [];
+    const yogurtFlavors = window.SWEET_ESCAPE_YOGURT_FLAVORS?.flavors || [];
+    const gelatoFlavors = window.SWEET_ESCAPE_GELATO_FLAVORS?.flavors || [];
+    const specialties = window.SWEET_ESCAPE_SPECIALTIES?.items || [];
+    if (!stock || !scoopFlavors.length || !yogurtFlavors.length || !gelatoFlavors.length ||
+        (stock.specialties !== undefined && !specialties.length)) return null;
+    const pngScoopIds = new Set(["udderly-chocolate", "rocky-road"]);
+    const scoopIds = idsFor(
+      stock,
+      "scoops",
+      scoopFlavors.map((flavor) => flavor.id)
+    );
+    const yogurtIds = idsFor(
+      stock,
+      "yogurt",
+      yogurtFlavors.map((flavor) => flavor.id)
+    );
+    const gelatoIds = idsFor(
+      stock,
+      "gelato",
+      gelatoFlavors.map((flavor) => flavor.id)
+    );
+    const specialtyIds = idsFor(stock, "specialties", specialties.map((item) => item.id));
+    return [
+      ...scoopFlavors
+        .filter((flavor) => scoopIds.has(flavor.id))
+        .map((flavor) => {
+          const extension = pngScoopIds.has(flavor.id) ? "png" : "webp";
+          return {
+            id: flavor.id,
+            name: flavor.name,
+            category: flavor.category,
+            type: "Scoops",
+            image: flavor.nutritionSource ? `assets/scoops/generated/${flavor.id}.png` : flavor.imageUrl || `assets/scoops/responsive/${flavor.id}-300.${extension}`,
+            srcset: flavor.nutritionSource || flavor.imageUrl ? "" : `assets/scoops/responsive/${flavor.id}-300.${extension} 300w, assets/scoops/responsive/${flavor.id}-600.${extension} 600w`,
+            width: 600,
+            height: 600,
+            href: `/scoops/${flavor.id}/`,
+          };
+        }),
+      ...yogurtFlavors
+        .filter((flavor) => yogurtIds.has(flavor.id))
+        .map((flavor) => ({
+          id: flavor.id,
+          name: flavor.name,
+          category: flavor.category,
+          type: "Yogurt",
+          image: flavor.image,
+          width: 600,
+          height: 600,
+          href: `/yogurt/${flavor.id}/`,
+        })),
+      ...gelatoFlavors
+        .filter((flavor) => gelatoIds.has(flavor.id))
+        .map((flavor) => ({
+          id: flavor.id,
+          name: flavor.name,
+          category: flavor.category,
+          type: "Gelato",
+          image: flavor.image,
+          width: 512,
+          height: 512,
+          href: `/gelato/${flavor.id}/`,
+        })),
+      ...specialties
+        .filter((item) => specialtyIds.has(item.id))
+        .map((item) => ({ ...item, type: "Specialties", href: `/specialties/${item.id}/` })),
+    ];
+  }
+
+  window.SweetEscapeStock = { load, normalize, idsFor, availableItems, saveYogurtPreview, readYogurtPreview };
 })();

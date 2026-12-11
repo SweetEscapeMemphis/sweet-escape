@@ -48,237 +48,105 @@
     <script defer src="data/yogurt-flavors.js?v=20260808-2"></script>
     <script defer src="data/gelato-flavors.js?v=20260827-3"></script>
     <script defer src="data/specialty-items.js?v=1"></script>
-    <script defer src="stock-store.js?v=20261202-availability-safe"></script>
-    <script defer src="home.js?v=20261209-qa"></script>
+    <script defer src="stock-store.js?v=20261211-catalog"></script>
+    <script defer src="home.js?v=20261211-cup-builder"></script>
     <script defer src="analytics.js?v=20261209-gbp"></script>
     <script defer src="chat.js?v=20261202-dietary-safe" data-sweet-chat></script>
       <link rel="stylesheet" href="/preferred-source.css?v=20261209-qa">
       <link rel="stylesheet" href="/ordering.css?v=20261106-1">
+    <link rel="stylesheet" href="homepage.css?v=20261211-cup-builder">
     <!-- local-seo:entities:start -->
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.sweetescapememphis.com/#organization","@type":"Organization","name":"Sweet Escape","alternateName":"The Sweet Escape","url":"https://www.sweetescapememphis.com/","logo":"https://www.sweetescapememphis.com/assets/sweet-escape-logo.svg","sameAs":["https://www.instagram.com/sweet_escape901/","https://www.tiktok.com/@sweetescape901","https://www.facebook.com/p/Sweet-Escape-61578682570988/"],"location":[{"@id":"https://www.sweetescapememphis.com/#business"}]},{"@id":"https://www.sweetescapememphis.com/#website","@type":"WebSite","url":"https://www.sweetescapememphis.com/","name":"Sweet Escape","alternateName":["Sweet Escape Memphis","The Sweet Escape"],"inLanguage":"en-US","publisher":{"@id":"https://www.sweetescapememphis.com/#organization"}},{"@id":"https://www.sweetescapememphis.com/#business","@type":"IceCreamShop","name":"Sweet Escape","url":"https://www.sweetescapememphis.com/visit.html","mainEntityOfPage":{"@id":"https://www.sweetescapememphis.com/visit.html#page"},"parentOrganization":{"@id":"https://www.sweetescapememphis.com/#organization"},"telephone":"+19017185812","address":{"@type":"PostalAddress","streetAddress":"1674 Whitten Rd, Suite 106","addressLocality":"Memphis","addressRegion":"TN","postalCode":"38134","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":35.1710184,"longitude":-89.836094},"hasMap":"https://www.google.com/maps/search/?api=1&query=1674%20Whitten%20Rd%2C%20Suite%20106%2C%20Memphis%2C%20TN%2038134&query_place_id=ChIJBRpy6fudf4gRADWgBnrQIoU","sameAs":["https://share.google/4KF1GDH3zOARV0nm1","https://www.yelp.com/biz/sweet-escape-memphis","https://www.restaurantji.com/tn/memphis/sweet-escape-/","https://www.tripadvisor.com/Restaurant_Review-g55197-d34721960-Reviews-Sweet_Escape-Memphis_Tennessee.html"],"image":["https://www.sweetescapememphis.com/assets/specialties/cookie-dough-sundae-photo-20261113.webp","https://www.sweetescapememphis.com/assets/specialties/self-serve-froyo-photo-20261113.webp","https://www.sweetescapememphis.com/assets/specialties/dubai-dream-photo-20261113.webp"],"servesCuisine":["Ice cream","Frozen yogurt","Gelato","Sorbet","Desserts"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"11:00","closes":"22:00"}],"hasMenu":{"@id":"https://www.sweetescapememphis.com/stock.html#menu"}},{"@type":"WebPage","@id":"https://www.sweetescapememphis.com/#page","url":"https://www.sweetescapememphis.com/","name":"Ice Cream, Frozen Yogurt & Desserts in Memphis","isPartOf":{"@id":"https://www.sweetescapememphis.com/#website"},"mainEntity":{"@id":"https://www.sweetescapememphis.com/#business"}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.sweetescapememphis.com/#organization","@type":"Organization","name":"Sweet Escape","alternateName":"The Sweet Escape","url":"https://www.sweetescapememphis.com/","logo":"https://www.sweetescapememphis.com/assets/sweet-escape-logo.svg","sameAs":["https://www.instagram.com/sweet_escape901/","https://www.tiktok.com/@sweetescape901","https://www.facebook.com/p/Sweet-Escape-61578682570988/"],"location":[{"@id":"https://www.sweetescapememphis.com/#business"}]},{"@id":"https://www.sweetescapememphis.com/#website","@type":"WebSite","url":"https://www.sweetescapememphis.com/","name":"Sweet Escape","alternateName":["Sweet Escape Memphis","The Sweet Escape"],"inLanguage":"en-US","publisher":{"@id":"https://www.sweetescapememphis.com/#organization"}},{"@id":"https://www.sweetescapememphis.com/#business","@type":"IceCreamShop","name":"Sweet Escape","url":"https://www.sweetescapememphis.com/visit.html","mainEntityOfPage":{"@id":"https://www.sweetescapememphis.com/visit.html#page"},"parentOrganization":{"@id":"https://www.sweetescapememphis.com/#organization"},"telephone":"+19017185812","address":{"@type":"PostalAddress","streetAddress":"1674 Whitten Rd, Suite 106","addressLocality":"Memphis","addressRegion":"TN","postalCode":"38134","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":35.1710184,"longitude":-89.836094},"hasMap":"https://www.google.com/maps/search/?api=1&query=1674%20Whitten%20Rd%2C%20Suite%20106%2C%20Memphis%2C%20TN%2038134&query_place_id=ChIJBRpy6fudf4gRADWgBnrQIoU","sameAs":["https://share.google/4KF1GDH3zOARV0nm1","https://www.yelp.com/biz/sweet-escape-memphis","https://www.restaurantji.com/tn/memphis/sweet-escape-/","https://www.tripadvisor.com/Restaurant_Review-g55197-d34721960-Reviews-Sweet_Escape-Memphis_Tennessee.html"],"image":["https://www.sweetescapememphis.com/assets/specialties/cookie-dough-sundae-photo-20261113.webp","https://www.sweetescapememphis.com/assets/specialties/self-serve-froyo-photo-20261113.webp","https://www.sweetescapememphis.com/assets/specialties/dubai-dream-photo-20261113.webp"],"servesCuisine":["Ice cream","Frozen yogurt","Gelato","Sorbet","Desserts"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"11:00","closes":"22:00"}],"hasMenu":{"@id":"https://www.sweetescapememphis.com/stock.html#menu"}},{"@type":"WebPage","@id":"https://www.sweetescapememphis.com/#page","url":"https://www.sweetescapememphis.com/","name":"Super premium scoops & warm sundaes in Memphis","isPartOf":{"@id":"https://www.sweetescapememphis.com/#website"},"mainEntity":{"@id":"https://www.sweetescapememphis.com/#business"}}]}</script>
     <!-- local-seo:entities:end -->
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <header class="home-topbar" id="top">
+    <header class="home-topbar shop-header" id="top">
       <a class="home-brand" href="#top" aria-label="Sweet Escape home">
         <span class="brand-wordmark"><span>Sweet</span> Escape</span>
       </a>
 
-      <nav class="home-nav" aria-label="Primary">
-        <a class="is-current" href="#top">Home</a>
-        <a href="/account/">Account</a>
-        <a href="stock.html">In stock</a>
-        <a href="/ice-cream-party-calculator/">Party calculator</a>
-        <a href="flavors.html#flavors">Scoop flavors</a>
-        <a href="yogurt.html">Yogurt flavors</a>
-        <a href="gelato.html">Gelato</a>
-        <a href="specialties.html">Specialties</a>
-        <a href="about.html">About</a>
-        <a href="visit.html">Visit</a>
-        <a href="rewards.html">Rewards</a>
-        <a href="flavors.html#nutrition">Nutrition</a>
-        <a class="nav-menu-link" href="stock.html">View menu</a>
-        <a class="order-online-link" href="https://order.online/business/sweet-escape-25354478" data-analytics-event="order_online_click">Order online</a>
+      <nav class="shop-nav shop-tabs" aria-label="Primary">
+        <a class="shop-shortcut" href="/account/">Account</a>
+        <a class="shop-shortcut" href="stock.html">In Stock Today</a>
+        <a class="shop-shortcut" href="visit.html">Visit</a>
+        <a class="shop-shortcut shop-specialties" href="specialties.html">Specialties</a>
+      </nav>
+      <nav class="shop-nav shop-actions" aria-label="Menu and ordering">
+        <details class="shop-menu">
+          <summary><span class="menu-lines" aria-hidden="true"></span>Menu</summary>
+          <div class="shop-menu-links">
+            <a href="stock.html">In stock today</a>
+            <a href="flavors.html#flavors">Scoop flavors</a>
+            <a href="yogurt.html">Frozen yogurt</a>
+            <a href="specialties.html">Sundaes &amp; specialties</a>
+            <a href="gelato.html">Gelato</a>
+            <a href="milkshakes.html">Milkshakes</a>
+            <a href="visit.html">Visit the shop</a>
+            <a href="flavors.html#nutrition">Nutrition</a>
+            <a href="rewards.html">Rewards</a>
+            <a href="/account/">Account</a>
+            <a href="/ice-cream-party-calculator/">Party calculator</a>
+            <a href="about.html">About</a>
+          </div>
+        </details>
+        <a class="shop-order order-online-link" href="https://order.online/business/sweet-escape-25354478" data-analytics-event="order_online_click">Order online</a>
       </nav>
     </header>
 
     <main id="main-content">
-      <section class="home-hero" aria-labelledby="home-title">
-        <div class="hero-message">
-          <h1 class="eyebrow" id="home-title">Ice Cream, Frozen Yogurt &amp; Desserts in Memphis</h1>
-          <p class="hero-lede">
-            Hand-dipped scoops, self-serve frozen yogurt, gelato, sorbet,
-            milkshakes, and warm sundaes at 1674 Whitten Rd, Suite 106, near Bartlett and Cordova.
-          </p>
-          <div class="hero-actions">
-            <a class="home-button primary" href="https://order.online/business/sweet-escape-25354478" data-analytics-event="order_online_click">Order pickup &amp; delivery</a>
-            <a class="home-button secondary" href="stock.html" data-track="view_scoop_flavors" data-stock-cta>See today&apos;s flavors</a>
-            <a
-              class="home-button secondary"
-              href="https://www.google.com/maps/dir/?api=1&amp;destination=1674%20Whitten%20Rd%2C%20Suite%20106%2C%20Memphis%2C%20TN%2038134&amp;destination_place_id=ChIJBRpy6fudf4gRADWgBnrQIoU"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-track="get_directions"
-            >Get directions</a>
+      <section class="sundae-hero" aria-labelledby="home-title">
+        <div class="sundae-layout">
+          <div class="sundae-copy">
+            <h1 id="home-title">Super premium scoops &amp; <span>warm sundaes</span> in Memphis</h1>
+            <p>Come by for a warm cookie topped with vanilla ice cream, or swirl your own frozen yogurt on Whitten Road.</p>
+            <a class="sundae-button" href="stock.html" data-track="view_scoop_flavors">See today’s flavors <span aria-hidden="true">→</span></a>
           </div>
-        </div>
-
-        <div class="hero-scoop-scene" aria-hidden="true">
-          <img
-            class="hero-scoop scoop-anniversary"
-            src="assets/scoops/responsive/anniversary-cake-300.webp"
-            srcset="assets/scoops/responsive/anniversary-cake-300.webp 300w, assets/scoops/responsive/anniversary-cake-600.webp 600w"
-            sizes="(max-width: 820px) 42vw, 22vw"
-            alt=""
-            width="600"
-            height="600"
-            decoding="async"
-            fetchpriority="high"
-            data-drift="0.12"
-          >
-          <img
-            class="hero-scoop scoop-amaretto"
-            src="assets/scoops/responsive/amaretto-cherry-300.webp"
-            srcset="assets/scoops/responsive/amaretto-cherry-300.webp 300w, assets/scoops/responsive/amaretto-cherry-600.webp 600w"
-            sizes="(max-width: 820px) 42vw, 22vw"
-            alt=""
-            width="600"
-            height="600"
-            decoding="async"
-            loading="lazy"
-            data-drift="0.2"
-          >
-          <img
-            class="hero-scoop scoop-banana"
-            src="assets/scoops/responsive/banana-pudding-300.webp"
-            srcset="assets/scoops/responsive/banana-pudding-300.webp 300w, assets/scoops/responsive/banana-pudding-600.webp 600w"
-            sizes="(max-width: 820px) 42vw, 22vw"
-            alt=""
-            width="600"
-            height="600"
-            decoding="async"
-            fetchpriority="high"
-            data-drift="0.08"
-          >
-          <img
-            class="hero-scoop scoop-apple"
-            src="assets/scoops/responsive/apple-crisp-300.webp"
-            srcset="assets/scoops/responsive/apple-crisp-300.webp 300w, assets/scoops/responsive/apple-crisp-600.webp 600w"
-            sizes="(max-width: 820px) 42vw, 22vw"
-            alt=""
-            width="600"
-            height="600"
-            decoding="async"
-            loading="lazy"
-            data-drift="0.16"
-          >
-          <img
-            class="hero-scoop scoop-mint"
-            src="assets/scoops/responsive/mint-chip-300.webp"
-            srcset="assets/scoops/responsive/mint-chip-300.webp 300w, assets/scoops/responsive/mint-chip-600.webp 600w"
-            sizes="(max-width: 820px) 42vw, 22vw"
-            alt=""
-            width="600"
-            height="600"
-            decoding="async"
-            loading="lazy"
-            data-drift="0.1"
-          >
-          <img
-            class="hero-scoop scoop-strawberry-cheesecake"
-            src="assets/scoops/responsive/strawberry-cheesecake-300.webp"
-            srcset="assets/scoops/responsive/strawberry-cheesecake-300.webp 300w, assets/scoops/responsive/strawberry-cheesecake-600.webp 600w"
-            sizes="(max-width: 820px) 42vw, 22vw"
-            alt=""
-            width="600"
-            height="600"
-            decoding="async"
-            loading="lazy"
-            data-drift="0.14"
-          >
+          <figure class="sundae-portrait" data-specialty-carousel aria-label="Sweet Escape specialties" aria-roledescription="carousel">
+            <div class="specialty-photos">
+              <img class="current-photo" src="assets/specialties/cookie-dough-sundae-photo-20261113.webp" width="1000" height="1000" fetchpriority="high" alt="Vanilla ice cream on a chocolate chip cookie in a Sweet Escape cup">
+            </div>
+            <figcaption>
+              <a class="specialty-caption" href="/specialties/cookie-dough-base/"><span data-specialty-name>Cookie Dough Sundae</span> <span aria-hidden="true">↗</span></a>
+              <div class="specialty-controls" hidden>
+                <button type="button" data-previous aria-label="Previous specialty">←</button>
+                <button type="button" data-playback aria-label="Pause specialty carousel">Pause</button>
+                <button type="button" data-next aria-label="Next specialty">→</button>
+              </div>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
-      <section class="scroll-film-pair" aria-label="Sweet Escape desserts coming together">
-        <article
-          class="scroll-film"
-          id="cookie-dough-story"
-          data-scroll-film
-          data-frame-count="110"
-          data-frame-path="assets/media/cookie-dough-frames/frame-"
-          data-frame-version="2"
-          aria-labelledby="cookie-dough-title"
-        >
-        <div class="scroll-film-stage">
-          <div class="scroll-film-inner">
-            <div class="scroll-film-copy" data-reveal>
-              <p class="eyebrow">Made for the moment</p>
-              <h2 id="cookie-dough-title">Cookie dough, <span>scoop by scoop</span></h2>
-              <p>Cookie pieces, creamy vanilla, and one seriously happy ending.</p>
-            </div>
-
-            <div class="scroll-film-visual">
-              <canvas
-                id="cookie-dough-canvas"
-                class="scroll-film-canvas"
-                width="1080"
-                height="1440"
-                role="img"
-                aria-label="A Sweet Escape cookie dough dessert coming together"
-              >
-                A Sweet Escape cookie dough dessert coming together.
-              </canvas>
-              <p class="scroll-film-loader" id="cookie-dough-loader" hidden role="status" aria-live="polite">
-                Preparing your scoop&hellip;
-              </p>
-              <img
-                class="scroll-film-fallback"
-                src="assets/media/cookie-dough-frames/frame-109.webp?v=2"
-                alt="A finished Sweet Escape cookie dough dessert"
-                width="1080"
-                height="1440"
-                loading="lazy"
-                decoding="async"
-              >
-            </div>
-          </div>
-
-          <div class="scroll-film-progress" aria-hidden="true">
-            <span></span>
-          </div>
+      <section class="case-today" id="favorites" aria-labelledby="favorites-title" hidden>
+        <div class="case-heading">
+          <h2 id="favorites-title">In the case today</h2>
+          <a href="stock.html" class="case-link"><span data-stock-cta>See all treats</span> <span aria-hidden="true">→</span></a>
         </div>
-        </article>
+        <div class="case-grid" data-case-items></div>
+        <template id="case-card-template">
+          <a class="case-card">
+            <div class="case-photo"><img alt="" loading="lazy" decoding="async" width="300" height="300"></div>
+            <div class="case-caption"><span class="case-type"></span><h3></h3></div>
+          </a>
+        </template>
+      </section>
 
-        <article
-          class="scroll-film cookie-sandwich-film"
-          id="cookie-ice-cream-story"
-          data-scroll-film
-          data-frame-count="132"
-          data-frame-path="assets/media/cookie-ice-cream-frames/frame-"
-          data-frame-version="1"
-          aria-labelledby="cookie-ice-cream-title"
-        >
-        <div class="scroll-film-stage">
-          <div class="scroll-film-inner">
-            <div class="scroll-film-copy" data-reveal>
-              <p class="eyebrow">Built layer by layer</p>
-              <h2 id="cookie-ice-cream-title">Cookie ice cream, <span>coming together</span></h2>
-              <p>Two chocolate-chip cookies, creamy vanilla, and one very sweet finish.</p>
-            </div>
-
-            <div class="scroll-film-visual">
-              <canvas
-                id="cookie-ice-cream-canvas"
-                class="scroll-film-canvas"
-                width="960"
-                height="1440"
-                role="img"
-                aria-label="A cookie ice-cream sandwich coming together"
-              >
-                A cookie ice-cream sandwich coming together.
-              </canvas>
-              <p class="scroll-film-loader" id="cookie-ice-cream-loader" hidden role="status" aria-live="polite">
-                Preparing your sandwich&hellip;
-              </p>
-              <img
-                class="scroll-film-fallback"
-                src="assets/media/cookie-ice-cream-frames/frame-131.webp?v=1"
-                alt="A finished cookie ice-cream sandwich"
-                width="960"
-                height="1440"
-                loading="lazy"
-                decoding="async"
-              >
-            </div>
+      <section class="sundae-film" id="cookie-dough-story" aria-labelledby="cookie-dough-title">
+        <div class="sundae-film-stage">
+          <div class="sundae-film-copy">
+            <h2 id="cookie-dough-title">Cookie dough, <span>scoop by scoop</span></h2>
+            <p>Cookie pieces, creamy vanilla, and one seriously happy ending.</p>
+            <a class="sundae-button sundae-film-cta" href="/build-a-sundae.html">Build your own sundae</a>
           </div>
-
-          <div class="scroll-film-progress" aria-hidden="true">
-            <span></span>
-          </div>
+          <video class="sundae-film-video" muted playsinline disablepictureinpicture preload="metadata" role="img"
+            width="900" height="1200" poster="assets/media/cookie-sundae-poster.webp"
+            aria-label="A chocolate chip cookie and a scoop of vanilla ice cream drop into a Sweet Escape sundae cup">
+            <source src="assets/media/cookie-sundae.mp4?v=1" type="video/mp4">
+            <img src="assets/media/cookie-sundae-poster.webp" alt="The finished cookie dough sundae" width="900" height="1200">
+          </video>
         </div>
-        </article>
       </section>
 
       <section class="reviews-section" id="google-reviews" aria-labelledby="reviews-title" data-review-carousel>
@@ -368,58 +236,6 @@
         </div>
       </section>
 
-      <section class="favorites-section" id="favorites" aria-labelledby="favorites-title" hidden>
-        <div class="section-intro" data-reveal>
-          <div>
-            <p class="eyebrow">A few sweet escapes</p>
-            <h2 id="favorites-title">Start with a favorite</h2>
-          </div>
-          <a class="text-link" href="stock.html">Browse in-stock flavors <span aria-hidden="true">&#8594;</span></a>
-        </div>
-
-        <div class="favorite-grid">
-          <a class="favorite-card cherry-card" href="/scoops/amaretto-cherry/" data-flavor-id="amaretto-cherry" data-reveal>
-            <div class="favorite-image-wrap">
-              <img src="assets/scoops/responsive/amaretto-cherry-600.webp" alt="Amaretto Cherry ice cream scoop" width="600" height="600" loading="lazy" decoding="async">
-            </div>
-            <div class="favorite-card-copy">
-              <span>Fruit & chocolate</span>
-              <h3>Amaretto Cherry</h3>
-            </div>
-          </a>
-
-          <a class="favorite-card cake-card" href="/scoops/anniversary-cake/" data-flavor-id="anniversary-cake" data-reveal>
-            <div class="favorite-image-wrap">
-              <img src="assets/scoops/responsive/anniversary-cake-600.webp" alt="Anniversary Cake ice cream scoop" width="600" height="600" loading="lazy" decoding="async">
-            </div>
-            <div class="favorite-card-copy">
-              <span>Cake & sprinkles</span>
-              <h3>Anniversary Cake</h3>
-            </div>
-          </a>
-
-          <a class="favorite-card apple-card" href="/scoops/apple-crisp/" data-flavor-id="apple-crisp" data-reveal>
-            <div class="favorite-image-wrap">
-              <img src="assets/scoops/responsive/apple-crisp-600.webp" alt="Apple Crisp ice cream scoop" width="600" height="600" loading="lazy" decoding="async">
-            </div>
-            <div class="favorite-card-copy">
-              <span>Apple & cinnamon</span>
-              <h3>Apple Crisp</h3>
-            </div>
-          </a>
-
-          <a class="favorite-card banana-card" href="/scoops/banana-pudding/" data-flavor-id="banana-pudding" data-reveal>
-            <div class="favorite-image-wrap">
-              <img src="assets/scoops/responsive/banana-pudding-600.webp" alt="Banana Pudding ice cream scoop" width="600" height="600" loading="lazy" decoding="async">
-            </div>
-            <div class="favorite-card-copy">
-              <span>Banana & cookies</span>
-              <h3>Banana Pudding</h3>
-            </div>
-          </a>
-        </div>
-      </section>
-
       <section class="menu-band" aria-labelledby="menu-band-title">
         <div class="menu-band-copy" data-reveal>
           <p class="eyebrow">There is more in the case</p>
@@ -432,7 +248,7 @@
         </div>
 
         <nav class="category-stack" aria-label="Browse menu categories" data-reveal>
-          <a href="/flavors.html">Hand-dipped ice cream</a>
+          <a href="/flavors.html">Super premium ice cream</a>
           <a href="/yogurt.html">Self-serve frozen yogurt</a>
           <a href="/gelato.html">Gelato &amp; sorbetto</a>
           <a href="/milkshakes.html">Milkshakes</a>
