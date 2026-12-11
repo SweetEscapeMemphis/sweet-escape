@@ -11,3 +11,10 @@
 - [A Book of Beverages (1904), printed p. 13](https://euvs-vintage-cocktail-books.cld.bz/1904-A-book-of-beverages/18/): separates the phosphate and ice cream soda formats. No recipe or claim about the modern counter’s ingredients derived from it.
 - [Memphis Music Hall of Fame](https://memphismusichalloffame.com/inductee/memphisminnie/) and [Library of Congress National Recording Registry essay](https://www.loc.gov/static/programs/national-recording-preservation-board/documents/MemphisMinnie.pdf#page=1): Memphis Minnie’s connection to Beale and Church Park, early recordings, and the 1941 single added in 2019. No claim about her patronage or who chose the dessert name.
 - Internal: Sweet Escape Brownie Sundae listing, sundae builder, live menu, and verified Whitten Road profile. The Sweet Escape social image is not a photo of the historical sundae. No shared recipe, affiliation, stock, or dietary-safety claim.
+
+## Deployment and discovery — December 11, 2026, 22:03 UTC
+
+- **Deployed:** [GitHub Pages run](https://github.com/SweetEscapeMemphis/sweet-escape/actions/runs/48885062442) succeeded for `65066d8b1215e74ce15b735a00d78a22c8d573f0`. The canonical article served the committed HTML with HTTP 200. Its public Whitten Road Google Business Profile link resolved successfully. No Google Business Profile posts or settings were changed.
+- **Crawlable:** Verified the self-referencing canonical, no noindex directive, blog index link, sitemap, newest 20 RSS entries, llms.txt, and robots rules for all 20 requested crawlers. Three preceding articles also returned HTTP 200 with self-referencing canonicals and no noindex.
+- **Submitted:** The existing IndexNow workflow accepted only the canonical article and the updated blog index (HTTP 200). Authenticated Search Console and Bing Webmaster verification was unavailable through the configured connector.
+- **Observed indexed:** Not confirmed. Public exact-URL searches provided no positive evidence for this article or the three preceding articles; that does not establish exclusion from an index.
