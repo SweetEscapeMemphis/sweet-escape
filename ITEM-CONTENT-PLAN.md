@@ -1,4 +1,6 @@
 # Sweet Escape item indexing and editorial plan
+- [x] 2026-12-11 PM: How A. Schwab Added a Soda Fountain to Beale Street. Beale Street dessert history, not an inventory or comparative review.
+- Item coverage ledger: existing `brownie-base` linked for the separate Sweet Escape warm brownie and one scoop format; current component-label and cross-contact cautions retained. No shared recipe, topping, stock, or affiliation inference. No product data change.
 - [x] 2026-12-11 AM: Why Does Banana Candy Taste Different From a Banana? Fruit aroma and history; not a product or inventory story.
 - Item coverage ledger: existing `banana` (/scoops/banana/) linked for its name, manufacturer nutrition reference, milk and shared-equipment caution. No formula, fruit source, ingredient or stock inference. Existing item data unchanged. See research/banana-candy-aroma-sources.md.
 - [x] 2026-12-10 PM: One Memphis Ice Cream Plant, Three Labels. Local manufacturing and retail history, not a product guide.

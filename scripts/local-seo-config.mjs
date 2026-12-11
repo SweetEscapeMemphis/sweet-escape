@@ -109,4 +109,5 @@ export const articleRelations = {
   "why-orange-peel-sprays-oil": { primaryService: "scoops" },
   "memphis-ice-cream-plant-three-labels": local("scoops", { place: "memphis-tn", priority: 16 }),
   "why-banana-candy-tastes-different": { primaryService: "scoops" },
+  "a-schwab-beale-street-soda-fountain": local("specialties", { place: "memphis-tn", priority: 16 }),
 };
