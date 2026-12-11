@@ -4,37 +4,53 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index, follow">
-  <meta name="description" content="Build a Sweet Escape cookie dough sundae or a cookie ice cream sandwich, layer by layer, with our interactive dessert builder.">
+  <meta name="description" content="Build a Sweet Escape sundae with a chocolate chip cookie, brownie, blondie, or peanut butter cookie and a scoop from today’s in-stock ice cream flavors.">
   <link rel="canonical" href="https://www.sweetescapememphis.com/build-a-sundae.html">
   <title>Build Your Own Sundae | Sweet Escape Memphis</title>
-  <link rel="stylesheet" href="sundae-builder.css">
-  <script src="sundae-builder.js" defer></script>
+  <link rel="stylesheet" href="sundae-builder.css?v=four-bases-1">
+  <script defer src="data/flavors.js?v=20261113-1"></script>
+  <script defer src="stock-store.js?v=20261211-builder-scoops"></script>
+  <script defer src="sundae-builder.js?v=four-bases-1"></script>
 </head>
 <body>
   <header>
-    <a href="/#cookie-dough-story" aria-label="Sweet Escape home"><img src="assets/sweet-escape-logo-display.webp" alt="Sweet Escape" width="120" height="47"></a>
-    <a class="back" href="/#cookie-dough-story">Back to the sundae</a>
+    <a href="/" aria-label="Sweet Escape home"><img src="assets/sweet-escape-logo-display.webp" alt="Sweet Escape" width="120" height="47"></a>
+    <a class="text-link" href="/#cookie-dough-story">Back to the sundae</a>
   </header>
   <main>
-    <section id="build" aria-labelledby="build-title" class="builder">
-      <div class="instructions">
-        <h1 id="build-title">Build a <br>dessert<span>.</span></h1>
-        <p>Pick a dessert, then drag the slider to put it together.</p>
-        <div class="choices" role="group" aria-label="Pick a dessert">
-          <button type="button" data-dessert="sundae" aria-pressed="true">Cookie dough sundae</button>
-          <button type="button" data-dessert="sandwich" aria-pressed="false">Cookie sandwich</button>
-        </div>
+    <h1>Build your own <span>sundae</span></h1>
+    <noscript><p>Turn on JavaScript to build a sundae, or <a href="/stock.html">see what’s in stock today</a>.</p></noscript>
+    <section id="base-step" aria-labelledby="base-heading">
+      <h2 id="base-heading">Choose your base</h2>
+      <div class="base-grid">
+        <button type="button" data-base="cookie"><img src="assets/sundae-builder/cookie-card.webp" width="400" height="340" alt=""><span>Chocolate Chip Cookie</span></button>
+        <button type="button" data-base="brownie"><img src="assets/sundae-builder/brownie-card.webp" width="400" height="340" alt=""><span>Brownie</span></button>
+        <button type="button" data-base="blondie"><img src="assets/sundae-builder/blondie-card.webp" width="400" height="340" alt=""><span>Blondie</span></button>
+        <button type="button" data-base="peanut-butter"><img src="assets/sundae-builder/peanut-butter-card.webp" width="400" height="340" alt=""><span>Peanut Butter Cookie</span></button>
       </div>
-      <figure class="builder-stage">
-        <img id="builder-photo" src="assets/media/cookie-dough-mobile/frame-004.webp" alt="Cookie dough sundae" width="576" height="768">
-        <figcaption>
-          <label for="assembly">Build progress</label>
-          <output for="assembly" id="percent" aria-live="off">0%</output>
-          <input type="range" id="assembly" min="0" max="100" value="0">
-        </figcaption>
-      </figure>
     </section>
 
+    <section id="scoop-step" hidden aria-labelledby="scoop-heading">
+      <figure class="assembly">
+        <div class="art" id="assembly-art" aria-hidden="true">
+          <div id="cup-layer"></div>
+          <div id="scoop-seat"></div>
+        </div>
+        <figcaption>
+          <div><strong id="base-name"></strong><span id="result" role="status"></span></div>
+          <button type="button" id="change-base" class="text-link">Change base</button>
+        </figcaption>
+      </figure>
+      <div class="flavor-panel">
+        <h2 id="scoop-heading" tabindex="-1">Choose your scoop</h2>
+        <p class="stock-line"><a href="/stock.html?type=scoops#stock-list">In Stock Today</a></p>
+        <label for="find-flavor">Find a flavor</label>
+        <input id="find-flavor" type="search" placeholder="Search flavors" autocomplete="off" disabled>
+        <p id="stock-message" role="status"></p>
+        <button id="retry-stock" type="button" hidden>Try again</button>
+        <div class="scoop-grid" id="flavors" role="group" aria-labelledby="scoop-heading"></div>
+      </div>
+    </section>
   </main>
 </body>
 </html>
