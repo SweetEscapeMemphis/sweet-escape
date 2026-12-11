@@ -108,4 +108,5 @@ export const articleRelations = {
   "why-pie-a-la-mode-comes-with-ice-cream": { primaryService: "scoops" },
   "why-orange-peel-sprays-oil": { primaryService: "scoops" },
   "memphis-ice-cream-plant-three-labels": local("scoops", { place: "memphis-tn", priority: 16 }),
+  "why-banana-candy-tastes-different": { primaryService: "scoops" },
 };

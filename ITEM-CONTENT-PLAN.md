@@ -1,4 +1,6 @@
 # Sweet Escape item indexing and editorial plan
+- [x] 2026-12-11 AM: Why Does Banana Candy Taste Different From a Banana? Fruit aroma and history; not a product or inventory story.
+- Item coverage ledger: existing `banana` (/scoops/banana/) linked for its name, manufacturer nutrition reference, milk and shared-equipment caution. No formula, fruit source, ingredient or stock inference. Existing item data unchanged. See research/banana-candy-aroma-sources.md.
 - [x] 2026-12-10 PM: One Memphis Ice Cream Plant, Three Labels. Local manufacturing and retail history, not a product guide.
 - Item coverage ledger: no new individual item. The post links to the scoop catalog and live menu with current label, facility, handling, equipment, and cross-contact cautions. Any Sweet Escape social thumbnail illustrates a modern scoop only. No stock, product, or supplier change.
 - [x] 2026-12-10 AM: Why Does Orange Peel Spray Oil When You Bend It? A citrus anatomy and serving story, not a menu update.
