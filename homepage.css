@@ -202,7 +202,7 @@
 .sundae-film-copy h2 span { color: #ad2f5b; }
 .sundae-film-copy p { max-width: 34ch; color: #634e49; line-height: 1.55; }
 .sundae-film.cup-entering .sundae-film-cta { visibility: hidden; }
-.sundae-film-video {
+.sundae-film-video, .sundae-film-still {
   pointer-events: none;
   display: block;
   justify-self: center;
@@ -214,6 +214,9 @@
   object-fit: contain;
   background: #fffdfb;
 }
+.sundae-film-video, .sundae-film.scroll-enabled .sundae-film-still { display: none; }
+.sundae-film.scroll-enabled .sundae-film-video { display: block; }
+.sundae-film.scroll-enabled:not(.film-frame-ready) .sundae-film-video { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .sundae-film.scroll-enabled { height: calc(var(--stage-height) + clamp(37rem, 139svh, 77rem)); }
   .sundae-film.scroll-enabled .sundae-film-stage { position: sticky; top: var(--film-header-height, 5rem); }

@@ -15,11 +15,13 @@
 
   let baseButton;
   let baseReady = false;
+  let baseStill;
   let clip;
   let clipTimeout;
   let flavors = [];
   let selectedFlavor;
   let selectedPhoto;
+  let scoopReady = false;
   let loadingStock = false;
 
   function removeClip() {
@@ -27,25 +29,39 @@
     if (!clip) return;
     const old = clip;
     clip = null;
+    old.remove();
     old.pause();
     old.removeAttribute('src');
     old.load();
   }
 
   function finishBase() {
-    if (!baseButton || baseReady) return;
-    removeClip();
-    const cup = new Image();
-    cup.alt = '';
-    cup.src = assets + baseButton.dataset.base + '-cup.webp';
-    cupLayer.replaceChildren(cup);
+    clearTimeout(clipTimeout);
     baseReady = true;
     placeScoop();
+  }
+
+  async function showBaseStill() {
+    const still = baseStill;
+    if (!still || baseReady || still.hasAttribute('src')) return;
+    still.src = assets + baseButton.dataset.base + '-cup.webp';
+    try {
+      await still.decode();
+    } catch {
+      if (still === baseStill && !baseReady) result.textContent = 'The cup couldn’t load. Choose your base again to retry.';
+      return;
+    }
+    if (still !== baseStill || baseReady) return;
+    cupLayer.replaceChildren(still);
+    removeClip();
+    finishBase();
   }
 
   function showBase(button) {
     baseButton = button;
     baseReady = false;
+    baseStill = new Image();
+    baseStill.alt = '';
     clearScoop();
     art.dataset.base = button.dataset.base;
     document.querySelector('#base-name').textContent = button.textContent.trim();
@@ -57,7 +73,7 @@
     scoopStep.scrollIntoView({block: 'start'});
 
     if (motion.matches) {
-      finishBase();
+      showBaseStill();
     } else {
       const video = document.createElement('video');
       clip = video;
@@ -65,12 +81,16 @@
       video.playsInline = true;
       video.disablePictureInPicture = true;
       video.src = assets + button.dataset.base + '.mp4';
-      const complete = () => { if (clip === video) finishBase(); };
-      video.addEventListener('ended', complete, {once: true});
-      video.addEventListener('error', complete, {once: true});
+      const reveal = () => video.classList.add('has-frame');
+      video.addEventListener('loadeddata', reveal, {once: true});
+      video.addEventListener('playing', reveal, {once: true});
+      // A naturally ended inline video keeps its last frame under the scoop.
+      video.addEventListener('ended', () => { if (clip === video) finishBase(); }, {once: true});
+      const fallback = () => { if (clip === video) showBaseStill(); };
+      video.addEventListener('error', fallback, {once: true});
       cupLayer.replaceChildren(video);
-      clipTimeout = setTimeout(complete, 8000);
-      video.play().catch(complete);
+      clipTimeout = setTimeout(fallback, 8000);
+      video.play().catch(fallback);
     }
     refreshStock();
   }
@@ -78,44 +98,57 @@
   function clearScoop() {
     selectedFlavor = null;
     selectedPhoto = null;
+    scoopReady = false;
     scoopSeat.replaceChildren();
     result.textContent = '';
     grid.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
   }
 
-  function scoopImage(flavor, lazy = false) {
+  function scoopUrl(flavor) {
+    return assets + 'scoops/' + encodeURIComponent(flavor.id) + '.webp';
+  }
+
+  function scoopThumbnail(flavor) {
     const image = new Image();
     image.alt = '';
     image.decoding = 'async';
-    if (lazy) image.loading = 'lazy';
-    image.addEventListener('error', () => {
-      // Newly cataloged flavors can use the same photo as In Stock Today immediately.
-      image.src = flavor.image;
-    }, {once: true});
-    image.src = assets + 'scoops/' + encodeURIComponent(flavor.id) + '.webp';
+    image.loading = 'lazy';
+    image.addEventListener('error', () => { image.src = flavor.image; }, {once: true});
+    image.src = scoopUrl(flavor);
     return image;
   }
 
   function placeScoop() {
-    if (!baseReady || !selectedPhoto?.complete || !selectedPhoto.naturalWidth || scoopSeat.firstChild === selectedPhoto) return;
+    if (!baseReady || !scoopReady || scoopSeat.firstChild === selectedPhoto) return;
     scoopSeat.replaceChildren(selectedPhoto);
     result.textContent = selectedFlavor.name + ' scoop';
   }
 
-  function chooseFlavor(flavor, button) {
-    clearScoop();
-    selectedFlavor = flavor;
+  async function chooseFlavor(flavor, button) {
+    if (selectedFlavor?.id === flavor.id) return;
+    grid.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
     button.setAttribute('aria-pressed', 'true');
-    const photo = scoopImage(flavor);
+    selectedFlavor = flavor;
+    const photo = new Image();
+    photo.alt = '';
     selectedPhoto = photo;
-    const placeIfCurrent = () => { if (selectedPhoto === photo) placeScoop(); };
-    photo.addEventListener('load', placeIfCurrent, {once: true});
-    photo.addEventListener('error', () => {
-      if (selectedPhoto === photo && photo.complete && !photo.naturalWidth) {
-        result.textContent = 'The scoop photo couldn’t load. Choose the flavor again to retry.';
+    scoopReady = false;
+    // Keep the previous scoop on screen until the replacement is ready to paint.
+    for (const url of [scoopUrl(flavor), flavor.image]) {
+      photo.src = url;
+      try {
+        await photo.decode();
+      } catch {
+        if (selectedPhoto !== photo) return;
+        continue;
       }
-    });
-    placeIfCurrent();
+      if (selectedPhoto !== photo) return;
+      scoopReady = true;
+      placeScoop();
+      return;
+    }
+    clearScoop();
+    result.textContent = 'The scoop photo couldn’t load. Choose the flavor again to retry.';
   }
 
   function renderFlavors() {
@@ -124,7 +157,7 @@
       button.type = 'button';
       button.dataset.flavor = flavor.id;
       button.setAttribute('aria-pressed', String(selectedFlavor?.id === flavor.id));
-      button.append(scoopImage(flavor, true), document.createTextNode(flavor.name));
+      button.append(scoopThumbnail(flavor), document.createTextNode(flavor.name));
       return button;
     });
     grid.replaceChildren(...buttons);
@@ -178,6 +211,7 @@
   document.querySelector('#change-base').addEventListener('click', () => {
     const previous = baseButton;
     baseButton = null;
+    baseStill = null;
     removeClip();
     clearScoop();
     cupLayer.replaceChildren();
@@ -193,7 +227,7 @@
   });
   search.addEventListener('input', filterFlavors);
   retry.addEventListener('click', refreshStock);
-  motion.addEventListener('change', () => { if (motion.matches && clip) finishBase(); });
+  motion.addEventListener('change', () => { if (motion.matches && clip && !baseReady) { clip.pause(); showBaseStill(); } });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshStock(); });
   window.addEventListener('pageshow', event => { if (event.persisted) refreshStock(); });
   setInterval(() => { if (!document.hidden) refreshStock(); }, 60000);

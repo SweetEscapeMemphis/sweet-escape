@@ -167,7 +167,7 @@
     if (!story) return;
     const stage = story.querySelector(".sundae-film-stage");
     const video = story.querySelector("video");
-    const poster = video.poster;
+    let failed = Boolean(video.error);
     const header = document.querySelector(".home-topbar");
 
     function updateHeaderHeight() {
@@ -189,7 +189,8 @@
       if (distance <= 0 || !Number.isFinite(video.duration) || video.seeking) return;
       const top = parseFloat(getComputedStyle(stage).top) || 0;
       const progress = Math.min(1, Math.max(0, (top - story.getBoundingClientRect().top) / distance));
-      const time = Math.round(progress * video.duration * 60) / 60;
+      const lastFrame = Math.max(0, Math.round(video.duration * 60) - 1);
+      const time = Math.round(progress * lastFrame) / 60;
       if (Math.abs(time - video.currentTime) > 1 / 120) video.currentTime = time;
     }
 
@@ -201,22 +202,26 @@
 
     function updateCupVisibility() {
       // Frame 28 is the first 60 fps frame with the entire cup inside the picture.
-      const entering = !motion.matches && !video.error && Math.round(video.currentTime * 60) < 28;
+      const entering = !motion.matches && !failed && Math.round(video.currentTime * 60) < 28;
       story.classList.toggle("cup-entering", entering);
     }
 
     function updateMode() {
-      const enabled = !motion.matches && !video.error && Number.isFinite(video.duration);
+      const enabled = !motion.matches && !failed;
       story.classList.toggle("scroll-enabled", enabled);
-      if (enabled) video.removeAttribute("poster");
-      else video.poster = poster;
+      story.classList.toggle("film-frame-ready", video.readyState >= video.HAVE_CURRENT_DATA);
       updateCupVisibility();
       scheduleSync();
     }
 
     video.addEventListener("play", () => video.pause());
     video.addEventListener("loadedmetadata", updateMode);
-    video.addEventListener("error", updateMode);
+    video.addEventListener("loadeddata", updateMode);
+    video.addEventListener("canplay", updateMode);
+    video.addEventListener("error", () => {
+      failed = true;
+      updateMode();
+    }, true);
     video.addEventListener("seeked", () => {
       updateCupVisibility();
       scheduleSync();
