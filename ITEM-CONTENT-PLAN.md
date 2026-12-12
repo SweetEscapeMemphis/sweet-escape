@@ -1,4 +1,6 @@
 # Sweet Escape item indexing and editorial plan
+- [x] 2026-12-12 AM: Why Does Lemon Curdle Milk but Not Always Ice Cream? Food science and home methods, not a menu comparison.
+- Item coverage ledger: existing `torta-al-limone` (/gelato/torta-al-limone/) illustrates the documented citrus ribbon and shortbread components, with exact contains/may-contain, current-label, and cross-contact cautions. No new item, recipe, processing, dietary-safety, numeric nutrition or stock claims. See research/lemon-ice-cream-curdling-sources.md.
 - [x] 2026-12-11 PM: How A. Schwab Added a Soda Fountain to Beale Street. Beale Street dessert history, not an inventory or comparative review.
 - Item coverage ledger: existing `brownie-base` linked for the separate Sweet Escape warm brownie and one scoop format; current component-label and cross-contact cautions retained. No shared recipe, topping, stock, or affiliation inference. No product data change.
 - [x] 2026-12-11 AM: Why Does Banana Candy Taste Different From a Banana? Fruit aroma and history; not a product or inventory story.

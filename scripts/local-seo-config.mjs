@@ -110,4 +110,5 @@ export const articleRelations = {
   "memphis-ice-cream-plant-three-labels": local("scoops", { place: "memphis-tn", priority: 16 }),
   "why-banana-candy-tastes-different": { primaryService: "scoops" },
   "a-schwab-beale-street-soda-fountain": local("specialties", { place: "memphis-tn", priority: 16 }),
+  "why-lemon-curdles-milk-not-always-ice-cream": { primaryService: "gelato" },
 };
