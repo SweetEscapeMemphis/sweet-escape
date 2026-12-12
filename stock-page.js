@@ -50,7 +50,7 @@
   });
 
   function normalizeSearch(value) {
-    return value.toLowerCase().replace(/['‘’]/g, "").replace(/[()]/g, " ").replace(/\s+/g, " ").trim();
+    return value.toLowerCase().replace(/['‘’]/g, "").replace(/&/g, " and ").replace(/[-‐‑‒–—(),]/g, " ").replace(/\s+/g, " ").trim();
   }
 
   function buildTabs() {
@@ -73,8 +73,11 @@
   function render() {
     const filtered = items.filter((item) => {
       const matchesType = state.type === "All" || item.type === state.type;
-      const matchesQuery =
-        !state.query || normalizeSearch(`${item.name} ${item.category} ${item.type}`).includes(state.query);
+      const yogurtAliases = item.type === "Yogurt" && ["Yogurt", "Nonfat", "No Sugar Added"].includes(item.category)
+        ? " frozen yogurt froyo"
+        : "";
+      const matchesQuery = !state.query ||
+        normalizeSearch(`${item.name} ${item.category} ${item.type}${yogurtAliases}`).includes(state.query);
       return matchesType && matchesQuery;
     });
 
