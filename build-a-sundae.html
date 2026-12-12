@@ -7,10 +7,10 @@
   <meta name="description" content="Build a Sweet Escape sundae with a chocolate chip cookie, brownie, blondie, or peanut butter cookie and a scoop from today’s in-stock ice cream flavors.">
   <link rel="canonical" href="https://www.sweetescapememphis.com/build-a-sundae.html">
   <title>Build Your Own Sundae | Sweet Escape Memphis</title>
-  <link rel="stylesheet" href="sundae-builder.css?v=four-bases-2">
+  <link rel="stylesheet" href="sundae-builder.css?v=pickup-link-1">
   <script defer src="data/flavors.js?v=20261113-1"></script>
   <script defer src="stock-store.js?v=20261211-builder-scoops"></script>
-  <script defer src="sundae-builder.js?v=four-bases-2"></script>
+  <script defer src="sundae-builder.js?v=pickup-link-1"></script>
 </head>
 <body>
   <header>
@@ -40,6 +40,10 @@
           <div><strong id="base-name"></strong><span id="result" role="status"></span></div>
           <button type="button" id="change-base" class="text-link">Change base</button>
         </figcaption>
+        <div id="pickup" hidden>
+          <a id="continue-pickup" href="https://order.online/business/25354478/store/52781043?pickup=true&amp;redirected=true" aria-describedby="pickup-note">Continue to pickup</a>
+          <p id="pickup-note">Choose your base and scoop again on the DoorDash pickup menu.</p>
+        </div>
       </figure>
       <div class="flavor-panel">
         <h2 id="scoop-heading" tabindex="-1">Choose your scoop</h2>

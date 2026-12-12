@@ -218,7 +218,7 @@
 .sundae-film.scroll-enabled .sundae-film-video { display: block; }
 .sundae-film.scroll-enabled:not(.film-frame-ready) .sundae-film-video { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .sundae-film.scroll-enabled { height: calc(var(--stage-height) + clamp(37rem, 139svh, 77rem)); }
+  .sundae-film.scroll-enabled { height: calc(var(--stage-height) + clamp(74rem, 278svh, 154rem)); }
   .sundae-film.scroll-enabled .sundae-film-stage { position: sticky; top: var(--film-header-height, 5rem); }
 }
 @media (max-width: 760px) {

@@ -10,6 +10,7 @@
   const search = document.querySelector('#find-flavor');
   const message = document.querySelector('#stock-message');
   const retry = document.querySelector('#retry-stock');
+  const pickup = document.querySelector('#pickup');
   const stockStore = window.SweetEscapeStock;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -96,6 +97,7 @@
   }
 
   function clearScoop() {
+    pickup.hidden = true;
     selectedFlavor = null;
     selectedPhoto = null;
     scoopReady = false;
@@ -122,10 +124,16 @@
     if (!baseReady || !scoopReady || scoopSeat.firstChild === selectedPhoto) return;
     scoopSeat.replaceChildren(selectedPhoto);
     result.textContent = selectedFlavor.name + ' scoop';
+    const photo = selectedPhoto;
+    const showPickup = () => { if (selectedPhoto === photo) pickup.hidden = false; };
+    const drop = photo.getAnimations().find(animation => animation.animationName === 'scoop-drop');
+    if (drop) drop.finished.then(showPickup, showPickup);
+    else showPickup();
   }
 
   async function chooseFlavor(flavor, button) {
     if (selectedFlavor?.id === flavor.id) return;
+    pickup.hidden = true;
     grid.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
     button.setAttribute('aria-pressed', 'true');
     selectedFlavor = flavor;
