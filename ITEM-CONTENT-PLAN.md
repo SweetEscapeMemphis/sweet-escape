@@ -1,4 +1,6 @@
 # Sweet Escape item indexing and editorial plan
+- [x] 2026-12-12 PM: What Made a Jerry’s Sno Cone Supreme in Memphis? Local frozen-dessert history, not a product comparison.
+- Item coverage ledger: existing `self-serve-frozen-yogurt` (/specialties/self-serve-frozen-yogurt/) linked for the separate Sweet Escape swirl and topping-station format. Current component labels and cross-contact cautions retained. No new product, shared recipe, topping availability, shaved-ice offering, or affiliation. See research/jerrys-sno-cones-supreme-sources.md.
 - [x] 2026-12-12 AM: Why Does Lemon Curdle Milk but Not Always Ice Cream? Food science and home methods, not a menu comparison.
 - Item coverage ledger: existing `torta-al-limone` (/gelato/torta-al-limone/) illustrates the documented citrus ribbon and shortbread components, with exact contains/may-contain, current-label, and cross-contact cautions. No new item, recipe, processing, dietary-safety, numeric nutrition or stock claims. See research/lemon-ice-cream-curdling-sources.md.
 - [x] 2026-12-11 PM: How A. Schwab Added a Soda Fountain to Beale Street. Beale Street dessert history, not an inventory or comparative review.

@@ -111,4 +111,5 @@ export const articleRelations = {
   "why-banana-candy-tastes-different": { primaryService: "scoops" },
   "a-schwab-beale-street-soda-fountain": local("specialties", { place: "memphis-tn", priority: 16 }),
   "why-lemon-curdles-milk-not-always-ice-cream": { primaryService: "gelato" },
+  "jerrys-sno-cones-supreme-memphis": local("yogurt", { place: "memphis-tn", priority: 16 }),
 };
