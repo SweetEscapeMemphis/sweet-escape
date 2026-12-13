@@ -1,4 +1,6 @@
 # Sweet Escape item indexing and editorial plan
+- [x] 2026-12-13 AM: Starry Nights at Shelby Farms: Lights and an Ice Cream Stop. Shelby Farms outing planning; no inventory story.
+- Item coverage ledger: existing `cinnamon-roll-sundae` (/specialties/cinnamon-roll-sundae/) linked for the documented warm roll, icing, one scoop and drizzle format. Current labels and cross-contact cautions retained. No special, venue sales, partnership, stock or product data change. See research/starry-nights-ice-cream-sources.md.
 - [x] 2026-12-12 PM: What Made a Jerry’s Sno Cone Supreme in Memphis? Local frozen-dessert history, not a product comparison.
 - Item coverage ledger: existing `self-serve-frozen-yogurt` (/specialties/self-serve-frozen-yogurt/) linked for the separate Sweet Escape swirl and topping-station format. Current component labels and cross-contact cautions retained. No new product, shared recipe, topping availability, shaved-ice offering, or affiliation. See research/jerrys-sno-cones-supreme-sources.md.
 - [x] 2026-12-12 AM: Why Does Lemon Curdle Milk but Not Always Ice Cream? Food science and home methods, not a menu comparison.
