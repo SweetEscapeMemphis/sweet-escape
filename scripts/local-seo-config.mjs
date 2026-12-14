@@ -113,4 +113,5 @@ export const articleRelations = {
   "why-lemon-curdles-milk-not-always-ice-cream": { primaryService: "gelato" },
   "jerrys-sno-cones-supreme-memphis": local("yogurt", { place: "memphis-tn", priority: 16 }),
   "shelby-farms-starry-nights-ice-cream-plan": local("specialties", { place: "memphis-tn", priority: 18 }),
+  "klinke-ice-cream-tub-i240-memphis": local("milkshakes", { place: "memphis-tn", priority: 17 }),
 };

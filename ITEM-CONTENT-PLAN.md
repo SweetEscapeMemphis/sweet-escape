@@ -1,4 +1,6 @@
 # Sweet Escape item indexing and editorial plan
+- [x] 2026-12-13 PM: Why Memphis’s Giant I‑240 Ice Cream Tub Changed Labels. Roadside ice cream advertising and archived parlor history, not a menu review.
+- Item coverage ledger: no new individual item. Links to the existing milkshake page and the live menu with current-label, nutrition, facility, equipment, handling and cross-contact cautions. No old-brand recipe, stock, product, or supplier inference. See research/klinke-ice-cream-tub-sources.md.
 - [x] 2026-12-13 AM: Starry Nights at Shelby Farms: Lights and an Ice Cream Stop. Shelby Farms outing planning; no inventory story.
 - Item coverage ledger: existing `cinnamon-roll-sundae` (/specialties/cinnamon-roll-sundae/) linked for the documented warm roll, icing, one scoop and drizzle format. Current labels and cross-contact cautions retained. No special, venue sales, partnership, stock or product data change. See research/starry-nights-ice-cream-sources.md.
 - [x] 2026-12-12 PM: What Made a Jerry’s Sno Cone Supreme in Memphis? Local frozen-dessert history, not a product comparison.
