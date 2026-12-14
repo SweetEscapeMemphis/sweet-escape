@@ -115,4 +115,5 @@ export const articleRelations = {
   "shelby-farms-starry-nights-ice-cream-plan": local("specialties", { place: "memphis-tn", priority: 18 }),
   "klinke-ice-cream-tub-i240-memphis": local("milkshakes", { place: "memphis-tn", priority: 17 }),
   "memphis-nutcracker-sugar-plum-ice-cream": local("scoops", { place: "memphis-tn", priority: 17 }),
+  "memphis-polar-bears-frozen-custard": local("scoops", { place: "memphis-tn", priority: 18 }),
 };

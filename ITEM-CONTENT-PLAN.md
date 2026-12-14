@@ -1,4 +1,6 @@
 # Sweet Escape item indexing and editorial plan
+- [x] 2026-12-14 PM: Why Memphis Had Polar Bears Outside a Frozen Custard Stand. Memphis roadside custard and restaurant history, not a current assortment story.
+- Item coverage ledger: no new standalone item or product edit. Existing scoop catalog, live menu and Whitten Road visit card only. Current-label, nutrition, ingredient, facility, equipment, handling and cross-contact cautions retained. Sweet Escape's existing vanilla scoop catalog photo is used for social metadata, not identified as historical custard. See research/memphis-polar-bear-custard-sources.md.
 - [x] 2026-12-14 AM: Memphis’s Nutcracker: What Was a Sugar Plum? Historical confection and three home ice cream ideas; not a new menu item or inventory story.
 - Item coverage ledger: existing Vanilla Bean scoop (/scoops/vanilla-bean/) linked with documented milk and shared-equipment cautions. No new item, in-stock claim, topping availability, or affiliation. See research/memphis-nutcracker-sugar-plum-sources.md.
 - [x] 2026-12-13 PM: Why Memphis’s Giant I‑240 Ice Cream Tub Changed Labels. Roadside ice cream advertising and archived parlor history, not a menu review.
