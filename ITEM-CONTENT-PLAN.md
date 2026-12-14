@@ -1,4 +1,6 @@
 # Sweet Escape item indexing and editorial plan
+- [x] 2026-12-14 AM: Memphis’s Nutcracker: What Was a Sugar Plum? Historical confection and three home ice cream ideas; not a new menu item or inventory story.
+- Item coverage ledger: existing Vanilla Bean scoop (/scoops/vanilla-bean/) linked with documented milk and shared-equipment cautions. No new item, in-stock claim, topping availability, or affiliation. See research/memphis-nutcracker-sugar-plum-sources.md.
 - [x] 2026-12-13 PM: Why Memphis’s Giant I‑240 Ice Cream Tub Changed Labels. Roadside ice cream advertising and archived parlor history, not a menu review.
 - Item coverage ledger: no new individual item. Links to the existing milkshake page and the live menu with current-label, nutrition, facility, equipment, handling and cross-contact cautions. No old-brand recipe, stock, product, or supplier inference. See research/klinke-ice-cream-tub-sources.md.
 - [x] 2026-12-13 AM: Starry Nights at Shelby Farms: Lights and an Ice Cream Stop. Shelby Farms outing planning; no inventory story.
