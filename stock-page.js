@@ -71,6 +71,8 @@
   }
 
   function render() {
+    const yogurtNameQuery = state.query.match(/^(?:frozen yogurt|froyo) (.+)$|^(.+) (?:frozen yogurt|froyo)$/);
+    const qualifiedYogurtName = yogurtNameQuery?.[1] || yogurtNameQuery?.[2] || "";
     const filtered = items.filter((item) => {
       const matchesType = state.type === "All" || item.type === state.type;
       const yogurtAliases = item.type === "Yogurt" && ["Yogurt", "Nonfat", "No Sugar Added"].includes(item.category)
@@ -78,7 +80,9 @@
         : "";
       const matchesQuery = !state.query ||
         normalizeSearch(`${item.name} ${item.category} ${item.type}${yogurtAliases}`).includes(state.query);
-      return matchesType && matchesQuery;
+      const matchesQualifiedYogurt = Boolean(yogurtAliases && qualifiedYogurtName &&
+        normalizeSearch(item.name).includes(qualifiedYogurtName));
+      return matchesType && (matchesQuery || matchesQualifiedYogurt);
     });
 
     grid.innerHTML = "";
