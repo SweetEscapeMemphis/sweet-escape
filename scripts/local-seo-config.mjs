@@ -117,4 +117,5 @@ export const articleRelations = {
   "memphis-nutcracker-sugar-plum-ice-cream": local("scoops", { place: "memphis-tn", priority: 17 }),
   "memphis-polar-bears-frozen-custard": local("scoops", { place: "memphis-tn", priority: 18 }),
   "pink-palace-gingerbread-ice-cream-sandwich": local("specialties", { place: "memphis-tn", priority: 18 }),
+  "wiles-smith-memphis-milkshake-mixing-cup": local("milkshakes", { place: "memphis-tn", priority: 18 }),
 };

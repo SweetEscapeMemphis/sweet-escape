@@ -1,4 +1,6 @@
 # Sweet Escape item indexing and editorial plan
+- [x] 2026-12-15 PM: Why Wiles-Smith Served Its Memphis Milkshakes in Two Cups. Historical counter service, not an inventory story.
+- Item coverage ledger: existing milkshake service and live menu only, with current labels and nutrition, ingredient, facility, equipment, handling and cross-contact cautions. No stand-alone item, Wiles-Smith recipe, new stocked flavor or product data change. See research/wiles-smith-two-cup-milkshake-sources.md.
 - [x] 2026-12-15 AM: From Pink Palace Gingerbread Houses to Ice Cream Sandwiches. Pink Palace gingerbread as a display material, then a different at-home cookie built for ice cream; not a product or availability story.
 - Item coverage ledger: existing `cookie-ice-cream-sandwich` (/specialties/cookie-ice-cream-sandwich/) linked for the documented ice cream between two chocolate-chip cookies. Current-label, nutrition, ingredient, facility, equipment, handling and cross-contact cautions retained. No gingerbread product, flavor availability, venue affiliation, or data changes. See research/pink-palace-gingerbread-sources.md.
 - [x] 2026-12-14 PM: Why Memphis Had Polar Bears Outside a Frozen Custard Stand. Memphis roadside custard and restaurant history, not a current assortment story.
