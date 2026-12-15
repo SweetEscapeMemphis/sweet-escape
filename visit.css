@@ -351,3 +351,11 @@
 .milkshake-flavor-art { margin: 0; text-align: center; }
 .milkshake-flavor-art img { display: block; width: min(100%, 28rem); height: auto; margin-inline: auto; }
 .milkshake-flavor-art figcaption { color: #5c4556; }
+
+@media (max-width: 820px) {
+  #directions { padding-block: 2.5rem; gap: 1.25rem; }
+  #directions h2 { max-width: none; }
+  #directions .visit-checklist { gap: .6rem; }
+  #directions .visit-checklist li { padding: 0; }
+  #directions .visit-checklist a { display: block; padding: .85rem 1rem; }
+}

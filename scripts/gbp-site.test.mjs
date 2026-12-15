@@ -3,6 +3,17 @@ import fs from "node:fs";
 import test from "node:test";
 
 const origin = "https://www.sweetescapememphis.com";
+test("landmark directions lead to the single shop and the current scoop and yogurt lists", () => {
+  const block = read("visit.html").split('id="directions"')[1].split("</section>")[0];
+  const links = [...block.matchAll(/href="([^"]+)"/g)].map(m => new URL(m[1].replaceAll("&amp;", "&"), origin));
+  const routes = links.filter(link => link.pathname === "/maps/dir/");
+  assert.equal(routes.length, 4);
+  assert.ok(routes.every(link => link.searchParams.get("destination_place_id") === "ChIJBRpy6fudf4gRADWgBnrQIoU"));
+  assert.ok(routes.some(link => link.searchParams.get("origin").startsWith("6903 Great View Dr N")));
+  assert.deepEqual(links.filter(link => link.origin === origin && link.pathname === "/stock.html" &&
+    link.hash === "#stock-list").map(link => link.searchParams.get("type")).sort(), ["scoops", "yogurt"]);
+  assert.match(read("stock.html"), /id="stock-list"/);
+});
 const read = (route) => fs.readFileSync(new URL(`../${route}`, import.meta.url), "utf8");
 const entities = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
   .flatMap((match) => {
