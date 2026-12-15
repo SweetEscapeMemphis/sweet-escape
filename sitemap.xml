@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://www.sweetescapememphis.com/blog/pink-palace-gingerbread-ice-cream-sandwich.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.sweetescapememphis.com/blog/memphis-polar-bears-frozen-custard.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.sweetescapememphis.com/blog/klinke-ice-cream-tub-i240-memphis.html</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -85,7 +85,7 @@
   <url><loc>https://www.sweetescapememphis.com/blog/fresh-pineapple-gelatin-enzyme.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url>
     <loc>https://www.sweetescapememphis.com/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority><image:image><image:loc>https://www.sweetescapememphis.com/assets/specialties/cookie-dough-sundae-photo-20261113.webp</image:loc></image:image><image:image><image:loc>https://www.sweetescapememphis.com/assets/specialties/self-serve-froyo-photo-20261113.webp</image:loc></image:image><image:image><image:loc>https://www.sweetescapememphis.com/assets/specialties/dubai-dream-photo-20261113.webp</image:loc></image:image></url>
   <url>
@@ -650,5 +650,67 @@
   <url><loc>https://www.sweetescapememphis.com/scoops/pumpkin-pie/</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.sweetescapememphis.com/specialties/cinnamon-roll-sundae/</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.sweetescapememphis.com/milkshakes.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://www.sweetescapememphis.com/build-a-sundae.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://www.sweetescapememphis.com/build-a-sundae.html</loc><lastmod>2026-12-15</lastmod></url>
+  <!-- sundae-videos:start -->
+  <url>
+    <loc>https://www.sweetescapememphis.com/videos/cookie-dough-sundae/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.sweetescapememphis.com/assets/media/cookie-sundae-poster.webp</video:thumbnail_loc>
+      <video:title>Cookie dough sundae</video:title>
+      <video:description>Watch a chocolate chip cookie fall into place, piece by piece, before a scoop of vanilla ice cream lands on top at Sweet Escape in Memphis.</video:description>
+      <video:content_loc>https://www.sweetescapememphis.com/assets/media/cookie-sundae.mp4?v=1</video:content_loc>
+      <video:duration>4</video:duration>
+      <video:publication_date>2026-12-11T13:56:42-06:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.sweetescapememphis.com/videos/chocolate-chip-cookie/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.sweetescapememphis.com/assets/sundae-builder/cookie-cup.webp</video:thumbnail_loc>
+      <video:title>Chocolate chip cookie base</video:title>
+      <video:description>Four pieces of chocolate chip cookie drop into a Sweet Escape cup and fit back together to form the bottom of a sundae.</video:description>
+      <video:content_loc>https://www.sweetescapememphis.com/assets/sundae-builder/cookie.mp4</video:content_loc>
+      <video:duration>2</video:duration>
+      <video:publication_date>2026-12-11T14:08:59-06:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.sweetescapememphis.com/videos/brownie/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.sweetescapememphis.com/assets/sundae-builder/brownie-cup.webp</video:thumbnail_loc>
+      <video:title>Brownie sundae base</video:title>
+      <video:description>Watch four pieces of chocolate brownie fill a Sweet Escape sundae cup. The final frame shows the crackly top just before the scoop goes on.</video:description>
+      <video:content_loc>https://www.sweetescapememphis.com/assets/sundae-builder/brownie.mp4</video:content_loc>
+      <video:duration>2</video:duration>
+      <video:publication_date>2026-12-11T14:08:59-06:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.sweetescapememphis.com/videos/blondie/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.sweetescapememphis.com/assets/sundae-builder/blondie-cup.webp</video:thumbnail_loc>
+      <video:title>Blondie sundae base</video:title>
+      <video:description>Golden blondie pieces tumble into a Sweet Escape cup. See how the chocolate chips sit across the top of the blondie as the pieces settle.</video:description>
+      <video:content_loc>https://www.sweetescapememphis.com/assets/sundae-builder/blondie.mp4</video:content_loc>
+      <video:duration>2</video:duration>
+      <video:publication_date>2026-12-11T14:08:59-06:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.sweetescapememphis.com/videos/peanut-butter-cookie/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.sweetescapememphis.com/assets/sundae-builder/peanut-butter-cup.webp</video:thumbnail_loc>
+      <video:title>Peanut butter cookie base</video:title>
+      <video:description>See a peanut butter cookie land in quarters in a Sweet Escape sundae cup, leaving a golden, peanut-studded base for the next scoop.</video:description>
+      <video:content_loc>https://www.sweetescapememphis.com/assets/sundae-builder/peanut-butter.mp4</video:content_loc>
+      <video:duration>2</video:duration>
+      <video:publication_date>2026-12-11T14:08:59-06:00</video:publication_date>
+    </video:video>
+  </url>
+  <!-- sundae-videos:end -->
 </urlset>

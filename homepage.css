@@ -201,6 +201,7 @@
 }
 .sundae-film-copy h2 span { color: #ad2f5b; }
 .sundae-film-copy p { max-width: 34ch; color: #634e49; line-height: 1.55; }
+.watch-sundae { display: inline-flex; align-items: center; min-height: 44px; padding-inline: .8rem; color: #98264e; font-weight: 700; text-underline-offset: .2em; }
 .sundae-film.cup-entering .sundae-film-cta { visibility: hidden; }
 .sundae-film-video, .sundae-film-still {
   pointer-events: none;
