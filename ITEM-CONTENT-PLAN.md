@@ -1,4 +1,7 @@
 # Sweet Escape item indexing and editorial plan
+
+- [x] 2026-12-16 PM: The Ice Cream Ad Inside a 1914 Memphis Wedding Book. Memphis print and serving history, not an availability or formulation story.
+- Item coverage ledger: existing hand-dipped service and live menu, with nutrition, current label, facility, equipment, handling and cross-contact cautions. No new item or stock changes. See research/memphis-wedding-book-ice-cream-sources.md.
 - [x] 2026-12-16 AM: A Christmas Walk Through Collierville’s Ice Cream History. Timely Collierville outing and documented dairy history, not a menu or inventory story.
 - Item coverage ledger: existing hand-dipped catalog, live menu and Whitten Road visit information only, with label, nutrition, ingredient, facility, equipment, handling and cross-contact cautions. Sweet Escape vanilla scoop image is a modern social preview, not a historical photo. No product, stock or directory data change. See research/collierville-holiday-dairy-sources.md.
 - [x] 2026-12-15 PM: Why Wiles-Smith Served Its Memphis Milkshakes in Two Cups. Historical counter service, not an inventory story.
