@@ -12,6 +12,8 @@
     "/item-directory.html",
   ]);
   const placeId = "ChIJBRpy6fudf4gRADWgBnrQIoU";
+  const routeStarts = new Set(["shelby_farms", "cordova_library", "wolfchase", "bartlett"]);
+  const menuSections = new Set(["scoops", "yogurt", "gelato", "specialties"]);
   const officialSocialHosts = new Set(["www.instagram.com", "www.tiktok.com", "www.facebook.com"]);
 
   document.addEventListener("click", (event) => {
@@ -23,9 +25,18 @@
     if (!eventName) return;
     if (destination.origin === window.location.origin && destination.pathname === window.location.pathname && !destination.hash) return;
 
+    // These are fixed public shortcuts. Never send an address or a visitor's location.
+    const route = link.dataset.routeStart;
+    const section = destination.searchParams.get("type");
     track(eventName, {
-      link_text: link.textContent.trim().replace(/\s+/g, " ").slice(0, 80),
+      link_text: (routeStarts.has(route) ? link.firstChild?.textContent ?? link.textContent : link.textContent)
+        .trim().replace(/\s+/g, " ").slice(0, 80),
       link_url: eventUrl(destination),
+      ...(eventName === "directions_click" && destination.hostname === "www.google.com" &&
+        destination.pathname === "/maps/dir/" && destination.searchParams.get("destination_place_id") === placeId &&
+        routeStarts.has(route) && { route_start: route }),
+      ...(eventName === "menu_view" && destination.pathname === "/stock.html" &&
+        menuSections.has(section) && { menu_section: section }),
       ...(eventName === "google_reviews_click" && { review_action: isReviewWritingLink(destination) ? "write" : "read" }),
     });
   });
@@ -73,6 +84,8 @@
 
   function eventNameFor(destination) {
     if (destination.protocol === "tel:") return "phone_click";
+    if (destination.origin === window.location.origin && destination.pathname === "/visit.html" &&
+        destination.hash === "#directions") return "visit_planner_click";
     if (isReviewWritingLink(destination)) return "google_reviews_click";
     if (destination.hostname === "www.google.com" && destination.pathname.startsWith("/maps/contrib/")) return "google_reviews_click";
     if (destination.hostname === "order.online" && destination.pathname.startsWith("/business/sweet-escape-")) return "order_online_click";

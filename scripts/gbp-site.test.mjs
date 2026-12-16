@@ -7,12 +7,28 @@ test("landmark directions lead to the single shop and the current scoop and yogu
   const block = read("visit.html").split('id="directions"')[1].split("</section>")[0];
   const links = [...block.matchAll(/href="([^"]+)"/g)].map(m => new URL(m[1].replaceAll("&amp;", "&"), origin));
   const routes = links.filter(link => link.pathname === "/maps/dir/");
-  assert.equal(routes.length, 4);
+  const fixed = routes.filter(link => link.searchParams.has("origin"));
+  assert.equal(routes.length, 5);
+  assert.equal(fixed.length, 4);
+  assert.ok(fixed.every(link => link.searchParams.get("travelmode") === "driving"));
+  assert.equal(new Set(fixed.map(link => link.searchParams.get("origin"))).size, 4);
+  assert.ok(fixed.some(link => link.searchParams.get("origin") === "8457 Trinity Rd, Memphis, TN 38018"));
+  assert.deepEqual([...block.matchAll(/data-route-start="([^"]+)"/g)].map(m => m[1]),
+    ["shelby_farms", "cordova_library", "wolfchase", "bartlett"]);
   assert.ok(routes.every(link => link.searchParams.get("destination_place_id") === "ChIJBRpy6fudf4gRADWgBnrQIoU"));
-  assert.ok(routes.some(link => link.searchParams.get("origin").startsWith("6903 Great View Dr N")));
+  assert.ok(fixed.some(link => link.searchParams.get("origin") === "6903 Great View Dr N, Memphis, TN 38134"));
   assert.deepEqual(links.filter(link => link.origin === origin && link.pathname === "/stock.html" &&
     link.hash === "#stock-list").map(link => link.searchParams.get("type")).sort(), ["scoops", "yogurt"]);
   assert.match(read("stock.html"), /id="stock-list"/);
+});
+test("the Google menu destination exposes directions above the list and from filtered scoops", () => {
+  const stock = read("stock.html");
+  const [intro, browser] = stock.split('id="stock-list"');
+  assert.match(intro, /href="#stock-list">Browse flavors/);
+  assert.match(intro, /class="stock-visit-actions"[\s\S]+destination_place_id=ChIJBRpy6fudf4gRADWgBnrQIoU[^>]*>Get directions/);
+  assert.match(intro, /href="\/visit.html#directions"/);
+  assert.match(browser.split('id="stock-grid"')[0], /href="\/visit.html#directions"/);
+  assert.match(read("milkshakes.html"), /href="\/stock.html\?type=scoops#stock-list"/);
 });
 const read = (route) => fs.readFileSync(new URL(`../${route}`, import.meta.url), "utf8");
 const entities = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]

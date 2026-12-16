@@ -18,11 +18,31 @@ function load(pathname, dataset) {
   vm.runInContext(source, context);
   vm.runInContext(source, context);
   assert.equal(listeners.length, 1);
-  return { events, click(href, event) {
-    const link = { href: new URL(href, origin).href, textContent: "Test action", dataset: { analyticsEvent: event } };
+  return { events, click(href, event, routeStart) {
+    const link = { href: new URL(href, origin).href, textContent: "Test action", dataset: { analyticsEvent: event, routeStart } };
     listeners[0]({ target: { closest: () => link } });
   } };
 }
+
+test("landmark clicks, route planning and filtered menus remain distinct without private query data", () => {
+  const { events, click } = load("/stock.html?utm_content=private");
+  const maps = "https://www.google.com/maps/dir/?api=1&destination_place_id=ChIJBRpy6fudf4gRADWgBnrQIoU&origin=private";
+  click("/visit.html#directions");
+  click(maps, undefined, "cordova_library");
+  click(maps, undefined, "shelby_farms");
+  click(maps, undefined, "private");
+  click("/stock.html?type=scoops#stock-list");
+  click("/stock.html?type=private#stock-list");
+  assert.deepEqual(events.map(([, name]) => name), [
+    "visit_planner_click", "directions_click", "directions_click", "directions_click", "menu_view", "menu_view",
+  ]);
+  assert.deepEqual(events.map(([, , data]) => data.route_start), [
+    undefined, "cordova_library", "shelby_farms", undefined, undefined, undefined,
+  ]);
+  assert.equal(events[4][2].menu_section, "scoops");
+  assert.equal(events[5][2].menu_section, undefined);
+  assert.doesNotMatch(JSON.stringify(events), /private/);
+});
 
 test("primary customer actions each send one event and preserve existing event names", () => {
   const { events, click } = load("/");

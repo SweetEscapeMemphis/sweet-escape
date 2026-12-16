@@ -30,6 +30,42 @@
   font-weight: 650;
 }
 
+.stock-intro h1 {
+  color: #a72d52;
+}
+
+.stock-visit-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1.25rem;
+}
+
+.stock-visit-actions .home-button.primary {
+  background: #a72d52;
+  border-color: #a72d52;
+}
+
+.stock-intro > p.stock-visit-note:not(.eyebrow) {
+  max-width: 64ch;
+  margin-top: .8rem;
+  font-size: .95rem;
+  line-height: 1.55;
+}
+
+.stock-visit-note a {
+  display: inline-block;
+  padding: .65rem 0;
+  color: #88203f;
+  font-weight: 750;
+  text-underline-offset: .2em;
+}
+
+#stock-list {
+  scroll-margin-top: 5.25rem;
+}
+
 .stock-summary {
   display: grid;
   grid-auto-flow: column;
@@ -308,7 +344,7 @@
   margin: 0.9rem 0;
 }
 
-html:not(.restock-enabled) .stock-alert-catalog {
+html:not(.restock-enabled) .stock-alert-hint {
   display: none;
 }
 
@@ -721,18 +757,57 @@ html:not(.restock-enabled) .stock-alert-catalog {
 }
 
 @media (max-width: 520px) {
-  .stock-intro h1,
+  .stock-intro {
+    padding-block: 2rem;
+  }
+
+  .stock-visit-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .6rem;
+  }
+
+  .stock-visit-actions .home-button {
+    padding: .75rem .35rem;
+    min-height: 3rem;
+    font-size: clamp(.84rem, 3.7vw, 1rem);
+  }
+
+  .stock-visit-actions .home-button:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .stock-intro h1 {
+    font-size: clamp(2rem, 9vw, 2.75rem);
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
   .manager-intro h1 {
     font-size: 3.1rem;
   }
 
   .stock-summary {
     grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 1.25rem;
+  }
+
+  .stock-summary div {
+    padding: .75rem .35rem;
+  }
+
+  .stock-summary div:first-child {
+    grid-column: 1 / -1;
   }
 
   .stock-summary div + div {
     border-top: 1px solid #d9c8ee;
     border-left: 0;
+  }
+
+  .stock-summary div:nth-child(odd):not(:first-child) {
+    border-left: 1px solid #d9c8ee;
   }
 
   .stock-grid,
