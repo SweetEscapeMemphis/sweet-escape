@@ -95,3 +95,12 @@ test("explicit link events do not forward tokens or change the destination host"
   assert.equal(events[0][2].link_url, "https://www.google.com/maps/dir/");
   assert.equal(events[1][2].link_url, "https://order.online//other.example/route");
 });
+
+test("the west shortcut reports a public route label without sending a visitor origin", () => {
+  const { events, click } = load("/visit.html#directions");
+  click("https://www.google.com/maps/dir/?api=1&destination_place_id=ChIJBRpy6fudf4gRADWgBnrQIoU&origin=private", undefined, "sycamore_view");
+  assert.equal(events.length, 1);
+  assert.equal(events[0][1], "directions_click");
+  assert.equal(events[0][2].route_start, "sycamore_view");
+  assert.doesNotMatch(JSON.stringify(events), /origin=|private/);
+});

@@ -12,7 +12,7 @@
     "/item-directory.html",
   ]);
   const placeId = "ChIJBRpy6fudf4gRADWgBnrQIoU";
-  const routeStarts = new Set(["shelby_farms", "cordova_library", "wolfchase", "bartlett"]);
+  const routeStarts = new Set(["shelby_farms", "cordova_library", "wolfchase", "bartlett", "sycamore_view"]);
   const menuSections = new Set(["scoops", "yogurt", "gelato", "specialties"]);
   const officialSocialHosts = new Set(["www.instagram.com", "www.tiktok.com", "www.facebook.com"]);
 

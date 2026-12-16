@@ -8,13 +8,14 @@ test("landmark directions lead to the single shop and the current scoop and yogu
   const links = [...block.matchAll(/href="([^"]+)"/g)].map(m => new URL(m[1].replaceAll("&amp;", "&"), origin));
   const routes = links.filter(link => link.pathname === "/maps/dir/");
   const fixed = routes.filter(link => link.searchParams.has("origin"));
-  assert.equal(routes.length, 5);
-  assert.equal(fixed.length, 4);
+  assert.equal(routes.length, 6);
+  assert.equal(fixed.length, 5);
   assert.ok(fixed.every(link => link.searchParams.get("travelmode") === "driving"));
-  assert.equal(new Set(fixed.map(link => link.searchParams.get("origin"))).size, 4);
+  assert.equal(new Set(fixed.map(link => link.searchParams.get("origin"))).size, 5);
+  assert.equal(fixed.at(-1).searchParams.get("origin"), "SYCAMORE VIEW ROAD at I-40 HWY, Memphis, TN 38134");
   assert.ok(fixed.some(link => link.searchParams.get("origin") === "8457 Trinity Rd, Memphis, TN 38018"));
   assert.deepEqual([...block.matchAll(/data-route-start="([^"]+)"/g)].map(m => m[1]),
-    ["shelby_farms", "cordova_library", "wolfchase", "bartlett"]);
+    ["shelby_farms", "cordova_library", "wolfchase", "bartlett", "sycamore_view"]);
   assert.ok(routes.every(link => link.searchParams.get("destination_place_id") === "ChIJBRpy6fudf4gRADWgBnrQIoU"));
   assert.ok(fixed.some(link => link.searchParams.get("origin") === "6903 Great View Dr N, Memphis, TN 38134"));
   assert.deepEqual(links.filter(link => link.origin === origin && link.pathname === "/stock.html" &&
@@ -67,4 +68,19 @@ test("the Google review invitation is public and the campaign destinations have 
     const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
     assert.equal(canonical, `${origin}${route}`);
   }
+});
+
+test("the first screen and mobile press link open directions to the same Whitten Road shop", () => {
+  for (const [file, marker] of [["index.html", 'class="hero-visit"'], ["press.html", 'class="mobile-action-bar"']]) {
+    const link = new URL(read(file).split(marker)[1].match(/href="([^"]+)"/)[1].replaceAll("&amp;", "&"));
+    assert.equal(link.origin + link.pathname, "https://www.google.com/maps/dir/");
+    assert.equal(link.searchParams.get("destination_place_id"), "ChIJBRpy6fudf4gRADWgBnrQIoU");
+    assert.equal(link.searchParams.get("destination"), "1674 Whitten Rd, Suite 106, Memphis, TN 38134");
+    assert.equal(link.searchParams.has("origin"), false);
+  }
+  const html = read("press.html");
+  const page = entities(html).find(node => node["@type"] === "WebPage");
+  assert.equal(page.about["@id"], origin + "/#business");
+  assert.ok(page.citation.includes("https://choose901.com/frozen-treats-in-memphis/#scoops"));
+  for (const url of page.citation) assert.ok(html.includes('href="' + url + '"'));
 });

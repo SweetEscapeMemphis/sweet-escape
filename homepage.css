@@ -65,6 +65,9 @@
 .sundae-copy p { max-width: 38ch; margin: 1.25rem 0 1.6rem; color: #634e49; font-size: clamp(1rem, 1.35vw, 1.2rem); line-height: 1.55; }
 .sundae-button { gap: 1.1rem; min-height: 48px; font-family: var(--display-font); }
 .sundae-button:hover, .shop-order:hover { background: #8d2248; }
+.hero-visit { display: flex; flex-wrap: wrap; gap: 0 1rem; align-items: center; margin-top: .7rem; color: #634e49; font-size: .97rem; line-height: 1.4; }
+.hero-visit a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; color: #922149; font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
+.hero-visit a:hover { color: #48262c; }
 .sundae-portrait {
   position: relative;
   isolation: isolate;
@@ -166,6 +169,9 @@
   .specialty-photos { height: clamp(160px, 46vw, 220px); }
   .sundae-portrait figcaption { margin-top: .1rem; }
   .sundae-copy { text-align: center; }
+  .sweet-chat-launcher { padding: 6px; min-width: 48px; min-height: 48px; justify-content: center; }
+  .sweet-chat-launcher > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hero-visit { justify-content: center; margin-top: .35rem; }
   .sundae-copy h1 { max-width: 18ch; margin-inline: auto; font-size: clamp(2.1rem, 8.2vw, 3rem); }
   .sundae-copy p { margin: .8rem auto 1rem; font-size: 1rem; }
   .case-heading { align-items: center; }
@@ -234,4 +240,12 @@
   .sundae-film-copy { text-align: center; }
   .sundae-film-copy p { display: none; }
   .sundae-film-cta { margin-top: .55rem; min-height: 44px; padding-block: .55rem; }
+}
+
+@media (max-width: 359px) {
+  .shop-nav { gap: .65rem; font-size: .85rem; }
+  .shop-nav .shop-order { padding-inline: .7rem; white-space: nowrap; }
+  .sundae-copy h1 { font-size: 1.78rem; }
+  .sundae-copy p { text-wrap: balance; }
+  .sundae-copy .sundae-button { padding-inline: .75rem; gap: .45rem; font-size: .93rem; }
 }
