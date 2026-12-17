@@ -11,6 +11,7 @@
   const message = document.querySelector('#stock-message');
   const retry = document.querySelector('#retry-stock');
   const pickup = document.querySelector('#pickup');
+  const pickupLink = document.querySelector('#continue-pickup');
   const stockStore = window.SweetEscapeStock;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -65,6 +66,7 @@
     baseStill.alt = '';
     clearScoop();
     art.dataset.base = button.dataset.base;
+    pickupLink.href = `https://www.doordash.com/store/52781043/item/${button.dataset.doordashItem}?should_navigate_to_store=true&utm_source=in_app_share`;
     document.querySelector('#base-name').textContent = button.textContent.trim();
     baseStep.hidden = true;
     scoopStep.hidden = false;
