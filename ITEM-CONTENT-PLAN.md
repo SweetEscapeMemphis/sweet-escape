@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2026-12-17 PM: Two Memphis Patents, Two Ways to Keep Ice Cream Cold. Historical cabinet designs, not a menu, processing, or inventory story.
+- Item coverage ledger: existing hand-dipped scoop service and live menu only. Current label, nutrition, ingredient, facility, equipment, handling, and cross-contact cautions retained. No new item or stock claim. See research/memphis-ice-cream-cabinet-sources.md.
+
 - [x] 2026-12-17 AM: From Tom Lee Park’s Fire Pit Friday to a S’mores Sundae. Recent event planning and a distinct home serving idea, not a stock or catalog guide.
 - Item coverage ledger: existing Brownie Sundae format only (/specialties/brownie-base/), explicitly separate from the event and homemade sundae. Existing scoop catalog and live menu, with current component and scoop labels, nutrition, facility, equipment, handling, and cross-contact cautions. No new item page, stock change, or partnership. See research/tom-lee-fire-pit-sources.md.
 
