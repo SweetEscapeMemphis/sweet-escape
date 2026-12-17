@@ -120,4 +120,5 @@ export const articleRelations = {
   "wiles-smith-memphis-milkshake-mixing-cup": local("milkshakes", { place: "memphis-tn", priority: 18 }),
   "collierville-town-square-ice-cream-history": local("scoops", { priority: 18 }),
   "memphis-1914-wedding-book-ice-cream": local("scoops", { place: "memphis-tn", priority: 18 }),
+  "tom-lee-park-fire-pit-friday-smores-sundae": local("specialties", { place: "memphis-tn", priority: 18 }),
 };

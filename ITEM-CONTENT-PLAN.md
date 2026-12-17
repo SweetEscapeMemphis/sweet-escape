@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2026-12-17 AM: From Tom Lee Park’s Fire Pit Friday to a S’mores Sundae. Recent event planning and a distinct home serving idea, not a stock or catalog guide.
+- Item coverage ledger: existing Brownie Sundae format only (/specialties/brownie-base/), explicitly separate from the event and homemade sundae. Existing scoop catalog and live menu, with current component and scoop labels, nutrition, facility, equipment, handling, and cross-contact cautions. No new item page, stock change, or partnership. See research/tom-lee-fire-pit-sources.md.
+
 - [x] 2026-12-16 PM: The Ice Cream Ad Inside a 1914 Memphis Wedding Book. Memphis print and serving history, not an availability or formulation story.
 - Item coverage ledger: existing hand-dipped service and live menu, with nutrition, current label, facility, equipment, handling and cross-contact cautions. No new item or stock changes. See research/memphis-wedding-book-ice-cream-sources.md.
 - [x] 2026-12-16 AM: A Christmas Walk Through Collierville’s Ice Cream History. Timely Collierville outing and documented dairy history, not a menu or inventory story.
