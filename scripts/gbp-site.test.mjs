@@ -38,7 +38,7 @@ const entities = (html) => [...html.matchAll(/<script type="application\/ld\+jso
     return payload["@graph"] ?? [payload];
   });
 
-test("the live menu and the seven catalog items refer to the same storefront", () => {
+test("the live menu links seven catalog items and two shop-confirmed specialties to the same storefront", () => {
   const home = entities(read("index.html")).find((node) => node["@type"] === "IceCreamShop");
   assert.equal(home["@id"], `${origin}/#business`);
   assert.equal(home.address.streetAddress, "1674 Whitten Rd, Suite 106");
@@ -46,8 +46,22 @@ test("the live menu and the seven catalog items refer to the same storefront", (
   const menu = entities(stock).find((node) => node["@type"] === "Menu");
   assert.equal(menu["@id"], home.hasMenu["@id"]);
   const refs = menu.hasMenuSection.flatMap((section) => section.hasMenuItem || []);
-  assert.equal(new Set(refs.map((ref) => ref["@id"])).size, 7);
-  for (const ref of refs) {
+  assert.equal(new Set(refs.map((ref) => ref["@id"])).size, 9);
+  const inquiries = refs.filter(ref => ref["@type"] === "MenuItem");
+  assert.deepEqual(inquiries.map(ref => ref.name), ["Ice Cream Cake", "Rose Cone"]);
+  const specialties = read("specialties.html");
+  for (const ref of inquiries) {
+    const link = new URL(ref.url);
+    assert.equal(ref["@id"], link.href);
+    assert.equal(link.origin + link.pathname, origin + "/specialties.html");
+    assert.ok(stock.includes('href="/specialties.html' + link.hash + '">' + ref.name + '</a>'));
+    const article = specialties.split('<article id="' + link.hash.slice(1) + '">')[1].split('</article>')[0];
+    assert.ok(article.includes('<h3>' + ref.name + '</h3>'));
+    assert.equal(ref.offers, undefined);
+  }
+  const catalog = refs.filter(ref => !ref["@type"]);
+  assert.equal(catalog.length, 7);
+  for (const ref of catalog) {
     const href = new URL(ref["@id"]);
     assert.equal(href.origin, origin);
     const details = read(`${href.pathname.slice(1)}index.html`);

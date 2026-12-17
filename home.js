@@ -131,7 +131,7 @@
     if (stockTitle) {
       const count = document.createElement("strong");
       count.textContent = String(total);
-      stockTitle.replaceChildren(count, ` ${noun} in stock`);
+      stockTitle.replaceChildren(count, ` ${noun} on the menu`);
     }
     const section = document.querySelector(".case-today");
     if (!section || !total) return;

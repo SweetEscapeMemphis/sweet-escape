@@ -66,6 +66,12 @@
   scroll-margin-top: 5.25rem;
 }
 
+@media (min-width: 761px) {
+  #stock-list {
+    scroll-margin-top: 12rem;
+  }
+}
+
 .stock-summary {
   display: grid;
   grid-auto-flow: column;
@@ -109,11 +115,54 @@
   text-transform: uppercase;
 }
 
+.stock-check,
+.stock-alert-catalog {
+  max-width: 1320px;
+  margin-inline: auto;
+}
+
+.stock-check {
+  padding: .85rem 1rem;
+  background: #f5edff;
+  color: #503748;
+  border-radius: .85rem;
+  line-height: 1.5;
+}
+
+.stock-check p {
+  margin: 0;
+}
+
 .stock-updated {
-  min-height: 1.5em;
-  min-height: 1.5rem;
-  margin-top: 1rem !important;
-  font-size: 0.85rem !important;
+  font-weight: 750;
+}
+
+.stock-check a,
+.stock-feedback a {
+  color: #88203f;
+  font-weight: 750;
+  text-underline-offset: .2em;
+}
+
+.stock-check a[href^="tel:"] {
+  white-space: nowrap;
+}
+
+.stock-feedback {
+  margin-top: 2rem;
+  border-top: 1px solid #d9c8ee;
+  padding-top: 1.25rem;
+}
+
+.stock-feedback h3,
+.stock-feedback p {
+  margin: 0 0 .5rem;
+}
+
+.stock-feedback a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .stock-browser {
@@ -341,7 +390,7 @@
 }
 
 .stock-alert-catalog {
-  margin: 0.9rem 0;
+  margin-block: 0.9rem;
 }
 
 html:not(.restock-enabled) .stock-alert-hint {

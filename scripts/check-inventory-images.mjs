@@ -13,19 +13,23 @@ for (const all of [false, true]) {
     querySelector(selector) { if (!nodes.has(selector)) nodes.set(selector, element()); return nodes.get(selector); },
     createElement: element,
   }, Intl, Date });
-  for (const file of ['flavors', 'yogurt-flavors', 'gelato-flavors']) {
+  for (const file of ['flavors', 'yogurt-flavors', 'gelato-flavors', 'specialty-items']) {
     vm.runInContext(fs.readFileSync(path.join(root, 'data', `${file}.js`), 'utf8'), context);
   }
   const stock = JSON.parse(fs.readFileSync(path.join(root, 'data/stock.json'), 'utf8'));
-  window.SweetEscapeStock = {
-    load: async () => stock,
-    idsFor: (value, key, ids) => new Set(ids.filter(id => all || value[key] === '*' || value[key].includes(id))),
+  vm.runInContext(fs.readFileSync(path.join(root, 'stock-store.js'), 'utf8'), context);
+  const catalogs = {
+    scoops: window.SWEET_ESCAPE_FLAVORS.flavors,
+    yogurt: window.SWEET_ESCAPE_YOGURT_FLAVORS.flavors,
+    gelato: window.SWEET_ESCAPE_GELATO_FLAVORS.flavors,
+    specialties: window.SWEET_ESCAPE_SPECIALTIES.items,
   };
+  if (all) for (const key of Object.keys(catalogs)) stock[key] = '*';
+  window.SweetEscapeStock.load = async () => window.SweetEscapeStock.normalize(stock);
   await vm.runInContext(fs.readFileSync(path.join(root, 'stock-page.js'), 'utf8'), context);
   const cards = nodes.get('#stock-grid').children.filter(node => node.className === 'stock-card');
-  const expected = ['scoops', 'yogurt', 'gelato'].reduce((count, key, index) => {
-    const catalog = Object.values(window).filter(value => value.flavors)[index].flavors;
-    return count + catalog.filter(item => all || stock[key] === '*' || stock[key].includes(item.id)).length;
+  const expected = Object.entries(catalogs).reduce((count, [key, catalog]) => {
+    return count + catalog.filter(item => stock[key] === '*' || stock[key]?.includes(item.id)).length;
   }, 0);
   assert.equal(cards.length, expected);
   let checked = 0;

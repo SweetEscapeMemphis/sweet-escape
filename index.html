@@ -49,7 +49,7 @@
     <script defer src="data/gelato-flavors.js?v=20260827-3"></script>
     <script defer src="data/specialty-items.js?v=1"></script>
     <script defer src="stock-store.js?v=20261211-catalog"></script>
-    <script defer src="home.js?v=20261211-sundae-motion"></script>
+    <script defer src="home.js?v=20261217-menu"></script>
     <script defer src="analytics.js?v=20261216-west"></script>
     <script defer src="chat.js?v=20261202-dietary-safe" data-sweet-chat></script>
       <link rel="stylesheet" href="/preferred-source.css?v=20261209-qa">
@@ -77,7 +77,7 @@
         <details class="shop-menu">
           <summary><span class="menu-lines" aria-hidden="true"></span>Menu</summary>
           <div class="shop-menu-links">
-            <a href="stock.html">In stock today</a>
+            <a href="stock.html">Latest menu</a>
             <a href="flavors.html#flavors">Scoop flavors</a>
             <a href="yogurt.html">Frozen yogurt</a>
             <a href="specialties.html">Sundaes &amp; specialties</a>
@@ -101,7 +101,7 @@
           <div class="sundae-copy">
             <h1 id="home-title">Memphis ice cream <span>&amp; warm sundaes</span></h1>
             <p>Top a warm Cookie Dough Sundae with hand-dipped ice cream or swirl your own frozen yogurt.</p>
-            <a class="sundae-button" href="stock.html" data-track="view_scoop_flavors">See today’s flavors <span aria-hidden="true">→</span></a>
+            <a class="sundae-button" href="stock.html" data-track="view_scoop_flavors">See our flavors <span aria-hidden="true">→</span></a>
             <div class="hero-visit">
               <a href="https://www.google.com/maps/dir/?api=1&amp;destination=1674%20Whitten%20Rd%2C%20Suite%20106%2C%20Memphis%2C%20TN%2038134&amp;destination_place_id=ChIJBRpy6fudf4gRADWgBnrQIoU" target="_blank" rel="noopener noreferrer" aria-label="Get directions to 1674 Whitten Rd, Suite 106 in Google Maps">
                 <svg width="17" height="20" viewBox="0 0 20 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 9c0 6-8 13-8 13S2 15 2 9a8 8 0 1 1 16 0Z"/><circle cx="10" cy="9" r="2.75"/></svg>
@@ -128,7 +128,7 @@
 
       <section class="case-today" id="favorites" aria-labelledby="favorites-title" hidden>
         <div class="case-heading">
-          <h2 id="favorites-title">In the case today</h2>
+          <h2 id="favorites-title">From our latest menu</h2>
           <a href="stock.html" class="case-link"><span data-stock-cta>See all treats</span> <span aria-hidden="true">→</span></a>
         </div>
         <div class="case-grid" data-case-items></div>
@@ -248,7 +248,7 @@
       <section class="menu-band" aria-labelledby="menu-band-title">
         <div class="menu-band-copy" data-reveal>
           <p class="eyebrow">There is more in the case</p>
-          <h2 id="menu-band-title">See today’s menu</h2>
+          <h2 id="menu-band-title">See our menu</h2>
           <p>
             From classic vanilla to tart sorbets, cake-filled scoops, minty favorites,
             and no-sugar-added choices, your next order is waiting.

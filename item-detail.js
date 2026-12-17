@@ -19,12 +19,12 @@
       }
       const available = groupStock === "*" || (Array.isArray(groupStock) && groupStock.includes(itemId));
       status.textContent = available
-        ? "Listed on today’s published menu"
-        : "Not listed on today’s published menu";
+        ? "Listed on the latest published menu"
+        : "Not listed on the latest published menu";
       status.classList.remove("is-available", "is-unavailable");
       status.classList.add(available ? "is-available" : "is-unavailable");
     })
     .catch(() => {
-      status.textContent = "Check today’s menu for current availability";
+      status.textContent = "Check with the shop for current availability";
     });
 })();

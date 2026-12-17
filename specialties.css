@@ -111,6 +111,37 @@
   box-shadow: 10px 10px 0 #dff5ff;
 }
 
+.specialty-inquiries {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background: #fff5f8;
+}
+
+.specialty-inquiries article {
+  scroll-margin-top: 6rem;
+}
+
+@media (min-width: 761px) {
+  .specialty-inquiries article {
+    scroll-margin-top: 12rem;
+  }
+}
+
+.specialty-inquiries h3 {
+  margin: 0 0 .6rem;
+  font: 700 clamp(1.75rem, 3vw, 2.6rem)/1.05 var(--display-font);
+  color: #88203f;
+}
+
+.specialty-inquiries p {
+  margin: 0;
+  color: #503748;
+  line-height: 1.55;
+}
+
 .specialty-image {
   aspect-ratio: 4 / 3;
   overflow: hidden;

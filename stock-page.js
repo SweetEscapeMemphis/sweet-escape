@@ -6,7 +6,7 @@
   const stock = publishedStock && { ...publishedStock, ...draft };
   const items = stockStore?.availableItems(stock);
   if (!items) {
-    document.querySelector("#stock-updated").textContent = "Current availability couldn’t load. Please check back shortly or call the shop.";
+    document.querySelector("#stock-updated").textContent = "The menu couldn’t load. Try again in a few minutes.";
     return;
   }
   const grid = document.querySelector("#stock-grid");
@@ -35,9 +35,16 @@
   document.querySelector("#stock-gelato-count").textContent = String(items.filter((item) => item.type === "Gelato").length);
   document.querySelector("#stock-specialty-count").textContent = String(items.filter((item) => item.type === "Specialties").length);
   document.querySelector("#stock-specialty-summary").hidden = stock.specialties === undefined;
-  document.querySelector("#stock-updated").textContent = draft ? "Stock Manager preview" : stock.updatedAt
-    ? `Availability updated ${formatDate(stock.updatedAt)}.`
-    : "Availability is ready to browse.";
+  // Use the shop's local date even if the visitor is in a different time zone.
+  const now = new Date();
+  const updated = new Date(stock.updatedAt || NaN);
+  const dated = Number.isFinite(updated.getTime()) && updated <= now;
+  const memphisDay = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago" });
+  const today = dated && memphisDay.format(updated) === memphisDay.format(now);
+  document.querySelector("#stock-updated").textContent = draft ? "Stock Manager preview"
+    : !dated ? "The update time is unavailable. Today’s selection may differ."
+    : today ? `Updated today at ${formatTime(updated)}.`
+    : `Last updated ${formatDate(updated)}. Today’s selection may differ.`;
 
   buildTabs();
   render();
@@ -89,9 +96,21 @@
     if (!filtered.length) {
       const empty = document.createElement("p");
       empty.className = "stock-empty";
-      empty.textContent = items.length
-        ? "No in-stock items match that search."
-        : "No items are marked in stock right now. Please check back soon.";
+      const special = /\b(cakes?|roses?|rose cones?)\b/.test(state.query);
+      if (special) {
+        const cake = /\bcakes?\b/.test(state.query);
+        const link = document.createElement("a");
+        link.href = cake ? "/specialties.html#ice-cream-cake" : "/specialties.html#rose-cone";
+        link.textContent = cake ? "Ice Cream Cake" : "Rose Cone";
+        const call = document.createElement("a");
+        call.href = "tel:+19017185812";
+        call.textContent = "(901) 718-5812";
+        empty.append("For ", link, " availability, call ", call, ".");
+      } else {
+        empty.textContent = items.length
+          ? "No items match that search in this menu."
+          : "No items are listed. Please check back soon.";
+      }
       grid.append(empty);
       return;
     }
@@ -121,7 +140,7 @@
           <img src="${escapeHTML(item.image)}"${item.srcset ? ` srcset="${escapeHTML(item.srcset)}" sizes="(max-width: 720px) 42vw, 210px"` : ""} alt="${escapeHTML(item.name)}" width="${item.width}" height="${item.height}" loading="lazy" decoding="async">
         </div>
         <div class="stock-card-copy">
-          <span class="stock-status"><i aria-hidden="true"></i>In stock</span>
+          <span class="stock-status">${draft ? "Preview" : today ? '<i aria-hidden="true"></i>In stock' : "On latest menu"}</span>
           <h3>${escapeHTML(item.name)}</h3>
           <p>${escapeHTML(item.type)} · ${escapeHTML(item.category)}</p>
           ${item.type === "Yogurt" ? `<p class="stock-card-pairing${partners ? " has-twist" : ""}">${escapeHTML(pairing)}</p>` : ""}
@@ -161,16 +180,19 @@
     return guide;
   }
 
-  function formatDate(value) {
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return "recently";
+  function formatTime(date) {
     return new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Chicago", hour: "numeric", minute: "2-digit", timeZoneName: "short",
+    }).format(date);
+  }
+
+  function formatDate(date) {
+    return new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Chicago",
       month: "short",
       day: "numeric",
       year: "numeric",
-      hour: "numeric",
-      minute: "2-digit",
-    }).format(date);
+    }).format(date) + " at " + formatTime(date);
   }
 
   function escapeHTML(value) {
