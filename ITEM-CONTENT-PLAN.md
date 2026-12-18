@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2026-12-18 PM: How Fortune’s Took Frozen Desserts to the Curb in Memphis. Memphis curb service and frozen-dessert retail history, not a product or stock article.
+- Item coverage ledger: verified hand-dipped scoop category, live menu, and Whitten Road visit card; directs readers to current nutrition, ingredients, labels, facility, shared equipment, handling and cross-contact information. No Fortune’s relationship, product match, or stock claim. See research/fortunes-curbside-ice-cream-sources.md.
+
 - [x] 2026-12-18 AM: Hickory Hill’s Pancake Breakfast and Three Pancake Desserts. Memphis Parks outing and at-home plating; not an inventory story.
 - Item coverage ledger: existing hand-dipped scoop service, live menu, and current label, nutrient, ingredient, facility, equipment, handling and cross-contact cautions. No pancake product, stock change, or event affiliation. See research/hickory-hill-pancake-sources.md.
 

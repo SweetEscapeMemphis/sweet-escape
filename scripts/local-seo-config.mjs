@@ -123,4 +123,5 @@ export const articleRelations = {
   "tom-lee-park-fire-pit-friday-smores-sundae": local("specialties", { place: "memphis-tn", priority: 18 }),
   "memphis-ice-cream-cabinet-patents": local("scoops", { place: "memphis-tn", priority: 18 }),
   "hickory-hill-pancakes-santa-ice-cream": local("scoops", { place: "memphis-tn", priority: 18 }),
+  "fortunes-memphis-curbside-ice-cream-history": local("scoops", { place: "memphis-tn", priority: 18 }),
 };
