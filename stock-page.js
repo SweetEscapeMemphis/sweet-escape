@@ -80,6 +80,9 @@
   function render() {
     const yogurtNameQuery = state.query.match(/^(?:frozen yogurt|froyo) (.+)$|^(.+) (?:frozen yogurt|froyo)$/);
     const qualifiedYogurtName = yogurtNameQuery?.[1] || yogurtNameQuery?.[2] || "";
+    // “Ice cream cake” is a dessert inquiry, not a scoop-name qualifier.
+    const categoryFirstQuery = /^ice cream cakes?$/.test(state.query)
+      ? null : state.query.match(/^(ice cream|gelato|sorbetto|sorbet) (.+)$/);
     const filtered = items.filter((item) => {
       const matchesType = state.type === "All" || item.type === state.type;
       const yogurtAliases = item.type === "Yogurt" && ["Yogurt", "Nonfat", "No Sugar Added"].includes(item.category)
@@ -89,7 +92,10 @@
         normalizeSearch(`${item.name} ${item.category} ${item.type}${yogurtAliases}`).includes(state.query);
       const matchesQualifiedYogurt = Boolean(yogurtAliases && qualifiedYogurtName &&
         normalizeSearch(item.name).includes(qualifiedYogurtName));
-      return matchesType && (matchesQuery || matchesQualifiedYogurt);
+      const matchesCategoryFirst = Boolean(categoryFirstQuery &&
+        normalizeSearch(item.category) === categoryFirstQuery[1] &&
+        normalizeSearch(item.name).includes(categoryFirstQuery[2]));
+      return matchesType && (matchesQuery || matchesQualifiedYogurt || matchesCategoryFirst);
     });
 
     grid.innerHTML = "";
@@ -110,6 +116,12 @@
         empty.textContent = items.length
           ? "No items match that search in this menu."
           : "No items are listed. Please check back soon.";
+        if (items.length && /\bmilkshakes?\b/.test(state.query)) {
+          const link = document.createElement("a");
+          link.href = "/milkshakes.html";
+          link.textContent = "See the milkshakes menu";
+          empty.append(" ", link, ".");
+        }
       }
       grid.append(empty);
       return;
