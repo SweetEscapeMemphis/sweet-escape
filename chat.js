@@ -23,7 +23,9 @@
     SWEET_ESCAPE_GELATO_FLAVORS: "data/gelato-flavors.js?v=20260827-3",
   };
   let catalogPromise;
+  const STOCK_CACHE_MS = 60_000;
   let stockPromise;
+  let cachedStock = null;
   let lastFocusedElement = null;
 
   const root = element("aside", "sweet-chat");
@@ -90,7 +92,7 @@
   document.body.append(root);
 
   addBotMessage([
-    textPart("Hi! I can help with today’s menu, flavors, hours, directions, and store details."),
+    textPart("Hi! I can help with the latest menu, flavors, hours, directions, and store details."),
   ]);
 
   launcher.addEventListener("click", () => setOpen(panel.hidden));
@@ -204,8 +206,8 @@
     });
     const total = counts.reduce((sum, count) => sum + count, 0);
     return [
-      textPart(`Today’s published menu lists ${total} flavors: ${counts[0]} scoop flavors, ${counts[1]} frozen yogurt choices, and ${counts[2]} gelato or sorbetto choices.`),
-      linkPart("See the live menu", "stock.html"),
+      textPart(`The latest published menu lists ${total} flavors: ${counts[0]} scoop flavors, ${counts[1]} frozen yogurt choices, and ${counts[2]} gelato or sorbetto choices. Flavors can change.`),
+      linkPart("See the latest menu", "stock.html"),
     ];
   }
 
@@ -240,8 +242,8 @@
     if (!best.length) {
       if (dietaryQuery) {
         return [
-          textPart("I don’t see a matching choice on today’s published menu. Availability and labels can change, so please check the live menu or call us before visiting."),
-          linkPart("Check today’s menu", "stock.html"),
+          textPart("I don’t see a matching choice on the latest published menu. Availability and labels can change, so please see the latest menu or call us before visiting."),
+          linkPart("See the latest menu", "stock.html"),
           linkPart("Call the shop", STORE.phoneHref),
         ];
       }
@@ -255,8 +257,8 @@
       return sharedName ? `${flavor.name} (${group.label})` : flavor.name;
     });
     const lead = names.length === 1
-      ? `${names[0]} is on today’s published menu.`
-      : `I found these on today’s published menu: ${formatList(names)}.`;
+      ? `${names[0]} is on the latest published menu.`
+      : `I found these on the latest published menu: ${formatList(names)}.`;
     const firstName = best[0].flavor.name;
     const details = best.flatMap(({ flavor, group }, index) =>
       flavor.name === firstName
@@ -266,7 +268,7 @@
     return [
       textPart(lead),
       ...details,
-      linkPart("See everything in stock", "stock.html"),
+      linkPart("See the latest menu", "stock.html"),
     ];
   }
 
@@ -297,16 +299,16 @@
     if (new Set(all.map(({ group }) => group.key)).size < 2) return null;
     const group = GROUPS.find(({ key }) => key === qualifiers[0]);
     const choices = group ? all.filter(({ group: itemGroup }) => itemGroup.key === group.key) : all;
-    const menu = linkPart("See everything in stock", "stock.html");
+    const menu = linkPart("See the latest menu", "stock.html");
     const listed = choices.filter(({ available }) => available);
     if (!listed.length) {
-      if (group) return [textPart(`${all[0].flavor.name} is not listed as a ${group.label} on today’s published menu.`), menu];
-      return [textPart(`${all[0].flavor.name} is not listed on today’s published menu.`), menu];
+      if (group) return [textPart(`${all[0].flavor.name} is not listed as a ${group.label} on the latest published menu.`), menu];
+      return [textPart(`${all[0].flavor.name} is not listed on the latest published menu.`), menu];
     }
     const label = ({ flavor, group: itemGroup }) => `${flavor.name} (${itemGroup.label})`;
     const lead = listed.length === 1
-      ? `${label(listed[0])} is on today’s published menu.`
-      : `I found these on today’s published menu: ${formatList(listed.map(label))}.`;
+      ? `${label(listed[0])} is on the latest published menu.`
+      : `I found these on the latest published menu: ${formatList(listed.map(label))}.`;
     return [textPart(lead), ...listed.map((item) => linkPart(label(item), `${item.group.path}/${item.flavor.id}/`)), menu];
   }
 
@@ -317,15 +319,22 @@
   }
 
   function loadStock() {
+    if (cachedStock && Date.now() < cachedStock.expiresAt) {
+      return Promise.resolve(cachedStock.data);
+    }
     if (!stockPromise) {
       stockPromise = fetch(`${ROOT_PATH}data/stock.json`, { cache: "no-store" })
         .then((response) => {
           if (!response.ok) throw new Error("Stock unavailable");
           return response.json();
-        }).catch(() => {
-          stockPromise = null;
-          return null;
-        });
+        })
+        .then((data) => {
+          if (!validStock(data)) return null;
+          cachedStock = { data, expiresAt: Date.now() + STOCK_CACHE_MS };
+          return data;
+        })
+        .catch(() => null)
+        .finally(() => { stockPromise = null; });
     }
     return stockPromise;
   }
@@ -354,7 +363,7 @@
 
   function unverifiedMenu() {
     return [textPart("I can’t verify the current published menu. Please check the menu or call the shop."),
-      linkPart("See the live menu", "stock.html"), linkPart("Call the shop", STORE.phoneHref)];
+      linkPart("See the latest menu", "stock.html"), linkPart("Call the shop", STORE.phoneHref)];
   }
 
   function availableIds(stock, groupKey, flavors) {
@@ -364,8 +373,8 @@
 
   function fallbackAnswer() {
     return [
-      textPart("I can help with today’s menu, flavor searches, hours, directions, rewards, or allergy information. For anything else, our team is happy to help by phone."),
-      linkPart("See today’s menu", "stock.html"),
+      textPart("I can help with the latest menu, flavor searches, hours, directions, rewards, or allergy information. For anything else, our team is happy to help by phone."),
+      linkPart("See the latest menu", "stock.html"),
       linkPart(`Call ${STORE.phoneLabel}`, STORE.phoneHref),
     ];
   }
