@@ -32,7 +32,7 @@
     <meta name="twitter:description" content="Plan a visit to Sweet Escape at 1674 Whitten Rd, Suite 106 in Memphis.">
     <meta name="twitter:image" content="https://www.sweetescapememphis.com/assets/scoops/cookie-dough.webp">
     <link rel="stylesheet" href="home.css?v=20261209-local-seo">
-    <link rel="stylesheet" href="visit.css?v=20261216-routes">
+    <link rel="stylesheet" href="visit.css?v=20261217-holiday">
     <link rel="stylesheet" href="site-actions.css?v=20261209-local-seo">
     <script defer src="analytics.js?v=20261216-west"></script>
   <link rel="stylesheet" href="/breadcrumbs.css?v=20261027-1"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.sweetescapememphis.com/"},{"@type":"ListItem","position":2,"name":"Visit","item":"https://www.sweetescapememphis.com/visit.html"}],"@id":"https://www.sweetescapememphis.com/visit.html#breadcrumb"}</script>    <link rel="stylesheet" href="/preferred-source.css?v=20261031-1">
@@ -104,6 +104,26 @@
             ice cream, self-serve frozen yogurt, gelato, sorbet, milkshakes, toppings,
             and loaded treats.
           </p>
+          <aside id="year-end-offer" aria-labelledby="year-end-title" hidden>
+            <h2 id="year-end-title">Year-end specials · Dec 21–31, 2026</h2>
+            <p><strong>99¢</strong><span>One scoop in a cake cone <b>11 AM–3 PM</b></span></p>
+            <p><strong>$3.99</strong><span>Cookie ice cream sandwich <b>All day</b></span></p>
+          </aside>
+          <script>
+            // End at closing time in Memphis, including on a page left open overnight.
+            (function () {
+              const offer = document.getElementById("year-end-offer");
+              const closingTime = Date.parse("2026-12-31T22:00:00-06:00");
+              function updateOffer() {
+                offer.hidden = Date.now() >= closingTime;
+              }
+              updateOffer();
+              if (!offer.hidden) {
+                window.setTimeout(updateOffer, Math.max(0, closingTime - Date.now()));
+                window.addEventListener("pageshow", updateOffer);
+              }
+            })();
+          </script>
           <div class="visit-actions">
             <a
               class="home-button primary"

@@ -392,3 +392,33 @@
   #directions .visit-checklist { gap: .6rem; }
   #directions .visit-checklist a { padding: .85rem 2.5rem .85rem 1rem; }
 }
+
+#year-end-offer {
+  margin-top: 1.25rem;
+  padding: 1rem 1.15rem;
+  max-width: 36rem;
+  background: #fff0f3;
+  color: #472038;
+  border-left: 4px solid #bd3058;
+  border-radius: 0 1rem 1rem 0;
+}
+#year-end-offer h2 {
+  margin: 0 0 .5rem;
+  font: 700 clamp(1rem, 2vw, 1.24rem)/1.25 Georgia, serif;
+}
+#year-end-offer p {
+  display: grid;
+  grid-template-columns: 4.2rem 1fr;
+  align-items: baseline;
+  margin: .25rem 0 0;
+  font-weight: 600;
+  line-height: 1.4;
+}
+#year-end-offer strong { font-size: 1.4rem; color: #a72d52; }
+#year-end-offer b { color: #912549; white-space: nowrap; }
+.visit-hero:has(#year-end-offer:not([hidden])) .visit-actions { margin-top: 1.25rem; }
+@media (max-width: 640px) {
+  .visit-hero:has(#year-end-offer:not([hidden])) { padding-block: 1.5rem; }
+  #year-end-offer b { display: block; }
+  #year-end-offer p { grid-template-columns: 3.85rem 1fr; }
+}
