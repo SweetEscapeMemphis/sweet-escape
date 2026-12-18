@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2026-12-18 AM: Hickory Hill’s Pancake Breakfast and Three Pancake Desserts. Memphis Parks outing and at-home plating; not an inventory story.
+- Item coverage ledger: existing hand-dipped scoop service, live menu, and current label, nutrient, ingredient, facility, equipment, handling and cross-contact cautions. No pancake product, stock change, or event affiliation. See research/hickory-hill-pancake-sources.md.
+
 - [x] 2026-12-17 PM: Two Memphis Patents, Two Ways to Keep Ice Cream Cold. Historical cabinet designs, not a menu, processing, or inventory story.
 - Item coverage ledger: existing hand-dipped scoop service and live menu only. Current label, nutrition, ingredient, facility, equipment, handling, and cross-contact cautions retained. No new item or stock claim. See research/memphis-ice-cream-cabinet-sources.md.
 
