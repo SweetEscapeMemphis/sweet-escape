@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2026-12-19 AM: Memphis Botanic Garden’s Holiday Lights and Ice Cream With Herbs. Local garden programming and home flavoring methods, not an inventory story.
+- Item coverage ledger: existing hand-dipped scoop category, live menu, and Whitten Road visit card. Vanilla Bean is the existing social-preview illustration only; no formula, stock, or equivalence to home recipes. Current ingredient, nutrition, label, facility, handling and cross-contact checks retained. See research/memphis-botanic-herb-ice-cream-sources.md.
+
 - [x] 2026-12-18 PM: How Fortune’s Took Frozen Desserts to the Curb in Memphis. Memphis curb service and frozen-dessert retail history, not a product or stock article.
 - Item coverage ledger: verified hand-dipped scoop category, live menu, and Whitten Road visit card; directs readers to current nutrition, ingredients, labels, facility, shared equipment, handling and cross-contact information. No Fortune’s relationship, product match, or stock claim. See research/fortunes-curbside-ice-cream-sources.md.
 
