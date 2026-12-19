@@ -48,6 +48,13 @@
 
   buildTabs();
   render();
+  // Count actual public renders once, including direct landings. menu_view tracks link clicks.
+  if (!draft && params?.get("preview") !== "yogurt" && typeof window.gtag === "function") {
+    window.gtag("event", "menu_display", {
+      menu_section: state.type.toLowerCase(),
+      menu_freshness: today ? "today" : dated ? "older" : "unknown",
+    });
+  }
   document.querySelector("[data-stock-summary]").hidden = false;
   search.disabled = false;
 
@@ -174,7 +181,7 @@
       container.before(notice);
     }
     if (!yogurtPairs.length) {
-      container.textContent = "No twist combinations listed today.";
+      container.textContent = "No twist combinations on this menu.";
       return guide;
     }
 

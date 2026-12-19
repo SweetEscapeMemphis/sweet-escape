@@ -16,7 +16,9 @@ async function render(updatedAt, { preview = false, failed = false } = {}) {
     if (!nodes.has(id)) nodes.set(id, element());
     return nodes.get(id);
   } };
+  const events = [];
   const window = {
+    gtag: (...args) => events.push(args),
     location: {search: preview ? "?preview=yogurt" : "?type=scoops"},
     SweetEscapeStock: {
       load: async () => failed ? null : { updatedAt },
@@ -30,7 +32,7 @@ async function render(updatedAt, { preview = false, failed = false } = {}) {
     constructor(...args) { super(...(args.length ? args : ["2026-12-17T00:30:00Z"])); }
   }
   await vm.runInNewContext(stockPage, { window, document, Date: Clock, Intl, URLSearchParams });
-  return { message: nodes.get("#stock-updated").textContent,
+  return { events, message: nodes.get("#stock-updated").textContent,
     card: nodes.get("#stock-grid")?.children.find(n => n.className === "stock-card")?.innerHTML };
 }
 
@@ -65,4 +67,29 @@ test("Google menu visitors can call before traveling or leave an honest review a
   assert.match(invitation, /honest feedback/i);
   assert.ok(invitation.includes('href="https://g.page/r/CQA1oAZ60CKFEBM/review"'));
   assert.doesNotMatch(invitation, /discount|reward|5.star|five.star|if you enjoyed/i);
+});
+
+test("a public menu render counts once without search terms, preview or failure", async () => {
+  const today = await render("2026-12-16T23:05:00Z");
+  assert.equal(today.events.length, 1);
+  assert.deepEqual(JSON.parse(JSON.stringify(today.events[0])),
+    ["event", "menu_display", { menu_section: "scoops", menu_freshness: "today" }]);
+  assert.equal((await render(null)).events[0][2].menu_freshness, "unknown");
+  assert.equal((await render("2026-12-14T14:00:00Z")).events[0][2].menu_freshness, "older");
+  for (const options of [{ preview: true }, { failed: true }]) {
+    assert.equal((await render(null, options)).events.length, 0);
+  }
+});
+
+test("the scoop catalog and drive planner lead to the dated menu without claiming daily stock", () => {
+  for (const page of ["stock.html", "flavors.html", "visit.html"]) {
+    const html = read(page);
+    assert.match(html, /cup or (?:a )?waffle cone/i);
+    assert.ok(html.includes('href="tel:+19017185812"'));
+    assert.ok(html.includes("destination_place_id=ChIJBRpy6fudf4gRADWgBnrQIoU"));
+    if (page !== "stock.html") assert.ok(html.includes('href="/stock.html?type=scoops#stock-list"'));
+    assert.doesNotMatch(html, /in stock today|live in-stock menu/i);
+  }
+  assert.ok(read("stock.html").includes('id="stock-list"'));
+  assert.match(read("visit.html"), /up to three flavors/);
 });

@@ -24,7 +24,7 @@
     <meta property="og:locale" content="en_US">
     <meta property="og:site_name" content="Sweet Escape">
     <meta property="og:title" content="Visit Sweet Escape on Whitten Road">
-    <meta property="og:description" content="Get directions, hours, phone details, and today's menu for Sweet Escape in Memphis.">
+    <meta property="og:description" content="Get directions, hours, phone details, and the latest menu for Sweet Escape in Memphis.">
     <meta property="og:url" content="https://www.sweetescapememphis.com/visit.html">
     <meta property="og:image" content="https://www.sweetescapememphis.com/assets/scoops/cookie-dough.webp">
     <meta name="twitter:card" content="summary_large_image">
@@ -34,6 +34,8 @@
     <link rel="stylesheet" href="home.css?v=20261209-local-seo">
     <link rel="stylesheet" href="visit.css?v=20261217-offers">
     <link rel="stylesheet" href="site-actions.css?v=20261209-local-seo">
+    <link rel="stylesheet" href="chat.css?v=20261219-compact">
+    <script defer src="chat.js?v=20261219-shop-offers" data-sweet-chat></script>
     <script defer src="analytics.js?v=20261216-west"></script>
   <link rel="stylesheet" href="/breadcrumbs.css?v=20261027-1"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.sweetescapememphis.com/"},{"@type":"ListItem","position":2,"name":"Visit","item":"https://www.sweetescapememphis.com/visit.html"}],"@id":"https://www.sweetescapememphis.com/visit.html#breadcrumb"}</script>    <link rel="stylesheet" href="/preferred-source.css?v=20261031-1">
     <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
@@ -71,7 +73,7 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.sweetescapememphis.com/#business","@type":"IceCreamShop","name":"Sweet Escape","url":"https://www.sweetescapememphis.com/visit.html","mainEntityOfPage":{"@id":"https://www.sweetescapememphis.com/visit.html#page"},"parentOrganization":{"@id":"https://www.sweetescapememphis.com/#organization"},"telephone":"+19017185812","address":{"@type":"PostalAddress","streetAddress":"1674 Whitten Rd, Suite 106","addressLocality":"Memphis","addressRegion":"TN","postalCode":"38134","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":35.1710184,"longitude":-89.836094},"hasMap":"https://www.google.com/maps/search/?api=1&query=1674%20Whitten%20Rd%2C%20Suite%20106%2C%20Memphis%2C%20TN%2038134&query_place_id=ChIJBRpy6fudf4gRADWgBnrQIoU","sameAs":["https://share.google/4KF1GDH3zOARV0nm1","https://www.yelp.com/biz/sweet-escape-memphis","https://www.restaurantji.com/tn/memphis/sweet-escape-/","https://www.tripadvisor.com/Restaurant_Review-g55197-d34721960-Reviews-Sweet_Escape-Memphis_Tennessee.html"],"image":["https://www.sweetescapememphis.com/assets/specialties/cookie-dough-sundae-photo-20261113.webp","https://www.sweetescapememphis.com/assets/specialties/self-serve-froyo-photo-20261113.webp","https://www.sweetescapememphis.com/assets/specialties/dubai-dream-photo-20261113.webp"],"servesCuisine":["Ice cream","Frozen yogurt","Gelato","Sorbet","Desserts"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"11:00","closes":"22:00"}],"hasMenu":{"@id":"https://www.sweetescapememphis.com/stock.html#menu"}},{"@type":"ContactPage","@id":"https://www.sweetescapememphis.com/visit.html#page","url":"https://www.sweetescapememphis.com/visit.html","name":"Visit our Whitten Road ice cream shop","isPartOf":{"@id":"https://www.sweetescapememphis.com/#website"},"mainEntity":{"@id":"https://www.sweetescapememphis.com/#business"},"breadcrumb":{"@id":"https://www.sweetescapememphis.com/visit.html#breadcrumb"}}]}</script>
     <!-- local-seo:entities:end -->
   </head>
-  <body>
+  <body class="shop-visit-flow">
     <a class="skip-link" href="#main-content">Skip to visit details</a>
 
     <header class="home-topbar" id="top">
@@ -81,7 +83,7 @@
       <nav class="home-nav" aria-label="Primary">
         <a href="/">Home</a>
         <a href="/account/">Account</a>
-        <a href="stock.html">In stock</a>
+        <a href="stock.html">Latest menu</a>
         <a href="flavors.html#flavors">Scoop flavors</a>
         <a href="yogurt.html">Yogurt flavors</a>
         <a href="gelato.html">Gelato</a>
@@ -132,7 +134,7 @@
               rel="noopener noreferrer"
             >Get directions</a>
             <a class="home-button secondary" href="tel:+19017185812">Call (901) 718-5812</a>
-            <a class="text-link" href="stock.html">See today&apos;s flavors <span aria-hidden="true">&#8594;</span></a>
+            <a class="text-link" href="stock.html">See the latest flavors <span aria-hidden="true">&#8594;</span></a>
           </div>
         </div>
 
@@ -187,7 +189,7 @@
               target="_blank"
               rel="noopener noreferrer"
             >Open in Google Maps</a>
-            <a class="home-button secondary" href="stock.html">View current menu</a>
+            <a class="home-button secondary" href="stock.html">View latest menu</a>
           </div>
         </div>
 
@@ -207,17 +209,17 @@
           <p class="visit-section-kicker">At the shop</p>
           <h2 id="experience-title">Build a treat your way</h2>
           <p>
-            Choose a hand-dipped scoop, build self-serve frozen yogurt with toppings,
-            try <a href="/gelato.html">gelato or sorbetto</a>, or ask for a <a href="/milkshakes.html">milkshake</a> or <a href="/specialties.html">warm sundae</a>. The
-            current selection changes, so check the live menu before you head over.
+            Order hand-dipped ice cream in a cup or waffle cone, or pick up to three flavors for a
+            <a href="/milkshakes.html">milkshake</a>. You can also top your own frozen yogurt or try
+            <a href="/gelato.html">gelato or sorbetto</a>.
           </p>
           <p>
-            The Whitten Road shop serves Memphis and is close to Bartlett, making it
-            an easy dessert stop for guests coming from either community.
+            For a <a href="/specialties.html">warm sundae</a>, choose a brownie or cookie dough
+            and pick your scoop. Check the menu date or call before driving over for a particular flavor.
           </p>
         </div>
         <ul class="visit-checklist">
-          <li><a href="/stock.html">Check the live in-stock menu</a> before your visit.</li>
+          <li><a href="/stock.html?type=scoops#stock-list">See the latest scoop menu</a> before your visit.</li>
           <li>Review <a href="/flavors.html#nutrition">nutrition and allergen notes</a> before ordering.</li>
           <li>Call the shop at <a href="tel:+19017185812">(901) 718-5812</a> if you need help planning your order.</li>
         </ul>
@@ -256,7 +258,7 @@
           </details>
           <details>
             <summary>How can I see what is available today?</summary>
-            <p>Open the <a href="stock.html">live in-stock menu</a> for current scoop, yogurt, gelato, and sorbetto flavors.</p>
+            <p>Check the date on our <a href="stock.html#stock-list">latest menu</a>. Flavors can change during the day. <a href="tel:+19017185812">Call (901) 718-5812</a> to confirm a favorite.</p>
           </details>
           <details>
             <summary>Can I get directions on my phone?</summary>
@@ -304,7 +306,7 @@
         <span class="footer-wordmark"><span>Sweet</span> Escape</span>
       </a>
       <nav aria-label="Footer">
-        <a href="stock.html">In stock</a>
+        <a href="stock.html">Latest menu</a>
         <a href="flavors.html#flavors">Scoop flavors</a>
         <a href="yogurt.html">Yogurt</a>
         <a href="gelato.html">Gelato</a>

@@ -325,3 +325,23 @@
     display: none !important;
   }
 }
+
+/* Keep the label available to screen readers without obscuring route and menu text. */
+@media (max-width: 760px) {
+  .shop-visit-flow .sweet-chat-launcher {
+    width: 48px;
+    height: 48px;
+    min-height: 48px;
+    justify-content: center;
+    padding: 6px;
+  }
+
+  .shop-visit-flow .sweet-chat-launcher > span:last-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
