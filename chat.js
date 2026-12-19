@@ -149,6 +149,19 @@
       ];
     }
 
+    const asksAboutShopOffer =
+      /\b(?:year[- ]end (?:specials?|offers?|deals?)|(?:store|shop|special) offers?)\b/.test(normalized) ||
+      /^(?:(?:are there|do you have|what are|whats) )?(?:any |the )?(?:current |todays )?(?:specials|deals|promos|promotions|discounts)(?: today| right now)?$/.test(normalized) ||
+      (/\b(?:cake cones?|cones?|(?:cookie ice cream )?sandwich(?:es)?)\b/.test(normalized) &&
+        /(?:\b99\s*¢|\b99\s*cents?\b|\$\s*(?:0?\.99|3\.99)(?!\d))/.test(question.toLowerCase()));
+    const asksAboutIngredients = matches(normalized, ["allerg", "ingredient", "gluten", "peanut", "nut", "egg", "soy"]);
+    if (asksAboutShopOffer && !asksAboutIngredients && !/\b(?:rewards?|loyalty|points|free scoop)\b/.test(normalized)) {
+      return [
+        textPart("See our Visit page for any posted shop offers, dates, and hours."),
+        linkPart("Check visit details", "visit.html"),
+      ];
+    }
+
     if (matches(normalized, ["hour", "open", "close", "closing", "time"])) {
       return [textPart(STORE.hours), linkPart("Plan your visit", "visit.html")];
     }
