@@ -9,3 +9,54 @@
 #assets .asset-grid .asset-logo{display:grid;place-items:center}
 #assets .asset-grid .asset-logo img{width:min(82%,15rem);height:auto;max-height:82%;object-fit:contain}
 @media(max-width:800px){#assets .asset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Newsroom archive and individual releases */
+#releases { scroll-margin-top: 7rem; }
+.release-listing time, .release-dateline { color: #8f2653; font-weight: 700; }
+.release-listing h3 { margin: .55rem 0; font: 700 clamp(1.45rem, 3vw, 2rem)/1.17 Georgia, serif; }
+.release-listing h3 a { text-decoration-thickness: 1px; text-underline-offset: .16em; }
+.release-listing p { font-size: 1.08rem; }
+.release-story { width: min(1060px, calc(100% - 40px)); margin: clamp(2.6rem, 5vw, 4.5rem) auto 5rem; }
+.release-dateline { display: flex; align-items: baseline; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: .94rem; }
+.release-story h1 {
+  max-width: 28ch;
+  margin: .8rem 0 0;
+  font: 700 clamp(2.12rem, 5.2vw, 4.25rem)/1.07 Georgia, serif;
+  text-wrap: balance;
+  letter-spacing: -.035em;
+}
+.release-body, .release-end {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(240px, 1fr);
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+.release-copy p { font: 1.18rem/1.62 Georgia, serif; margin: 0 0 1.1em; }
+.release-copy p:first-child { font-size: clamp(1.23rem, 1.95vw, 1.43rem); line-height: 1.5; }
+.release-copy strong { font: 800 .86em/1.4 system-ui, sans-serif; }
+.release-copy p a, .release-end a { color: #922349; text-underline-offset: .18em; }
+.release-story figure { align-self: start; margin: 0; text-align: center; }
+.release-story figure a { display: block; border-radius: 1rem; background: #fff0e9; }
+.release-story figure img { width: 100%; aspect-ratio: 1.18; height: auto; object-fit: cover; }
+.release-story figcaption { margin-top: .8rem; font-weight: 700; line-height: 1.4; }
+.release-story figcaption small { font-weight: 400; color: var(--muted); }
+.release-end h2 { margin: 0 0 .65rem; font: 700 1.45rem/1.2 Georgia, serif; }
+.release-end p { margin: 0 0 .8rem; max-width: 58ch; }
+.release-end address { font-style: normal; line-height: 1.8; }
+@media (max-width: 760px) {
+  .release-body, .release-end { grid-template-columns: minmax(0, 1fr); margin-top: 1.5rem; padding-top: 1.5rem; }
+  .release-story .press-actions a, .release-listing .press-actions a { flex: 1 0 100%; text-align: center; }
+  .release-story figure { width: min(100%, 380px); justify-self: center; }
+  .release-page .sweet-chat-launcher { min-width: 48px; padding: 6px; justify-content: center; }
+  .release-page .sweet-chat-launcher > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media print {
+  .release-page .home-topbar, .release-page .site-breadcrumbs, .release-page .press-actions,
+  .release-page .home-footer, .release-page .mobile-action-bar { display: none; }
+  .release-story { width: auto; margin: 0; }
+  .release-story h1 { font-size: 26pt; }
+  .release-story .release-copy p { font-size: 12pt; }
+  .release-body, .release-end { grid-template-columns: 2fr 1fr; gap: 1.25rem; margin-top: 1.25rem; padding-top: 1.25rem; }
+}
