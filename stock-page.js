@@ -109,9 +109,10 @@
     if (!filtered.length) {
       const empty = document.createElement("p");
       empty.className = "stock-empty";
-      const special = /\b(cakes?|roses?|rose cones?)\b/.test(state.query);
+      const dessertQuery = state.query.replace(/\bcake cones?\b/g, " ");
+      const special = /\b(cakes?|roses?|rose cones?)\b/.test(dessertQuery);
       if (special) {
-        const cake = /\bcakes?\b/.test(state.query);
+        const cake = /\bcakes?\b/.test(dessertQuery);
         const link = document.createElement("a");
         link.href = cake ? "/specialties.html#ice-cream-cake" : "/specialties.html#rose-cone";
         link.textContent = cake ? "Ice Cream Cake" : "Rose Cone";
