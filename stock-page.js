@@ -114,7 +114,7 @@
       if (special) {
         const cake = /\bcakes?\b/.test(dessertQuery);
         const link = document.createElement("a");
-        link.href = cake ? "/specialties.html#ice-cream-cake" : "/specialties.html#rose-cone";
+        link.href = cake ? "/ice-cream-cakes.html" : "/specialties.html#rose-cone";
         link.textContent = cake ? "Ice Cream Cake" : "Rose Cone";
         const call = document.createElement("a");
         call.href = "tel:+19017185812";
@@ -124,7 +124,15 @@
         empty.textContent = items.length
           ? "No items match that search in this menu."
           : "No items are listed. Please check back soon.";
-        if (items.length && /\bmilkshakes?\b/.test(state.query)) {
+        const sundae = window.SWEET_ESCAPE_SPECIALTIES?.items.find((item) =>
+          item.builderBase && state.query.length >= 4 && normalizeSearch(item.name).startsWith(state.query)
+        );
+        if (sundae) {
+          const link = document.createElement("a");
+          link.href = "/specialties/" + sundae.id + "/";
+          link.textContent = sundae.name;
+          empty.append(" See the ", link, " for pairings and availability.");
+        } else if (items.length && /\bmilkshakes?\b/.test(state.query)) {
           const link = document.createElement("a");
           link.href = "/milkshakes.html";
           link.textContent = "See the milkshakes menu";

@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="sundae-builder.css?v=pickup-link-1">
   <script defer src="data/flavors.js?v=20261113-1"></script>
   <script defer src="stock-store.js?v=20261211-builder-scoops"></script>
-  <script defer src="sundae-builder.js?v=pickup-items-1"></script>
+  <script defer src="sundae-builder.js?v=20261219-base"></script>
 </head>
 <body>
   <header>
@@ -42,12 +42,12 @@
         </figcaption>
         <div id="pickup" hidden>
           <a id="continue-pickup" aria-describedby="pickup-note">Continue to pickup</a>
-          <p id="pickup-note">Select your scoop and choose Pickup on DoorDash.</p>
+          <p id="pickup-note">Confirm availability, select your scoop again and choose Pickup on DoorDash.</p>
         </div>
       </figure>
       <div class="flavor-panel">
         <h2 id="scoop-heading" tabindex="-1">Choose your scoop</h2>
-        <p class="stock-line"><a href="/stock.html?type=scoops#stock-list">In Stock Today</a></p>
+        <p class="stock-line"><a href="/stock.html?type=scoops#stock-list">Latest scoop menu</a></p>
         <label for="find-flavor">Find a flavor</label>
         <input id="find-flavor" type="search" placeholder="Search flavors" autocomplete="off" disabled>
         <p id="stock-message" role="status"></p>

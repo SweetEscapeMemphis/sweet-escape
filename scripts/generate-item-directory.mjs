@@ -10,7 +10,8 @@ const load = (file) => {
   const context = { window: {} };
   vm.createContext(context);
   vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), context);
-  return Object.values(context.window)[0].flavors;
+  const catalog = Object.values(context.window)[0];
+  return catalog.flavors ?? catalog.items;
 };
 const escape = (value) => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const groups = [
@@ -18,13 +19,10 @@ const groups = [
   ["Frozen yogurt and yogurt-menu sorbet", "yogurt", load("data/yogurt-flavors.js")],
   ["Gelato and sorbetto", "gelato", load("data/gelato-flavors.js")],
 ];
-const specialties = [
-  ["Warm cookie dough sundae", "cookie-dough-base"], ["Warm brownie sundae", "brownie-base"], ["Cinnamon Roll Sundae", "cinnamon-roll-sundae"], ["Dubai Dream", "dubai-dream"],
-  ["Ice cream nachos", "ice-cream-nachos"], ["Cookie ice cream sandwich", "cookie-ice-cream-sandwich"], ["Self-serve frozen yogurt", "self-serve-frozen-yogurt"],
-];
+const specialties = load("data/specialty-items.js").map(({ name, id }) => [name, id]);
 const total = groups.reduce((sum, [, , items]) => sum + items.length, 0) + specialties.length;
 const lists = groups.map(([heading, directory, items]) => `<section class="directory-group"><h2>${heading}</h2><p>${items.length} documented items. Open a name for its standalone page, published nutrition or allergen details when available, and product cautions.</p><ul>${items.map((item) => `<li><a href="/${directory}/${encodeURIComponent(item.id)}/">${escape(item.name)}</a><span>${escape(item.category)}</span>${restockButton(directory, item.id, item.name)}</li>`).join("")}</ul></section>`).join("");
-const specialtyList = `<section class="directory-group"><h2>Sweet Escape specialties</h2><p>${specialties.length} documented specialty formats.</p><ul>${specialties.map(([name,id])=>`<li><a href="/specialties/${id}/">${name}</a><span>Specialty</span>${restockButton("specialties", id, name)}</li>`).join("")}</ul></section>`;
+const specialtyList = `<section class="directory-group"><h2>Sweet Escape specialties</h2><p>${specialties.length} documented specialty formats.</p><ul>${specialties.map(([name,id])=>`<li><a href="/specialties/${id}/">${escape(name)}</a><span>Specialty</span>${restockButton("specialties", id, name)}</li>`).join("")}</ul></section>`;
 const html = `<!doctype html>
 <html lang="en"><head><script async src="https://www.googletagmanager.com/gtag/js?id=G-H90X0LXRD3"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-H90X0LXRD3");</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png"><title>Sweet Escape Item Directory | Memphis Dessert Catalog</title><meta name="description" content="Browse ${total} documented Sweet Escape ice cream, frozen yogurt, gelato, sorbetto, and specialty items in one crawlable Memphis dessert directory."><meta name="robots" content="index, follow"><link rel="canonical" href="https://www.sweetescapememphis.com/item-directory.html"><link rel="alternate" type="application/rss+xml" title="Sweet Escape Blog" href="https://www.sweetescapememphis.com/blog/feed.xml"><meta property="og:type" content="website"><meta property="og:site_name" content="Sweet Escape"><meta property="og:title" content="Sweet Escape Item Directory"><meta property="og:description" content="A complete directory of documented Sweet Escape dessert items."><meta property="og:url" content="https://www.sweetescapememphis.com/item-directory.html"><meta property="og:image" content="https://www.sweetescapememphis.com/assets/scoops/cookie-dough.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Sweet Escape Item Directory"><meta name="twitter:description" content="Browse every documented Sweet Escape dessert item."><meta name="twitter:image" content="https://www.sweetescapememphis.com/assets/scoops/cookie-dough.webp"><script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"CollectionPage","name":"Sweet Escape Item Directory","description":`A directory of ${total} documented Sweet Escape dessert items.`,"url":"https://www.sweetescapememphis.com/item-directory.html","isPartOf":{"@type":"WebSite","@id":"https://www.sweetescapememphis.com/#website","name":"Sweet Escape","url":"https://www.sweetescapememphis.com/"}})}</script><link rel="stylesheet" href="/home.css?v=20260903-2"><link rel="stylesheet" href="/blog.css?v=20260921-1"><link rel="stylesheet" href="/item-directory.css?v=20261209-qa"><link rel="stylesheet" href="/site-actions.css?v=20260827-1"><script defer src="/analytics.js?v=20260827-1"></script>    <link rel="stylesheet" href="/preferred-source.css?v=20261031-1">
     ${restockAssets}

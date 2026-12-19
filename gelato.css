@@ -16,16 +16,17 @@
 .gelato-hero-copy {
   position: relative;
   z-index: 2;
-  padding: clamp(4rem, 8vw, 8rem) clamp(1rem, 7vw, 6rem);
+  padding: clamp(2rem, 4vw, 4rem) clamp(1rem, 5vw, 5rem);
 }
 
 .gelato-hero-copy h1 {
-  max-width: 9ch;
+  max-width: 16ch;
+  text-wrap: balance;
   margin: 0;
   color: #e94782;
   font-family: var(--display-font);
-  font-size: clamp(4rem, 8vw, 7.5rem);
-  line-height: 0.9;
+  font-size: clamp(2.8rem, 5vw, 5.2rem);
+  line-height: 1;
 }
 
 @media (max-width: 520px) {
@@ -498,12 +499,12 @@
 
 @media (max-width: 660px) {
   .gelato-hero-copy {
-    padding-top: 4rem;
-    padding-bottom: 3rem;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
   }
 
   .gelato-hero-copy h1 {
-    font-size: clamp(3.6rem, 18vw, 5.4rem);
+    font-size: clamp(2.35rem, 10vw, 3.4rem);
   }
 
   .gelato-hero-scoops {
@@ -562,4 +563,9 @@
   .gelato-card:hover .gelato-image-panel img {
     transform: none;
   }
+}
+
+.gelato-actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+@media (max-width: 980px) {
+  .gelato-actions { justify-content: center; }
 }

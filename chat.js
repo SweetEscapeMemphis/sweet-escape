@@ -174,6 +174,14 @@
       return [textPart(`Call us at ${STORE.phoneLabel}.`), linkPart("Call Sweet Escape", STORE.phoneHref)];
     }
 
+    if (/^(?:peanut butter cookie(?: dough)? sundae|peanut butter cookie dough)$/.test(normalized)) {
+      return [
+        textPart("Our Peanut Butter Cookie Dough Sundae contains peanuts. Ask the shop about ingredients and shared equipment."),
+        linkPart("See the sundae and check the menu", "specialties/peanut-butter-cookie-dough-sundae/"),
+        linkPart("Call the shop", STORE.phoneHref),
+      ];
+    }
+
     if (
       matches(normalized, ["allerg", "ingredient", "gluten", "peanut", "nut", "egg", "soy"]) ||
       /\b(?:milk|dairy)\b/.test(normalized)
@@ -181,6 +189,14 @@
       return [
         textPart("Recipes and labels can change. Check the published nutrition details, then ask our team to verify the current container label before ordering."),
         linkPart("Browse nutrition & allergens", "flavors.html#nutrition"),
+        linkPart("Call the shop", STORE.phoneHref),
+      ];
+    }
+
+    if (/\bice cream cakes?\b(?! cones?\b)|\b(?:birthday|celebration) cake (?:pickup|order|for|prices?)\b|^(?:cakes?|cake pickup)$/.test(normalized)) {
+      return [
+        textPart("Call or stop by with your date and guest count to check cake options, pricing and pickup."),
+        linkPart("Ice cream cakes", "ice-cream-cakes.html"),
         linkPart("Call the shop", STORE.phoneHref),
       ];
     }
@@ -196,7 +212,15 @@
       return [textPart("You can see how Sweet Escape Rewards works on our rewards page."), linkPart("View rewards", "rewards.html")];
     }
 
-    if (matches(normalized, ["special", "cookie", "brownie", "nacho", "dubai", "milkshake"])) {
+    if (/\bmilkshakes?\b/.test(normalized)) {
+      return [textPart("Choose up to three available ice cream flavors for a shake."), linkPart("See milkshake pairings", "milkshakes.html")];
+    }
+
+    if (/\bblondies?\b/.test(normalized)) {
+      return [textPart("Try a blondie with a scoop of ice cream or gelato."), linkPart("Check the Blondie Sundae", "specialties/blondie-sundae/")];
+    }
+
+    if (matches(normalized, ["special", "cookie", "brownie", "nacho", "dubai", "sundae"])) {
       const flavorResult = await flavorAnswer(question);
       if (flavorResult) return flavorResult;
       return [textPart("Browse our loaded treats, warm bases, ice cream nachos, shakes, and other specialties."), linkPart("See specialties", "specialties.html")];

@@ -3231,3 +3231,18 @@ body::before {
 
 .category-stack a { text-decoration-thickness: 1px; text-underline-offset: .18em; }
 .final-visit-link { color: inherit; }
+
+[data-menu-summary] {
+  display: block;
+  margin-top: 1rem;
+  color: #5c4556;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+[data-menu-summary]:empty { display: none; }
+.soft-serve-hero[aria-labelledby="soft-serve-title"]::before { display: none; }
+@media (max-width: 660px) {
+  .soft-serve-hero[aria-labelledby="soft-serve-title"] { padding-block: 2rem; min-height: 0; }
+  .soft-serve-actions { margin-top: 1.25rem; gap: .75rem; }
+}

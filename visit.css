@@ -422,3 +422,11 @@
   #year-end-offer b { display: block; }
   #year-end-offer p { grid-template-columns: 4.8rem 1fr; }
 }
+
+.cake-photo img { border-radius: 50%; mix-blend-mode: multiply; }
+.cake-photo figcaption { margin-top: .75rem; }
+@media (max-width: 660px) {
+  .cake-hero { padding-block: 2rem; gap: 1.5rem; }
+  .cake-hero h1 { font-size: clamp(2.2rem, 9.5vw, 2.8rem); }
+  .cake-photo img { width: min(78vw, 20rem); }
+}

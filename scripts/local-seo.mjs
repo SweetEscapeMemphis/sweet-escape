@@ -329,8 +329,7 @@ export function generateLocalSeo(root = rootDir, { write = false } = {}) {
     const stories = ranked(articles, (entry) => entry.related.primaryService === id, 3);
     const section = `      <section class="local-connection local-connection--landing" aria-labelledby="local-guide">
         <h2 id="local-guide">Plan a visit</h2>
-        <p>${stores.map((loc) => anchor(loc.page, loc.label)).join(" · ")}</p>
-        ${reading("Related dessert guides", stories)}
+        <p>${stores.map((loc) => anchor(loc.page, loc.label)).join(" · ")}</p>${stories.length ? "\n        " + reading("Related dessert guides", stories) : ""}
       </section>`;
     renderLanding(service.page, [
       {

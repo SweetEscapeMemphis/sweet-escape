@@ -335,3 +335,11 @@
     scroll-behavior: auto;
   }
 }
+
+.specialty-inquiries img {
+  float: right;
+  width: min(32%, 9rem);
+  height: auto;
+  border-radius: 1rem;
+  margin: 0 0 .75rem 1rem;
+}

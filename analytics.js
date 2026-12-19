@@ -9,6 +9,7 @@
     "/gelato.html",
     "/specialties.html",
     "/milkshakes.html",
+    "/ice-cream-cakes.html",
     "/item-directory.html",
   ]);
   const placeId = "ChIJBRpy6fudf4gRADWgBnrQIoU";
@@ -122,7 +123,7 @@
   stylesheet.dataset.sweetChat = "";
 
   const script = document.createElement("script");
-  script.src = new URL("chat.js?v=20261202-dietary-safe", root).href;
+  script.src = new URL("chat.js?v=20261219-desserts", root).href;
   script.defer = true;
   script.dataset.sweetChat = "";
 

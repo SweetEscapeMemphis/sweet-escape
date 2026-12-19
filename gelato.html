@@ -30,13 +30,14 @@
     <meta name="twitter:title" content="Gelato and Sorbetto Flavors in Memphis | Sweet Escape">
     <meta name="twitter:description" content="Explore gelato, sorbetto, and vegan flavors at Sweet Escape in Memphis.">
     <meta name="twitter:image" content="https://www.sweetescapememphis.com/assets/gelato/scoops-webp/old-world-spumoni.webp">
-    <link rel="stylesheet" href="home.css?v=20261209-local-seo">
-    <link rel="stylesheet" href="gelato.css?v=20261209-qa">
+    <link rel="stylesheet" href="home.css?v=20261219-menu">
+    <link rel="stylesheet" href="gelato.css?v=20261219-menu">
     <link rel="stylesheet" href="site-actions.css?v=20261209-local-seo">
     <script defer src="data/gelato-flavors.js?v=20260827-3"></script>
     <script defer src="stock-store.js?v=20260827-1"></script>
+    <script defer src="catalog-menu.js?v=20261219"></script>
     <script defer src="gelato.js?v=20261202-restock"></script>
-    <script defer src="analytics.js?v=20261209-local-seo"></script>
+    <script defer src="analytics.js?v=20261219-menu"></script>
   <link rel="stylesheet" href="/breadcrumbs.css?v=20261027-1"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.sweetescapememphis.com/"},{"@type":"ListItem","position":2,"name":"Gelato & sorbetto","item":"https://www.sweetescapememphis.com/gelato.html"}],"@id":"https://www.sweetescapememphis.com/gelato.html#breadcrumb"}</script>    <link rel="stylesheet" href="/preferred-source.css?v=20261031-1">
     <link rel="stylesheet" href="/restock-alerts.css?v=3">
     <script type="module" src="/restock-alerts.js?v=6"></script>
@@ -75,12 +76,12 @@
         <div class="gelato-hero-copy">
           <p class="eyebrow">Artisan gelato and sorbetto</p>
           <h1 id="gelato-title">Gelato and sorbetto in Memphis</h1>
-          <p>
-            Explore creamy gelato, fruit-forward sorbetto, and vegan favorites,
-            all ready to rotate through Sweet Escape's Memphis menu.
-          </p>
-          <a class="home-button primary" href="#gelato-flavors">Browse gelato flavors</a>
-          <a class="home-button secondary" href="/item-directory.html">Complete item directory</a>
+          <p>We scoop gelato and fruit sorbetto by hand on Whitten Road. Prefer to swirl your own? Find <a href="/yogurt.html">self-serve sorbet</a> with the frozen yogurt machines.</p>
+          <div class="gelato-actions">
+            <a class="home-button primary" href="/stock.html?type=gelato#stock-list">See what’s in the gelato case</a>
+            <a class="home-button secondary" href="#gelato-flavors">Browse all gelato flavors</a>
+          </div>
+          <small data-menu-summary="gelato"></small>
         </div>
         <div class="gelato-hero-scoops" aria-hidden="true">
           <img src="assets/gelato/scoops-webp/pure-sicilian-pistachio.webp" alt="" width="512" height="512" decoding="async">
@@ -157,6 +158,7 @@
         <a href="flavors.html#nutrition">Nutrition</a>
         <a href="rewards.html">Rewards</a>
         <a href="/blog/">Blog</a><a href="/press.html">Press</a>
+        <a href="/item-directory.html">Complete item directory</a>
       </nav>
       <address class="footer-contact">
         <a href="https://www.google.com/maps/dir/?api=1&amp;destination=1674%20Whitten%20Rd%2C%20Suite%20106%2C%20Memphis%2C%20TN%2038134&amp;destination_place_id=ChIJBRpy6fudf4gRADWgBnrQIoU" target="_blank" rel="noopener noreferrer">Get directions: 1674 Whitten Rd, Suite 106, Memphis, TN 38134</a>

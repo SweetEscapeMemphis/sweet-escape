@@ -227,6 +227,11 @@
     cupLayer.replaceChildren();
     scoopStep.hidden = true;
     baseStep.hidden = false;
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('base')) {
+      url.searchParams.delete('base');
+      window.history.replaceState(window.history.state, '', url);
+    }
     previous.focus();
   });
   grid.addEventListener('click', event => {
@@ -241,4 +246,10 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshStock(); });
   window.addEventListener('pageshow', event => { if (event.persisted) refreshStock(); });
   setInterval(() => { if (!document.hidden) refreshStock(); }, 60000);
+
+  // Product links may select only an existing base with its own pickup item.
+  const requestedBase = new URLSearchParams(window.location.search).get('base');
+  const initialBase = Array.from(baseStep.querySelectorAll('button[data-base]'))
+    .find(button => button.dataset.base === requestedBase);
+  if (initialBase) showBase(initialBase);
 })();

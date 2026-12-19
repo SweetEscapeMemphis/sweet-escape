@@ -110,6 +110,9 @@ function renderPage(group, item, previous, next) {
   const detailedTitle = `${item.name} ${item.category} | Sweet Escape Memphis`;
   const title = item.pageTitle || (detailedTitle.length <= 65 ? detailedTitle : `${item.name} | Sweet Escape`);
   const metaDescription = item.metaDescription || `See ${item.name} ${group.singular} details and current menu availability at Sweet Escape in Memphis, Tennessee.`;
+  const primaryAction = item.builderBase
+    ? `<a class="home-button primary" data-analytics-event="sundae_builder_click" href="/build-a-sundae.html?base=${encodeURIComponent(item.builderBase)}">Build your sundae</a>`
+    : '<a class="home-button primary" href="/stock.html">Check today’s menu</a>';
   const menuItem = {
     "@type": "MenuItem",
     name: item.name,
@@ -181,7 +184,7 @@ function renderPage(group, item, previous, next) {
               <h1>${escape(item.name)}</h1>
               <p class="item-description">${escape(description)}</p>
               <p class="item-status" data-item-status data-group="${group.stockKey}" data-item-id="${escape(item.id)}">Checking today’s published menu…</p>
-              <div class="item-actions"><a class="home-button primary" href="/stock.html">Check today’s menu</a><a class="home-button secondary" href="${group.back}">Browse all ${group.label.toLowerCase()}</a>${restockButton(group.directory, item.id, item.name)}</div>
+              <div class="item-actions">${primaryAction}<a class="home-button secondary" href="${group.back}">Browse all ${group.label.toLowerCase()}</a>${restockButton(group.directory, item.id, item.name)}</div>
             </div>
           </div>
           ${group.details(item).trim()}
@@ -258,8 +261,16 @@ function gelatoDetails(item) {
 }
 
 function specialtyDetails(item) {
+  const iceCream = '<a href="/stock.html?type=scoops#stock-list">ice cream scoops</a>';
+  const gelato = '<a href="/stock.html?type=gelato#stock-list">gelato flavors</a>';
+  const flavors = item.id === "self-serve-frozen-yogurt"
+    ? '<a href="/stock.html?type=yogurt#stock-list">machine flavors and twists</a> or browse the <a href="/yogurt.html">frozen yogurt catalog</a>'
+    : item.category === "Warm specialty" ? iceCream + " and " + gelato : iceCream;
+  const pickup = item.builderBase
+    ? "<p>The builder shows ice cream scoops. For gelato, ask at the counter. Confirm pickup options on the ordering menu before checkout.</p>"
+    : "";
   return `
-          <section class="item-section"><h2>How it’s served</h2><p>${escape(item.description)} Flavor choices, toppings, and availability may change throughout the day.</p><p>Find this specialty at Sweet Escape, 1674 Whitten Rd, Suite 106, Memphis, TN 38134. <a href="/visit.html#directions">Get directions to the shop</a>.</p></section>
+          <section class="item-section"><h2>How it’s served</h2><p>${escape(item.serving)}</p><p>Check the latest ${flavors}.</p>${pickup}<p>Find this specialty at Sweet Escape, 1674 Whitten Rd, Suite 106, Memphis, TN 38134. <a href="/visit.html#directions">Get directions to the shop</a>.</p></section>
           <section class="item-section item-callout"><h2>Before you order</h2><p>This specialty may combine several products. Ask the shop to verify each current ingredient and container label when an allergy or dietary need matters.</p><p><a href="tel:+19017185812">Call Sweet Escape at (901) 718-5812</a> with questions.</p></section>`;
 }
 

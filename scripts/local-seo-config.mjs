@@ -69,6 +69,7 @@ export const services = {
   scoops: { page: "/flavors.html", label: "Hand-dipped ice cream", type: "In-store hand-dipped ice cream", locations: ["whitten-road"], articlePrefixes: ["/scoops/"] },
   yogurt: { page: "/yogurt.html", label: "Self-serve frozen yogurt", type: "In-store self-serve frozen yogurt", locations: ["whitten-road"], articlePrefixes: ["/yogurt/"] },
   gelato: { page: "/gelato.html", label: "Gelato and sorbetto", type: "In-store gelato and sorbetto", locations: ["whitten-road"], articlePrefixes: ["/gelato/"] },
+  cakes: { page: "/ice-cream-cakes.html", label: "Ice cream cakes", type: "Ice cream cake pickup", locations: ["whitten-road"] },
   milkshakes: { page: "/milkshakes.html", label: "Ice cream milkshakes", type: "In-store ice cream milkshakes", locations: ["whitten-road"] },
   specialties: { page: "/specialties.html", label: "Specialty desserts", type: "In-store specialty desserts", locations: ["whitten-road"], articlePrefixes: ["/specialties/"] },
 };
