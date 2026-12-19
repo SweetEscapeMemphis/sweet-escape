@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2026-12-19 PM: When Memphis’s Big Scoop Served Ice Cream at the Ballpark. Former Memphis fundraiser, not an inventory story.
+- Item coverage ledger: existing sundae builder and scoop catalog, live menu, and Whitten Road visit card. Existing Sweet Escape Brownie Sundae photo used only as an identified modern illustration. Current nutrition, ingredient, label, facility, equipment, handling and cross-contact checks retained. No festival affiliation, stock claim or new item. See research/memphis-big-scoop-festival-sources.md.
+
 - [x] 2026-12-19 AM: Memphis Botanic Garden’s Holiday Lights and Ice Cream With Herbs. Local garden programming and home flavoring methods, not an inventory story.
 - Item coverage ledger: existing hand-dipped scoop category, live menu, and Whitten Road visit card. Vanilla Bean is the existing social-preview illustration only; no formula, stock, or equivalence to home recipes. Current ingredient, nutrition, label, facility, handling and cross-contact checks retained. See research/memphis-botanic-herb-ice-cream-sources.md.
 

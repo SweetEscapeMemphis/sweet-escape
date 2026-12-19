@@ -126,4 +126,5 @@ export const articleRelations = {
   "hickory-hill-pancakes-santa-ice-cream": local("scoops", { place: "memphis-tn", priority: 18 }),
   "fortunes-memphis-curbside-ice-cream-history": local("scoops", { place: "memphis-tn", priority: 18 }),
   "memphis-botanic-garden-holiday-lights-herb-ice-cream": local("scoops", { place: "memphis-tn", priority: 18 }),
+  "memphis-big-scoop-ice-cream-festival-history": local("specialties", { place: "memphis-tn", priority: 18 }),
 };
