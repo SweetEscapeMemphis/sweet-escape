@@ -90,6 +90,7 @@
     // “Ice cream cake” is a dessert inquiry, not a scoop-name qualifier.
     const categoryFirstQuery = /^ice cream cakes?$/.test(state.query)
       ? null : state.query.match(/^(ice cream|gelato|sorbetto|sorbet) (.+)$/);
+    const sandwichQuery = /^(?:(?:chocolate chip )?cookie (?:ice cream )?|ice cream )?sandwich(?:es)?$/.test(state.query);
     const filtered = items.filter((item) => {
       const matchesType = state.type === "All" || item.type === state.type;
       const yogurtAliases = item.type === "Yogurt" && ["Yogurt", "Nonfat", "No Sugar Added"].includes(item.category)
@@ -102,7 +103,8 @@
       const matchesCategoryFirst = Boolean(categoryFirstQuery &&
         normalizeSearch(item.category) === categoryFirstQuery[1] &&
         normalizeSearch(item.name).includes(categoryFirstQuery[2]));
-      return matchesType && (matchesQuery || matchesQualifiedYogurt || matchesCategoryFirst);
+      const matchesSandwich = sandwichQuery && item.type === "Specialties" && item.id === "cookie-ice-cream-sandwich";
+      return matchesType && (matchesQuery || matchesQualifiedYogurt || matchesCategoryFirst || matchesSandwich);
     });
 
     grid.innerHTML = "";
