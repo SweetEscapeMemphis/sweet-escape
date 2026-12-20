@@ -173,11 +173,15 @@
     grid.replaceChildren(...buttons);
   }
 
+  function normalizeSearch(value) {
+    return value.toLowerCase().replace(/['‘’]/g, "").replace(/&/g, " and ").replace(/[-‐‑‒–—(),]/g, " ").replace(/\s+/g, " ").trim();
+  }
+
   function filterFlavors() {
-    const query = search.value.trim().toLocaleLowerCase();
+    const query = normalizeSearch(search.value);
     let matches = 0;
     for (const button of grid.children) {
-      button.hidden = !button.textContent.toLocaleLowerCase().includes(query);
+      button.hidden = !normalizeSearch(button.textContent).includes(query);
       if (!button.hidden) matches++;
     }
     if (flavors.length) message.textContent = matches ? '' : 'No in-stock scoops match your search.';
