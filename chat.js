@@ -150,6 +150,8 @@
     }
 
     const asksAboutShopOffer =
+      /\b(?:cake cones?|cones?|(?:cookie ice cream )?sandwich(?:es)?) (?:specials?|deals?|promos?|promotions?|offers?|discounts?)\b/.test(normalized) ||
+      /\b(?:specials?|deals?|promos?|promotions?|offers?|discounts?) (?:for|on) (?:the |a )?(?:cake cones?|cones?|(?:cookie ice cream )?sandwich(?:es)?)\b/.test(normalized) ||
       /\b(?:year[- ]end (?:specials?|offers?|deals?)|(?:store|shop|special) offers?)\b/.test(normalized) ||
       /^(?:(?:are there|do you have|what are|whats) )?(?:any |the )?(?:current |todays )?(?:specials|deals|promos|promotions|discounts)(?: today| right now)?$/.test(normalized) ||
       (/\b(?:cake cones?|cones?|(?:cookie ice cream )?sandwich(?:es)?)\b/.test(normalized) &&
@@ -193,7 +195,10 @@
       ];
     }
 
-    if (/\bice cream cakes?\b(?! cones?\b)|\b(?:birthday|celebration) cake (?:pickup|order|for|prices?)\b|^(?:cakes?|cake pickup)$/.test(normalized)) {
+    const asksToOrderCelebrationCake =
+      /\b(?:order|buy|reserve|pick up) (?:an? |the )(?:birthday|celebration) cakes?\b|\bmake (?:an? |the )?(?:birthday|celebration) cakes?\b/.test(normalized) &&
+      !/\b(?:birthday|celebration) cakes? (?:ice cream|frozen yogurt|froyo|gelato|scoops?|flavors?|in a cone)\b/.test(normalized);
+    if (asksToOrderCelebrationCake || /\bice cream cakes?\b(?! cones?\b)|\b(?:birthday|celebration) cake (?:pickup|order|for|prices?)\b|^(?:cakes?|cake pickup)$/.test(normalized)) {
       return [
         textPart("Call or stop by with your date and guest count to check cake options, pricing and pickup."),
         linkPart("Ice cream cakes", "ice-cream-cakes.html"),
