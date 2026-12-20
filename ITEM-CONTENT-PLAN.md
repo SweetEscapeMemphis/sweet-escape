@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2026-12-20 AM: A Memphis Art Museum Sunday and an Affogato at Home. Downtown art and coffee outing plus home dessert; not a stock or product comparison.
+- Item coverage ledger: hand-dipped and gelato catalogs, live menu, and Whitten Road card only. Signature Vanilla is a plain social preview, not an affogato listing. Current labels, nutrition, ingredients, facility, equipment, handling and cross-contact cautions retained; no product or stock data change. See research/memphis-art-museum-affogato-sources.md.
+
 - [x] 2026-12-19 PM: When Memphis’s Big Scoop Served Ice Cream at the Ballpark. Former Memphis fundraiser, not an inventory story.
 - Item coverage ledger: existing sundae builder and scoop catalog, live menu, and Whitten Road visit card. Existing Sweet Escape Brownie Sundae photo used only as an identified modern illustration. Current nutrition, ingredient, label, facility, equipment, handling and cross-contact checks retained. No festival affiliation, stock claim or new item. See research/memphis-big-scoop-festival-sources.md.
 
