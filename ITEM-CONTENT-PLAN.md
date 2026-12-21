@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2026-12-21 PM: The 30-Cent Butterscotch Ice Cream on the Peabody’s 1944 Menu. Historical hotel menu, not product availability.
+- Item coverage ledger: hand-dipped catalog, live menu and Whitten Road visit card. Chocolate only in the modern preview. No recipe match, affiliation, current hotel offer, or shop stock claim. Current label, nutrition, ingredient, facility, equipment and cross-contact checks remain in scope. See research/peabody-1944-ice-cream-sources.md.
+
 - [x] 2026-12-21 AM: Deck the Diamond: Why Rink Ice Is Hard and Ice Cream Isn’t. This week's rink and home science comparison, not an inventory story.
 - Item coverage ledger: scoop category, live menu, Whitten Road card. Existing Vanilla Bean preview identifies dessert only; no flavor availability, recipe or event link. Current label, nutrition, ingredients, facility, handling and cross-contact checks remain applicable. See research/deck-the-diamond-rink-ice-sources.md.
 
