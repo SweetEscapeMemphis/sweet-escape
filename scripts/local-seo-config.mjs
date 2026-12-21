@@ -129,4 +129,5 @@ export const articleRelations = {
   "memphis-big-scoop-ice-cream-festival-history": local("specialties", { place: "memphis-tn", priority: 18 }),
   "memphis-art-museum-first-draft-affogato": local("scoops", { place: "memphis-tn", priority: 18 }),
   "hansonhurst-creamery-brunswick-ice-cream-history": local("scoops", { priority: 18 }),
+  "deck-the-diamond-memphis-rink-ice-vs-ice-cream": local("scoops", { place: "memphis-tn", priority: 18 }),
 };

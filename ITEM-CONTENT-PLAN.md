@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2026-12-21 AM: Deck the Diamond: Why Rink Ice Is Hard and Ice Cream Isn’t. This week's rink and home science comparison, not an inventory story.
+- Item coverage ledger: scoop category, live menu, Whitten Road card. Existing Vanilla Bean preview identifies dessert only; no flavor availability, recipe or event link. Current label, nutrition, ingredients, facility, handling and cross-contact checks remain applicable. See research/deck-the-diamond-rink-ice-sources.md.
+
 - [x] 2026-12-20 PM: The 1922 Plan to Make Ice Cream at Hansonhurst Creamery. Brunswick dairy logistics and archive photographs, not an inventory report.
 - Item coverage ledger: hand-dipped category, live menu, and Whitten Road visit card only. Existing strawberry scoop photo is a modern illustration. Current nutrition, ingredient, label, facility, equipment, handling and cross-contact cautions retained. No Hansonhurst formula, shop lineage, catalog or stock claim. See research/hansonhurst-creamery-sources.md.
 
