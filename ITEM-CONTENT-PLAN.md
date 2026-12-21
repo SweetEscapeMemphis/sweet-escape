@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2026-12-20 PM: The 1922 Plan to Make Ice Cream at Hansonhurst Creamery. Brunswick dairy logistics and archive photographs, not an inventory report.
+- Item coverage ledger: hand-dipped category, live menu, and Whitten Road visit card only. Existing strawberry scoop photo is a modern illustration. Current nutrition, ingredient, label, facility, equipment, handling and cross-contact cautions retained. No Hansonhurst formula, shop lineage, catalog or stock claim. See research/hansonhurst-creamery-sources.md.
+
 - [x] 2026-12-20 AM: A Memphis Art Museum Sunday and an Affogato at Home. Downtown art and coffee outing plus home dessert; not a stock or product comparison.
 - Item coverage ledger: hand-dipped and gelato catalogs, live menu, and Whitten Road card only. Signature Vanilla is a plain social preview, not an affogato listing. Current labels, nutrition, ingredients, facility, equipment, handling and cross-contact cautions retained; no product or stock data change. See research/memphis-art-museum-affogato-sources.md.
 
