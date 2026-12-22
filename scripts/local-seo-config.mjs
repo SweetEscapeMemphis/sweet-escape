@@ -132,4 +132,5 @@ export const articleRelations = {
   "deck-the-diamond-memphis-rink-ice-vs-ice-cream": local("scoops", { place: "memphis-tn", priority: 18 }),
   "peabody-memphis-1944-butterscotch-ice-cream": local("scoops", { place: "memphis-tn", priority: 18 }),
   "graceland-christmas-tour-peanut-butter-banana-sundae": local("scoops", { place: "memphis-tn", priority: 18 }),
+  "mr-bingle-memphis-ice-cream-cone-hat": local("scoops", { place: "memphis-tn", priority: 18 }),
 };

@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2026-12-22 PM: The Memphis Christmas Snowman With an Ice Cream Cone Hat. Holiday retail history and the ice cream cone motif, not a product feature.
+- Item coverage ledger: live menu and Whitten Road card; current shop cone photo identified as a modern preview only. No stock, ingredient, safety, partnership or event claim. Current label, ingredient, nutrition, facility and cross-contact checks preserved. See research/mr-bingle-memphis-cone-sources.md.
+
 - [x] 2026-12-22 AM: Graceland’s Christmas Tours and a Peanut Butter–Banana Sundae. Tour and dining-window planning plus an independent sundae idea.
 - Item coverage ledger: hand-dipped scoop catalog, live menu, Whitten Road visit card and vanilla catalog preview only. No stock, new product, special, or venue affiliation. Nutrition, ingredients, facility and cross-contact cautions retained. See research/graceland-christmas-sundae-sources.md.
 
