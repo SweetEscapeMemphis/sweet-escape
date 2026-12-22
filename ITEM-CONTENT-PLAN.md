@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2026-12-22 AM: Graceland’s Christmas Tours and a Peanut Butter–Banana Sundae. Tour and dining-window planning plus an independent sundae idea.
+- Item coverage ledger: hand-dipped scoop catalog, live menu, Whitten Road visit card and vanilla catalog preview only. No stock, new product, special, or venue affiliation. Nutrition, ingredients, facility and cross-contact cautions retained. See research/graceland-christmas-sundae-sources.md.
+
 - [x] 2026-12-21 PM: The 30-Cent Butterscotch Ice Cream on the Peabody’s 1944 Menu. Historical hotel menu, not product availability.
 - Item coverage ledger: hand-dipped catalog, live menu and Whitten Road visit card. Chocolate only in the modern preview. No recipe match, affiliation, current hotel offer, or shop stock claim. Current label, nutrition, ingredient, facility, equipment and cross-contact checks remain in scope. See research/peabody-1944-ice-cream-sources.md.
 
