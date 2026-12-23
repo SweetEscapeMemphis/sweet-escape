@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2026-12-23 AM: Memphis Zoo Lantern Festival: Why Ice Cream Looks Different in Colored Light. Timely visit planning and an independent home optics test, not an inventory feature.
+- Item coverage ledger: existing scoop category, live menu and Whitten Road profile card only. Strawberry scoop preview is illustrative, with no shop assortment or Zoo menu claim. Current ingredients, nutrition, label, facility, equipment and cross-contact cautions retained. See research/memphis-zoo-lantern-color-sources.md.
+
 - [x] 2026-12-22 PM: The Memphis Christmas Snowman With an Ice Cream Cone Hat. Holiday retail history and the ice cream cone motif, not a product feature.
 - Item coverage ledger: live menu and Whitten Road card; current shop cone photo identified as a modern preview only. No stock, ingredient, safety, partnership or event claim. Current label, ingredient, nutrition, facility and cross-contact checks preserved. See research/mr-bingle-memphis-cone-sources.md.
 
