@@ -134,4 +134,5 @@ export const articleRelations = {
   "graceland-christmas-tour-peanut-butter-banana-sundae": local("scoops", { place: "memphis-tn", priority: 18 }),
   "mr-bingle-memphis-ice-cream-cone-hat": local("scoops", { place: "memphis-tn", priority: 18 }),
   "memphis-zoo-lantern-festival-ice-cream-color": local("scoops", { place: "memphis-tn", priority: 18 }),
+  "ice-bean-memphis-soy-frozen-dessert": local("specialties", { place: "memphis-tn", priority: 18 }),
 };

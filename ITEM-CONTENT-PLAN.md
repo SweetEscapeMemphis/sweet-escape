@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2026-12-23 PM: When Memphis Ice Cream Plants Made Ice Bean. Memphis manufacturing history, not a menu or stock profile.
+- Item coverage ledger: existing `cookie-ice-cream-sandwich` with two chocolate-chip cookies shown as a separate present-day format. Live menu and Whitten Road card; no Ice Bean offering, product or stock change. Retains current nutrition, ingredient, allergen, facility, equipment and cross-contact cautions. See research/memphis-ice-bean-sources.md.
+
 - [x] 2026-12-23 AM: Memphis Zoo Lantern Festival: Why Ice Cream Looks Different in Colored Light. Timely visit planning and an independent home optics test, not an inventory feature.
 - Item coverage ledger: existing scoop category, live menu and Whitten Road profile card only. Strawberry scoop preview is illustrative, with no shop assortment or Zoo menu claim. Current ingredients, nutrition, label, facility, equipment and cross-contact cautions retained. See research/memphis-zoo-lantern-color-sources.md.
 
