@@ -135,4 +135,5 @@ export const articleRelations = {
   "mr-bingle-memphis-ice-cream-cone-hat": local("scoops", { place: "memphis-tn", priority: 18 }),
   "memphis-zoo-lantern-festival-ice-cream-color": local("scoops", { place: "memphis-tn", priority: 18 }),
   "ice-bean-memphis-soy-frozen-dessert": local("specialties", { place: "memphis-tn", priority: 18 }),
+  "christmas-day-dining-ice-cream-memphis-2026": local("scoops", { place: "memphis-tn", priority: 18 }),
 };

@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2026-12-24 AM: Christmas Day Dining in Memphis: Brunch, Dinner and Ice Cream. Verified holiday walk-in hours and a home-serving idea, not a product or stock update.
+- Item coverage ledger: scoop catalog and live menu, existing categories and Whitten Road card; vanilla catalog image only. Current label, nutrition, ingredient, facility, equipment and cross-contact cautions preserved. No profiterole offering or catalog/stock changes. See research/memphis-christmas-dining-ice-cream-2026-sources.md.
+
 - [x] 2026-12-23 PM: When Memphis Ice Cream Plants Made Ice Bean. Memphis manufacturing history, not a menu or stock profile.
 - Item coverage ledger: existing `cookie-ice-cream-sandwich` with two chocolate-chip cookies shown as a separate present-day format. Live menu and Whitten Road card; no Ice Bean offering, product or stock change. Retains current nutrition, ingredient, allergen, facility, equipment and cross-contact cautions. See research/memphis-ice-bean-sources.md.
 
