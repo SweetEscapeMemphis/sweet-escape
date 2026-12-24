@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2026-12-24 PM: The Memphis Ice Cream Building That Became the Adler Hotel. Local history, not an item feature.
+- Item coverage ledger: existing scoop category, live menu, visit and Whitten Road profile; vanilla catalog image only. Preserves ingredient, nutrition, allergen, facility, equipment and cross-contact cautions. No catalog or stock changes. See research/hoadley-ice-cream-adler-sources.md.
+
 - [x] 2026-12-24 AM: Christmas Day Dining in Memphis: Brunch, Dinner and Ice Cream. Verified holiday walk-in hours and a home-serving idea, not a product or stock update.
 - Item coverage ledger: scoop catalog and live menu, existing categories and Whitten Road card; vanilla catalog image only. Current label, nutrition, ingredient, facility, equipment and cross-contact cautions preserved. No profiterole offering or catalog/stock changes. See research/memphis-christmas-dining-ice-cream-2026-sources.md.
 
