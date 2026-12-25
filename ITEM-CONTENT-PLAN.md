@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2026-12-25 PM: A 1934 Memphis Patent for a Self-Stirring Ice Cream Tray. Local history, not an item feature.
+- Item coverage ledger: existing scoop and gelato/sorbetto catalogs, live menu and Whitten Road card; vanilla bean image illustrative only. Preserves current ingredient, nutrition, allergen, facility, equipment and cross-contact cautions. No item or stock changes. See research/memphis-bowman-ice-cream-tray-sources.md.
+
 - [x] 2026-12-25 AM: Memphis Christmas Cold: Can You Store Ice Cream Outside?. Holiday storage guidance, not an item feature.
 - Item coverage ledger: existing scoop catalog, live menu, party calculator, holiday walk-in hours and Whitten Road profile card; chocolate catalog preview only. No product or stock changes; current nutrition, ingredient, allergen, facility, equipment and cross-contact cautions preserved. See research/memphis-christmas-cold-ice-cream-sources.md.
 
