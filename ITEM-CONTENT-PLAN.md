@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2026-12-25 AM: Memphis Christmas Cold: Can You Store Ice Cream Outside?. Holiday storage guidance, not an item feature.
+- Item coverage ledger: existing scoop catalog, live menu, party calculator, holiday walk-in hours and Whitten Road profile card; chocolate catalog preview only. No product or stock changes; current nutrition, ingredient, allergen, facility, equipment and cross-contact cautions preserved. See research/memphis-christmas-cold-ice-cream-sources.md.
+
 - [x] 2026-12-24 PM: The Memphis Ice Cream Building That Became the Adler Hotel. Local history, not an item feature.
 - Item coverage ledger: existing scoop category, live menu, visit and Whitten Road profile; vanilla catalog image only. Preserves ingredient, nutrition, allergen, facility, equipment and cross-contact cautions. No catalog or stock changes. See research/hoadley-ice-cream-adler-sources.md.
 
