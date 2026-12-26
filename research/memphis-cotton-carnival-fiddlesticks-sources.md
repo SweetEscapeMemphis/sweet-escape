@@ -10,4 +10,9 @@
 
 ## Publication and discovery
 
+- Deployed: commit `7f8b38c95c0698595041502f8b71352ece499efe`, [successful GitHub Pages run](https://github.com/SweetEscapeMemphis/sweet-escape/actions/runs/52022241971). 1,594 rendered article words; 67 tests, 58 JS syntax checks, valid XML and 426 uniquely titled, described, canonical indexable pages reachable through HTML links. One pre-existing description-length warning. Desktop 1440px and mobile 390px inspected; no horizontal overflow or JS errors; one H1, matching headline and FAQ schema, all seven internal article targets HTTP 200. Rebuilt 204-item directory identically after owner stock update.
+- Crawlable: live article HTTP 200, self-referencing canonical, no noindex meta or header; linked from blog index, Visit and Flavors. Public sitemap, RSS (exact newest 20), llms.txt and robots HTTP 200; all 20 specified crawler agents permitted; Googlebot, Bingbot, Applebot and OAI-SearchBot article probes HTTP 200. One visible main-content Whitten Road Business Profile link; share URL redirects to verified Google entity /g/11wr5_kxx7 with HTTP 200.
+- Submitted: existing site's IndexNow script verified public key and accepted only the new article and blog index (HTTP 200, 2026-12-26T23:06:04Z). Read-only GSC Wizard key, sitemap, Bing sites and submission-history checks returned subscription required. No authenticated Google/Bing coverage evidence available; no Google Indexing API, account setting change or Google Business Profile post.
+- Observed indexed: not confirmed. Exact public search queries did not return the new canonical or the three most recent other articles (Bowman, Christmas cold and Hoadley); all three earlier articles returned HTTP 200, correct canonicals and no noindex. Search absence is not a definitive indexing verdict, and IndexNow acceptance is not indexing.
+
 
