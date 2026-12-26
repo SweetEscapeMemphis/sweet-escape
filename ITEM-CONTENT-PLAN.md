@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2026-12-26 PM: The Ice Cream Bar Headed for Memphis’s 1953 Cotton Carnival. Local history, not an item feature.
+- Item coverage ledger: scoop catalog, cookie ice cream sandwich, live menu and Whitten Road card; chocolate scoop image illustrative only. Current ingredient, nutrition, allergen, facility, equipment and cross-contact cautions retained. No article-driven catalog or stock changes. See research/memphis-cotton-carnival-fiddlesticks-sources.md.
+
 - [x] 2026-12-25 PM: A 1934 Memphis Patent for a Self-Stirring Ice Cream Tray. Local history, not an item feature.
 - Item coverage ledger: existing scoop and gelato/sorbetto catalogs, live menu and Whitten Road card; vanilla bean image illustrative only. Preserves current ingredient, nutrition, allergen, facility, equipment and cross-contact cautions. No item or stock changes. See research/memphis-bowman-ice-cream-tray-sources.md.
 
