@@ -217,6 +217,13 @@
       return [textPart("You can see how Sweet Escape Rewards works on our rewards page."), linkPart("View rewards", "rewards.html")];
     }
 
+    if (/^(?:(?:how do i|can i) order online|order online)$/.test(normalized)) {
+      return [
+        textPart("Open our Whitten Road ordering menu to check pickup and delivery options."),
+        linkPart("Open the ordering menu", "https://order.online/business/sweet-escape-25354478", true),
+      ];
+    }
+
     if (/\bmilkshakes?\b/.test(normalized)) {
       return [textPart("Choose up to three available ice cream flavors for a shake."), linkPart("See milkshake pairings", "milkshakes.html")];
     }

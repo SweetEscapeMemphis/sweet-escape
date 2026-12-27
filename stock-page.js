@@ -104,7 +104,12 @@
         normalizeSearch(item.category) === categoryFirstQuery[1] &&
         normalizeSearch(item.name).includes(categoryFirstQuery[2]));
       const matchesSandwich = sandwichQuery && item.type === "Specialties" && item.id === "cookie-ice-cream-sandwich";
-      return matchesType && (matchesQuery || matchesQualifiedYogurt || matchesCategoryFirst || matchesSandwich);
+      const matchesCookieCreamAlias =
+        (item.type === "Yogurt" && item.id === "cookies-n-cream" &&
+          qualifiedYogurtName === "cookies and cream") ||
+        (item.type === "Gelato" && item.id === "traditional-cookies-cream" &&
+          /^(?:gelato (?:traditional )?cookies n cream|(?:traditional )?cookies n cream gelato)$/.test(state.query));
+      return matchesType && (matchesQuery || matchesQualifiedYogurt || matchesCategoryFirst || matchesSandwich || matchesCookieCreamAlias);
     });
 
     grid.innerHTML = "";
