@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2026-12-27 PM: The Ice Cream Ads in Memphis’s 1941 Snowden Yearbook. Local history, not a product feature.
+- Item coverage ledger: existing scoop category, live menu, Whitten Road local card; vanilla bean catalog preview illustrative only. Current nutrition, ingredient, allergen, facility, equipment and cross-contact cautions retained. No article-driven product or stock changes. See research/snowden-1941-ice-cream-yearbook-sources.md.
+
 - [x] 2026-12-27 AM: Memphis New Year’s at Noon: A Frozen Dessert Passport. Local family outing and educational guide, not an item launch.
 - Item coverage ledger: existing gelato/sorbetto and scoop catalogs, Stracciatella article and illustrative catalog image, live menu and Whitten Road profile card; no flavor availability inference or item data change. Current nutrition, ingredient, allergen, facility, equipment and cross-contact cautions retained. See research/memphis-new-years-noon-dessert-passport-sources.md.
 
