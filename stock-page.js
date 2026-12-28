@@ -90,6 +90,7 @@
     // “Ice cream cake” is a dessert inquiry, not a scoop-name qualifier.
     const categoryFirstQuery = /^ice cream cakes?$/.test(state.query)
       ? null : state.query.match(/^(ice cream|gelato|sorbetto|sorbet) (.+)$/);
+    const categoryLastQuery = state.query.match(/^(.+) (ice cream|gelato|sorbetto|sorbet)$/);
     const sandwichQuery = /^(?:(?:chocolate chip )?cookie (?:ice cream )?|ice cream )?sandwich(?:es)?$/.test(state.query);
     const filtered = items.filter((item) => {
       const matchesType = state.type === "All" || item.type === state.type;
@@ -103,13 +104,16 @@
       const matchesCategoryFirst = Boolean(categoryFirstQuery &&
         normalizeSearch(item.category) === categoryFirstQuery[1] &&
         normalizeSearch(item.name).includes(categoryFirstQuery[2]));
+      const matchesCategoryLast = Boolean(categoryLastQuery &&
+        normalizeSearch(item.category) === categoryLastQuery[2] &&
+        normalizeSearch(item.name).includes(categoryLastQuery[1]));
       const matchesSandwich = sandwichQuery && item.type === "Specialties" && item.id === "cookie-ice-cream-sandwich";
       const matchesCookieCreamAlias =
         (item.type === "Yogurt" && item.id === "cookies-n-cream" &&
           qualifiedYogurtName === "cookies and cream") ||
         (item.type === "Gelato" && item.id === "traditional-cookies-cream" &&
           /^(?:gelato (?:traditional )?cookies n cream|(?:traditional )?cookies n cream gelato)$/.test(state.query));
-      return matchesType && (matchesQuery || matchesQualifiedYogurt || matchesCategoryFirst || matchesSandwich || matchesCookieCreamAlias);
+      return matchesType && (matchesQuery || matchesQualifiedYogurt || matchesCategoryFirst || matchesCategoryLast || matchesSandwich || matchesCookieCreamAlias);
     });
 
     grid.innerHTML = "";
@@ -177,7 +181,7 @@
         <div class="stock-card-copy">
           <span class="stock-status">${draft ? "Preview" : today ? '<i aria-hidden="true"></i>In stock' : "On latest menu"}</span>
           <h3>${escapeHTML(item.name)}</h3>
-          <p>${escapeHTML(item.type)} · ${escapeHTML(item.category)}</p>
+          <p>${item.type === "Yogurt" && item.category === "Sorbet" ? "Sorbet" : `${escapeHTML(item.type)} · ${escapeHTML(item.category)}`}</p>
           ${item.type === "Yogurt" ? `<p class="stock-card-pairing${partners ? " has-twist" : ""}">${escapeHTML(pairing)}</p>` : ""}
         </div>
         </a>

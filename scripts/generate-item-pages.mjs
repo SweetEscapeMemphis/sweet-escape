@@ -107,9 +107,10 @@ function renderPage(group, item, previous, next) {
   const imageUrl = image.url || `${origin}${relativeImage}`;
   const canonical = `${origin}/${group.directory}/${encodeURIComponent(item.id)}/`;
   const description = group.description(item);
-  const detailedTitle = `${item.name} ${item.category} | Sweet Escape Memphis`;
+  const machineSorbet = group.directory === "yogurt" && item.category === "Sorbet";
+  const detailedTitle = `${item.name}${machineSorbet ? "" : ` ${item.category}`} | Sweet Escape Memphis`;
   const title = item.pageTitle || (detailedTitle.length <= 65 ? detailedTitle : `${item.name} | Sweet Escape`);
-  const metaDescription = item.metaDescription || `See ${item.name} ${group.singular} details and current menu availability at Sweet Escape in Memphis, Tennessee.`;
+  const metaDescription = item.metaDescription || `See ${item.name} ${machineSorbet ? "flavor" : group.singular} details and current menu availability at Sweet Escape in Memphis, Tennessee.`;
   const primaryAction = item.builderBase
     ? `<a class="home-button primary" data-analytics-event="sundae_builder_click" href="/build-a-sundae.html?base=${encodeURIComponent(item.builderBase)}">Build your sundae</a>`
     : '<a class="home-button primary" href="/stock.html">Check today’s menu</a>';

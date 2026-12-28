@@ -168,6 +168,13 @@
       return [textPart(STORE.hours), linkPart("Plan your visit", "visit.html")];
     }
 
+    if (/^(?:(?:(?:how (?:do|can) i|where can i|can i) )?order online|(?:do you (?:deliver|offer delivery)|can i get delivery|delivery menu|pickup menu|pick-up menu|pickup and delivery menu))(?: please)?$/.test(normalized)) {
+      return [
+        textPart("Open our Whitten Road ordering menu to check pickup and delivery options."),
+        linkPart("Open the ordering menu", "https://order.online/business/sweet-escape-25354478", true),
+      ];
+    }
+
     if (matches(normalized, ["where", "address", "location", "direction", "map", "get there"])) {
       return [textPart(`We’re at ${STORE.address}.`), linkPart("Open directions", STORE.directions, true)];
     }
@@ -215,13 +222,6 @@
 
     if (matches(normalized, ["reward", "loyalty", "points", "free scoop"])) {
       return [textPart("You can see how Sweet Escape Rewards works on our rewards page."), linkPart("View rewards", "rewards.html")];
-    }
-
-    if (/^(?:(?:how do i|can i) order online|order online)$/.test(normalized)) {
-      return [
-        textPart("Open our Whitten Road ordering menu to check pickup and delivery options."),
-        linkPart("Open the ordering menu", "https://order.online/business/sweet-escape-25354478", true),
-      ];
     }
 
     if (/\bmilkshakes?\b/.test(normalized)) {
