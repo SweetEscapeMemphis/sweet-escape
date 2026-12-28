@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2026-12-28 AM: Memphis Liberty Bowl: LSU and Iowa State’s Ice Cream Traditions. Timely local event and campus creamery facts, not a product feature.
+- Item coverage ledger: scoop category, live menu, party calculator, Whitten Road local card and illustrative vanilla bean catalog preview; preserve all ingredient, nutrition, facility, allergen and cross-contact cautions. Directory refreshed for upstream stock changes; no article-driven inventory change.
+
 - [x] 2026-12-27 PM: The Ice Cream Ads in Memphis’s 1941 Snowden Yearbook. Local history, not a product feature.
 - Item coverage ledger: existing scoop category, live menu, Whitten Road local card; vanilla bean catalog preview illustrative only. Current nutrition, ingredient, allergen, facility, equipment and cross-contact cautions retained. No article-driven product or stock changes. See research/snowden-1941-ice-cream-yearbook-sources.md.
 
