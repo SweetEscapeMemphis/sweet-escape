@@ -134,6 +134,7 @@ export const articleRelations = {
   "graceland-christmas-tour-peanut-butter-banana-sundae": local("scoops", { place: "memphis-tn", priority: 18 }),
   "mr-bingle-memphis-ice-cream-cone-hat": local("scoops", { place: "memphis-tn", priority: 18 }),
   "memphis-zoo-lantern-festival-ice-cream-color": local("scoops", { place: "memphis-tn", priority: 18 }),
+  "memphis-newsboy-train-ice-cream": local("scoops", { place: "memphis-tn", priority: 18 }),
   "memphis-liberty-bowl-2027-campus-ice-cream": local("scoops", { place: "memphis-tn", priority: 18 }),
   "snowden-memphis-1941-school-ice-cream-yearbook": local("scoops", { place: "memphis-tn", priority: 18 }),
   "memphis-new-years-at-noon-frozen-dessert-passport": local("gelato", { place: "memphis-tn", priority: 18 }),

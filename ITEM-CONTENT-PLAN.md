@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2026-12-28 PM: When Memphis’s Newsboy Train Carried Ice Cream. Memphis history, not an item launch.
+- Item coverage ledger: scoop category, live menu, Whitten Road local card and illustrative vanilla bean catalog preview; nutrition, label, ingredient, allergen, equipment, facility and cross-contact cautions preserved. No stock or catalog change.
+
 - [x] 2026-12-28 AM: Memphis Liberty Bowl: LSU and Iowa State’s Ice Cream Traditions. Timely local event and campus creamery facts, not a product feature.
 - Item coverage ledger: scoop category, live menu, party calculator, Whitten Road local card and illustrative vanilla bean catalog preview; preserve all ingredient, nutrition, facility, allergen and cross-contact cautions. Directory refreshed for upstream stock changes; no article-driven inventory change.
 
