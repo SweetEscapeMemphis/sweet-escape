@@ -164,6 +164,18 @@
       ];
     }
 
+    const asksOrderingHours =
+      /\b(?:pick[- ]?up|delivery|online order(?:ing|s)?)\b/.test(normalized) &&
+      /\b(?:hours?|times?|open(?:s|ing)?|clos(?:e|es|ed|ing)|cut[- ]?off|how late)\b/.test(normalized) &&
+      !asksAboutIngredients &&
+      !/\b(?:cakes?|prices?|pricing|cost|rewards?|loyalty|points|(?:my|our) order|(?:my|our) (?:online|pickup|delivery) order|order status|track(?:ing)?|doordash|uber eats)\b/.test(normalized);
+    if (asksOrderingHours) {
+      return [
+        textPart("Walk-in hours are 11 AM–10 PM daily. Check the ordering menu for current pickup and delivery hours."),
+        linkPart("Open the ordering menu", "https://order.online/business/sweet-escape-25354478", true),
+      ];
+    }
+
     if (matches(normalized, ["hour", "open", "close", "closing", "time"])) {
       return [textPart(STORE.hours), linkPart("Plan your visit", "visit.html")];
     }
@@ -248,14 +260,18 @@
 
   async function stockSummary() {
     const { stock, catalogs } = await loadStoreData();
-    if (!validStock(stock)) return unverifiedMenu();
-    const counts = GROUPS.map((group) => {
-      const all = catalogs[group.catalog]?.flavors || [];
-      return availableIds(stock, group.key, all).size;
+    if (!validStock(stock) || GROUPS.some((group) => !catalogs[group.catalog]?.flavors?.length)) return unverifiedMenu();
+    const available = GROUPS.map((group) => {
+      const all = catalogs[group.catalog].flavors;
+      const ids = availableIds(stock, group.key, all);
+      return all.filter((flavor) => ids.has(flavor.id));
     });
-    const total = counts.reduce((sum, count) => sum + count, 0);
+    const [scoops, machineFlavors, gelato] = available;
+    const sorbets = machineFlavors.filter((flavor) => flavor.category === "Sorbet").length;
+    const yogurts = machineFlavors.length - sorbets;
+    const total = available.reduce((sum, flavors) => sum + flavors.length, 0);
     return [
-      textPart(`The latest published menu lists ${total} flavors: ${counts[0]} scoop flavors, ${counts[1]} frozen yogurt choices, and ${counts[2]} gelato or sorbetto choices. Flavors can change.`),
+      textPart(`The latest published menu lists ${total} flavors: ${scoops.length} scoop flavors, ${yogurts} frozen yogurt choices, ${sorbets} self-serve sorbet choices, and ${gelato.length} gelato or sorbetto choices. Flavors can change.`),
       linkPart("See the latest menu", "stock.html"),
     ];
   }

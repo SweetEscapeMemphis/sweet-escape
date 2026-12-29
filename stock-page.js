@@ -71,12 +71,13 @@
     for (const type of types) {
       const button = document.createElement("button");
       button.type = "button";
-      button.textContent = type;
+      button.textContent = type === "Yogurt" ? "Yogurt & sorbet" : type;
+      button.dataset.stockType = type;
       button.setAttribute("aria-pressed", String(type === state.type));
       button.addEventListener("click", () => {
         state.type = type;
         for (const control of tabs.querySelectorAll("button")) {
-          control.setAttribute("aria-pressed", String(control.textContent === type));
+          control.setAttribute("aria-pressed", String(control.dataset.stockType === type));
         }
         render();
       });
