@@ -9,7 +9,7 @@ const stockPage = read("stock-page.js");
 async function render(updatedAt, { preview = false, failed = false } = {}) {
   const nodes = new Map();
   const element = () => ({
-    children: [], append(node) { this.children.push(node); },
+    children: [], dataset: {}, append(node) { this.children.push(node); },
     addEventListener() {}, setAttribute() {},
   });
   const document = { createElement: element, querySelector(id) {

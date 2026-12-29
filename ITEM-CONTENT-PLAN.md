@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2026-12-29 AM: Beale Street’s Record Drop: A New Year’s Eve Ice Cream Pie. Timely local event and home dessert idea, not product launch.
+- Item coverage ledger: existing scoop catalog, live menu, local card, chocolate image illustrative only. No product or stock change; current labels, nutrition, ingredient, allergy, equipment, facility and cross-contact cautions retained.
+
 - [x] 2026-12-28 PM: When Memphis’s Newsboy Train Carried Ice Cream. Memphis history, not an item launch.
 - Item coverage ledger: scoop category, live menu, Whitten Road local card and illustrative vanilla bean catalog preview; nutrition, label, ingredient, allergen, equipment, facility and cross-contact cautions preserved. No stock or catalog change.
 
