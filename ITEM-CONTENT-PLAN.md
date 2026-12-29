@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2026-12-29 PM: Bosi’s 47-Cent Ice Cream Scoop on Memphis’s Jackson Avenue. Neighborhood history and ice cream weight, not a product launch.
+- Item coverage ledger: existing scoop catalog, live menu and Whitten Road local card; vanilla bean catalog preview illustrative only. Current label, nutrition, ingredient, allergy, facility, equipment and cross-contact cautions retained. No article-driven product or stock change.
+
 - [x] 2026-12-29 AM: Beale Street’s Record Drop: A New Year’s Eve Ice Cream Pie. Timely local event and home dessert idea, not product launch.
 - Item coverage ledger: existing scoop catalog, live menu, local card, chocolate image illustrative only. No product or stock change; current labels, nutrition, ingredient, allergy, equipment, facility and cross-contact cautions retained.
 
