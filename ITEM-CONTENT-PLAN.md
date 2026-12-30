@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2026-12-30 AM: Memphis First Day Hikes and a Maple-Pecan Trail-Mix Sundae. Local outing, separate at-home dessert and existing Maple Roasted Butter Pecan gelato catalog link.
+- Item coverage ledger: existing maple-pecan gelato item, live menu, Whitten Road local card and catalog image preview. Retain current label, nutrition, ingredient, allergy, facility, equipment and cross-contact cautions. No article-driven inventory change; regenerate static directory for upstream stock update.
+
 - [x] 2026-12-29 PM: Bosi’s 47-Cent Ice Cream Scoop on Memphis’s Jackson Avenue. Neighborhood history and ice cream weight, not a product launch.
 - Item coverage ledger: existing scoop catalog, live menu and Whitten Road local card; vanilla bean catalog preview illustrative only. Current label, nutrition, ingredient, allergy, facility, equipment and cross-contact cautions retained. No article-driven product or stock change.
 
