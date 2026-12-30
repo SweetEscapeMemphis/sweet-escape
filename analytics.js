@@ -123,7 +123,7 @@
   stylesheet.dataset.sweetChat = "";
 
   const script = document.createElement("script");
-  script.src = new URL("chat.js?v=20261229-order-hours", root).href;
+  script.src = new URL("chat.js?v=20261230-marketplace-hours", root).href;
   script.defer = true;
   script.dataset.sweetChat = "";
 

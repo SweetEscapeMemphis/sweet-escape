@@ -164,6 +164,19 @@
       ];
     }
 
+    const doorDash = /\bdoor[ -]?dash\b/.test(normalized);
+    const uberEats = /\buber[ -]?eats\b/.test(normalized);
+    const marketplaceHours = /\b(?:hours?|open(?:s|ing)?|clos(?:e|es|ed|ing)|cut[- ]?off|how late|what time.*(?:stop|start))\b/.test(normalized);
+    if (doorDash !== uberEats && marketplaceHours && !asksAboutIngredients &&
+        !/\b(?:cakes?|prices?|pricing|cost|how much|rewards?|loyalty|points|my|our order|order status|track(?:ing)?|arrival|arriv(?:e|es|ing)|driver|wrong|missing|refund|cancel(?:led)?|order number)\b/.test(normalized)) {
+      return [
+        textPart("Marketplace hours can differ from walk-in hours and depend on your address or pickup selection. Check the Sweet Escape listing for current availability."),
+        doorDash
+          ? linkPart("Check Sweet Escape on DoorDash", "https://www.doordash.com/store/sweet-escape-memphis-52781043/", true)
+          : linkPart("Check Sweet Escape on Uber Eats", "https://www.ubereats.com/store/sweet-escape/kLaLE1JVUQGmHkLP8ZxYJg", true),
+      ];
+    }
+
     const asksOrderingHours =
       /\b(?:pick[- ]?up|delivery|online order(?:ing|s)?)\b/.test(normalized) &&
       /\b(?:hours?|times?|open(?:s|ing)?|clos(?:e|es|ed|ing)|cut[- ]?off|how late)\b/.test(normalized) &&

@@ -103,7 +103,8 @@
       const matchesQualifiedYogurt = Boolean(yogurtAliases && qualifiedYogurtName &&
         normalizeSearch(item.name).includes(qualifiedYogurtName));
       const matchesCategoryFirst = Boolean(categoryFirstQuery &&
-        normalizeSearch(item.category) === categoryFirstQuery[1] &&
+        (normalizeSearch(item.category) === categoryFirstQuery[1] ||
+          (categoryFirstQuery[1] === "sorbet" && item.category === "Sorbetto")) &&
         normalizeSearch(item.name).includes(categoryFirstQuery[2]));
       const matchesCategoryLast = Boolean(categoryLastQuery &&
         normalizeSearch(item.category) === categoryLastQuery[2] &&
