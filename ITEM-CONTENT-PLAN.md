@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2026-12-30 PM: When Memphis Sold Ice Cream Cones by the Thousand. Historic wholesale concession supply; not an item launch.
+- Item coverage ledger: scoop catalog, waffle cone serving format, party calculator, live menu, Whitten Road local card and existing press image illustrating modern cone service. Preserve all label, nutrition, ingredient, allergy, facility, equipment and cross-contact cautions. No product/stock change.
+
 - [x] 2026-12-30 AM: Memphis First Day Hikes and a Maple-Pecan Trail-Mix Sundae. Local outing, separate at-home dessert and existing Maple Roasted Butter Pecan gelato catalog link.
 - Item coverage ledger: existing maple-pecan gelato item, live menu, Whitten Road local card and catalog image preview. Retain current label, nutrition, ingredient, allergy, facility, equipment and cross-contact cautions. No article-driven inventory change; regenerate static directory for upstream stock update.
 

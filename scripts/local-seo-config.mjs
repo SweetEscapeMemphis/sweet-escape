@@ -135,6 +135,7 @@ export const articleRelations = {
   "mr-bingle-memphis-ice-cream-cone-hat": local("scoops", { place: "memphis-tn", priority: 18 }),
   "memphis-zoo-lantern-festival-ice-cream-color": local("scoops", { place: "memphis-tn", priority: 18 }),
   "memphis-first-day-hikes-maple-pecan-sundae": local("gelato", { place: "memphis-tn", priority: 18 }),
+  "memphis-alco-ice-cream-cones-by-the-thousand": local("scoops", { place: "memphis-tn", priority: 18 }),
   "bosis-memphis-1981-47-cent-ice-cream-scoop": local("scoops", { place: "memphis-tn", priority: 18 }),
   "beale-street-record-drop-ice-cream-pie": local("scoops", { place: "memphis-tn", priority: 18 }),
   "memphis-newsboy-train-ice-cream": local("scoops", { place: "memphis-tn", priority: 18 }),
