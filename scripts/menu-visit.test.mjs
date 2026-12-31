@@ -6,16 +6,23 @@ import vm from "node:vm";
 const read = file => fs.readFileSync(new URL("../" + file, import.meta.url), "utf8");
 const stockPage = read("stock-page.js");
 
-async function render(updatedAt, { preview = false, failed = false } = {}) {
+async function render(updatedAt, { preview = false, failed = false, fallbackFocused = false } = {}) {
   const nodes = new Map();
   const element = () => ({
-    children: [], dataset: {}, append(node) { this.children.push(node); },
-    addEventListener() {}, setAttribute() {},
+    children: [], dataset: {}, listeners: new Map(), hidden: false,
+    append(node) { this.children.push(node); },
+    contains(node) { return node === this || this.children.some(child => child.contains(node)); },
+    addEventListener(type, handler) { this.listeners.set(type, handler); },
+    setAttribute() {},
   });
   const document = { createElement: element, querySelector(id) {
     if (!nodes.has(id)) nodes.set(id, element());
     return nodes.get(id);
   } };
+  const fallback = document.querySelector("#stock-catalog-fallback");
+  const fallbackLink = element();
+  fallback.append(fallbackLink);
+  document.activeElement = fallbackFocused ? fallbackLink : element();
   const events = [];
   const window = {
     gtag: (...args) => events.push(args),
@@ -33,7 +40,8 @@ async function render(updatedAt, { preview = false, failed = false } = {}) {
   }
   await vm.runInNewContext(stockPage, { window, document, Date: Clock, Intl, URLSearchParams });
   return { events, message: nodes.get("#stock-updated").textContent,
-    card: nodes.get("#stock-grid")?.children.find(n => n.className === "stock-card")?.innerHTML };
+    card: nodes.get("#stock-grid")?.children.find(n => n.className === "stock-card")?.innerHTML,
+    fallback, fallbackLink };
 }
 
 test("menu freshness uses the Memphis date across midnight UTC", async () => {
@@ -79,6 +87,19 @@ test("a public menu render counts once without search terms, preview or failure"
   for (const options of [{ preview: true }, { failed: true }]) {
     assert.equal((await render(null, options)).events.length, 0);
   }
+});
+
+test("catalog fallback stays accessible on load failure or while focused", async () => {
+  assert.equal((await render(null, { failed: true })).fallback.hidden, false);
+  assert.equal((await render("2026-12-16T23:05:00Z")).fallback.hidden, true);
+  const { fallback, fallbackLink } = await render("2026-12-16T23:05:00Z", { fallbackFocused: true });
+  assert.equal(fallback.hidden, false);
+  const focusout = fallback.listeners.get("focusout");
+  assert.equal(typeof focusout, "function");
+  focusout({ relatedTarget: fallbackLink });
+  assert.equal(fallback.hidden, false);
+  focusout({ relatedTarget: null });
+  assert.equal(fallback.hidden, true);
 });
 
 test("the scoop catalog and drive planner lead to the dated menu without claiming daily stock", () => {
