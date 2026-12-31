@@ -137,6 +137,7 @@ export const articleRelations = {
   "memphis-first-day-hikes-maple-pecan-sundae": local("gelato", { place: "memphis-tn", priority: 18 }),
   "memphis-alco-ice-cream-cones-by-the-thousand": local("scoops", { place: "memphis-tn", priority: 18 }),
   "memphis-monster-truck-ice-cream-course": local("scoops", { place: "memphis-tn", priority: 18 }),
+  "memphis-1930s-ice-cream-letter-grades": local("scoops", { place: "memphis-tn", priority: 18 }),
   "bosis-memphis-1981-47-cent-ice-cream-scoop": local("scoops", { place: "memphis-tn", priority: 18 }),
   "beale-street-record-drop-ice-cream-pie": local("scoops", { place: "memphis-tn", priority: 18 }),
   "memphis-newsboy-train-ice-cream": local("scoops", { place: "memphis-tn", priority: 18 }),

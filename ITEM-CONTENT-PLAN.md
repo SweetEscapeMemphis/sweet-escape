@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2026-12-31 PM: When Memphis Gave Ice Cream Letter Grades. Local dairy inspection history and personal preference scorecard, not an item launch.
+- Item coverage ledger: existing hand-dipped service, live menu, nutrition and allergen guide, Whitten Road local card; existing vanilla bean image illustrative only. No contemporary grade, ingredient, process, food safety guarantee or stock claim. Current label, ingredient, nutrition, facility, shared equipment, handling and cross-contact cautions retained. No article-driven product data change.
+
 - [x] 2026-12-31 AM: Memphis Monster Trucks and an Ice Cream Obstacle Course. Family outing and home dessert design, not an item launch.
 - Item coverage ledger: existing Michigan Pot Hole and Traffic Cone Blues scoop entries, 95g published reference serving, their individual allergen and shared equipment cautions, live menu and Whitten Road local card. Traffic Cone Blues catalog image used as illustrative social preview, not event food or availability. No product or stock change.
 
