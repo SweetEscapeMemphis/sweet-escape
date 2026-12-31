@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2026-12-31 AM: Memphis Monster Trucks and an Ice Cream Obstacle Course. Family outing and home dessert design, not an item launch.
+- Item coverage ledger: existing Michigan Pot Hole and Traffic Cone Blues scoop entries, 95g published reference serving, their individual allergen and shared equipment cautions, live menu and Whitten Road local card. Traffic Cone Blues catalog image used as illustrative social preview, not event food or availability. No product or stock change.
+
 - [x] 2026-12-30 PM: When Memphis Sold Ice Cream Cones by the Thousand. Historic wholesale concession supply; not an item launch.
 - Item coverage ledger: scoop catalog, waffle cone serving format, party calculator, live menu, Whitten Road local card and existing press image illustrating modern cone service. Preserve all label, nutrition, ingredient, allergy, facility, equipment and cross-contact cautions. No product/stock change.
 
