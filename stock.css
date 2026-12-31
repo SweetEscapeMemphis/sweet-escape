@@ -62,12 +62,14 @@
   text-underline-offset: .2em;
 }
 
-#stock-list {
+#stock-list,
+#menu-categories {
   scroll-margin-top: 5.25rem;
 }
 
 @media (min-width: 761px) {
-  #stock-list {
+  #stock-list,
+  #menu-categories {
     scroll-margin-top: 12rem;
   }
 }

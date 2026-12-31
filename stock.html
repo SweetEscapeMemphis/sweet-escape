@@ -27,14 +27,14 @@
     <meta property="og:url" content="https://www.sweetescapememphis.com/stock.html">
     <meta property="og:image" content="https://www.sweetescapememphis.com/assets/scoops/cookie-dough.webp">
     <link rel="stylesheet" href="home.css?v=20261209-local-seo">
-    <link rel="stylesheet" href="stock.css?v=20261217-visit">
+    <link rel="stylesheet" href="stock.css?v=20261231-catalog-fallback">
     <link rel="stylesheet" href="chat.css?v=20261219-compact">
     <script defer src="data/flavors.js?v=20261113-1"></script>
     <script defer src="data/yogurt-flavors.js?v=20260808-2"></script>
     <script defer src="data/gelato-flavors.js?v=20260827-1"></script>
     <script defer src="data/specialty-items.js?v=20261219-menu"></script>
     <script defer src="stock-store.js?v=20261211-catalog"></script>
-    <script defer src="stock-page.js?v=20261230-sorbetto-search"></script>
+    <script defer src="stock-page.js?v=20261231-catalog-fallback"></script>
     <script defer src="chat.js?v=20261230-marketplace-hours" data-sweet-chat></script>
   <link rel="stylesheet" href="/breadcrumbs.css?v=20261027-1"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.sweetescapememphis.com/"}, {"@type": "ListItem", "position": 2, "name": "In stock", "item": "https://www.sweetescapememphis.com/stock.html"}]}</script>    <link rel="stylesheet" href="/preferred-source.css?v=20261209-qa">
     <link rel="stylesheet" href="/restock-alerts.css?v=3">
@@ -81,7 +81,7 @@
           <div><strong id="stock-total">—</strong><span>Total items</span></div>
           <div><strong id="stock-scoop-count">—</strong><span>Scoop flavors</span></div>
           <div><strong id="stock-yogurt-count">—</strong><span>Yogurt &amp; sorbet</span></div>
-          <div><strong id="stock-gelato-count">—</strong><span>Gelato flavors</span></div>
+          <div><strong id="stock-gelato-count">—</strong><span>Gelato &amp; sorbetto</span></div>
           <div id="stock-specialty-summary" hidden><strong id="stock-specialty-count">—</strong><span>Specialties</span></div>
         </div>
         <noscript><style>#stock-updated, .stock-summary[hidden], .stock-search { display: none; }</style></noscript>
@@ -101,10 +101,10 @@
 
         <div class="stock-check">
           <p class="stock-updated" id="stock-updated" role="status">Checking availability…</p>
+          <p id="stock-catalog-fallback"><a href="#menu-categories">Browse the full catalogs</a> if the latest menu doesn’t load. Catalogs show what we may carry, not current availability.</p>
           <p>Coming for a specific flavor? <a href="tel:+19017185812">Call (901) 718-5812</a> to check before you drive over.</p>
           <p id="ask-specialties">Ask us about <a href="/ice-cream-cakes.html">Ice Cream Cake</a> and <a href="/specialties.html#rose-cone">Rose Cone</a> availability.</p>
         </div>
-        <noscript><p>The live list needs JavaScript. You can also browse the full catalogs below.</p></noscript>
         <p class="stock-alert-catalog"><a href="/visit.html#directions">Plan your visit to Suite 106</a><span class="stock-alert-hint"> · Looking for something else? <a href="/item-directory.html">Browse all items and sign up for a stock alert.</a></span></p>
         <div class="stock-tabs" id="stock-tabs" aria-label="Stock type"></div>
         <div class="stock-grid" id="stock-grid" aria-live="polite"></div>
@@ -116,7 +116,7 @@
           </section>
         </template>
       </section>
-      <section class="stock-browser" id="menu-categories" aria-labelledby="menu-categories-title">
+      <section class="stock-browser" id="menu-categories" tabindex="-1" aria-labelledby="menu-categories-title">
         <h2 id="menu-categories-title">Explore the full menu</h2>
         <ul>
           <li><a href="/flavors.html">Hand-dipped ice cream and sherbet</a></li>
@@ -127,7 +127,7 @@
         </ul>
         <p>Find the <a href="/specialties/dubai-dream/">Dubai Dream chocolate dessert</a>, <a href="/specialties/ice-cream-nachos/">ice cream nachos</a>, and <a href="/specialties/self-serve-frozen-yogurt/">self-serve frozen yogurt with toppings</a> in the catalog.</p>
         <p>Explore the <a href="/specialties/blondie-sundae/">Blondie Sundae</a> and <a href="/specialties/peanut-butter-cookie-dough-sundae/">Peanut Butter Cookie Dough Sundae</a>. Check each page for menu status.</p>
-        <p>Catalog entries show what we may carry. Use the list above for published availability. <a href="/visit.html">See hours and directions.</a></p>
+        <p>Catalog entries show what we may carry, not current availability. Check the latest menu or call the shop for a specific flavor. <a href="/visit.html">See hours and directions.</a></p>
         <div class="stock-feedback">
           <h3>Have you visited Sweet Escape?</h3>
           <p>We welcome honest feedback about your visit to our Whitten Road shop.</p>

@@ -11,6 +11,7 @@
   }
   const grid = document.querySelector("#stock-grid");
   const search = document.querySelector("#stock-search");
+  const catalogFallback = document.querySelector("#stock-catalog-fallback");
   const tabs = document.querySelector("#stock-tabs");
   const yogurtGuide = document.querySelector("#yogurt-machine-guide");
   const types = ["All", "Scoops", "Yogurt", "Gelato"];
@@ -57,6 +58,16 @@
   }
   document.querySelector("[data-stock-summary]").hidden = false;
   search.disabled = false;
+  // Do not remove a focused fallback while the shopper is using it.
+  if (catalogFallback) {
+    if (catalogFallback.contains(document.activeElement)) {
+      catalogFallback.addEventListener("focusout", (event) => {
+        if (!catalogFallback.contains(event.relatedTarget)) catalogFallback.hidden = true;
+      });
+    } else {
+      catalogFallback.hidden = true;
+    }
+  }
 
   search.addEventListener("input", () => {
     state.query = normalizeSearch(search.value);
@@ -71,7 +82,7 @@
     for (const type of types) {
       const button = document.createElement("button");
       button.type = "button";
-      button.textContent = type === "Yogurt" ? "Yogurt & sorbet" : type;
+      button.textContent = type === "Yogurt" ? "Yogurt & sorbet" : type === "Gelato" ? "Gelato & sorbetto" : type;
       button.dataset.stockType = type;
       button.setAttribute("aria-pressed", String(type === state.type));
       button.addEventListener("click", () => {
@@ -162,7 +173,7 @@
         const heading = document.createElement("h3");
         heading.className = "stock-group-heading";
         heading.textContent = {
-          Scoops: "Scoop flavors", Yogurt: "Frozen yogurt & sorbet", Gelato: "Gelato flavors", Specialties: "Specialties",
+          Scoops: "Scoop flavors", Yogurt: "Frozen yogurt & sorbet", Gelato: "Gelato & sorbetto", Specialties: "Specialties",
         }[item.type];
         grid.append(heading);
         if (item.type === "Yogurt" && yogurtGuide?.content && !state.query) {
@@ -183,7 +194,7 @@
         <div class="stock-card-copy">
           <span class="stock-status">${draft ? "Preview" : today ? '<i aria-hidden="true"></i>In stock' : "On latest menu"}</span>
           <h3>${escapeHTML(item.name)}</h3>
-          <p>${item.type === "Yogurt" && item.category === "Sorbet" ? "Sorbet" : `${escapeHTML(item.type)} · ${escapeHTML(item.category)}`}</p>
+          <p>${item.type === "Yogurt" && item.category === "Sorbet" ? "Sorbet" : item.type === "Gelato" && item.category === "Sorbetto" ? "Sorbetto" : `${escapeHTML(item.type)} · ${escapeHTML(item.category)}`}</p>
           ${item.type === "Yogurt" ? `<p class="stock-card-pairing${partners ? " has-twist" : ""}">${escapeHTML(pairing)}</p>` : ""}
         </div>
         </a>
