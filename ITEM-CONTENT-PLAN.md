@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2027-01-01 PM: Memphis’s Merrymobile: The Round Ice Cream Truck. Historic local vehicle and handheld frozen treats, not an item launch.
+- Item coverage ledger: existing cookie ice cream sandwich page, scoop catalog, live menu and local visit card; existing present-day sandwich image illustrative only. Preserve ingredient, nutrition, label, facility, shared equipment, handling and cross-contact cautions; no historic product equivalence, stock or catalog changes.
+
 - [x] 2027-01-01 AM: Graceland’s Birthday Cake Tradition and Ice Cream for a Crowd. Verified annual cake tradition and home celebration planning, not an item launch.
 - Item coverage ledger: existing ice cream cake pickup service and cookies-and-cream illustrative cake image, party calculator and live scoop menu. Cake options, dimensions, flavors, prices, notice, pickup and allergens must be confirmed; no current cake or flavor availability claim, no event cake or shop recipe inference. Current label, nutrition, ingredient, facility, shared equipment, handling and cross-contact cautions retained. No article-driven product/stock change.
 
