@@ -172,7 +172,7 @@
 
     function updateHeaderHeight() {
       const height = header && getComputedStyle(header).position === "sticky" ? header.offsetHeight : 0;
-      story.style.setProperty("--film-header-height", height + "px");
+      story.style.setProperty("--film-header-height", `calc(${height}px + var(--welcome-height, 0px))`);
     }
     updateHeaderHeight();
     if (header && "ResizeObserver" in window) new ResizeObserver(updateHeaderHeight).observe(header);

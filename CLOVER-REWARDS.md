@@ -189,3 +189,15 @@ firebase emulators:exec --only auth,firestore,functions --project demo-sweet-esc
 The test confirms that the emulator's existing Google UID gets the exact
 customer ID from Clover, and that unlink releases the website claim.
 The integration uses the customer-list GET endpoint against sandbox only.
+
+## One-time welcome offer
+
+The website banner is off by default. It is separate from the ongoing 15% reward at 50 points. The site never issues an offer or collects a customer's phone number or email for this promotion.
+
+1. In Clover, open **More → Rewards → Program → Customer bonuses → Welcome Bonus → Add → Customize**. Some dashboards show **Customers → Rewards → Your rewards → Sign-up bonus**. Check the plan and any fee before subscribing. Use a one-time 15% discount for new members on a future purchase. Check the qualifying action and what happens for customers who enroll before they pay. Do not change the points catalog.
+2. On each register open **Rewards → Settings**. Enable **Rewards in customer-facing mode** and **Post-Pay Rewards screen**. On a paired Mini look for **Rewards on the customer-facing Mini**. Invite the customer to join after paying. This is a checkout prompt. Use the counter sign for continuous visibility only once the offer works.
+3. Check separate new phone and email signups. Confirm the completed sale keeps its original total. At the next checkout, choose **Pay → Select customer**, look up the same contact, and redeem the welcome offer before payment. A $20 eligible subtotal should drop to $17 before tax with no points spent. Confirm it cannot be redeemed again and an existing member does not get another welcome offer. Do not rely on the checkout prompt alone to enforce eligibility for customers joining elsewhere.
+4. For web enrollment, use only a tested public Sweet Escape link supplied by Clover, with no customer or account credentials. Verify it enrolls this location and issues the same offer once. The general Clover app download, a receipt code, and the website account page do not establish this. If a verified link is available, set `enrollmentUrl` in `welcome-offer.js`. If empty, the button explains how to sign up in store and links to directions.
+5. After verification, set `offerEnabled` to `true`, update the asset versions on the participating pages, run the site checks and publish through the normal release process. Dismissal hides the strip on that browser for 14 days. To pause, turn the switch off and republish. Honor offers already issued through Clover.
+
+See [Clover bonus settings](https://www.clover.com/en-US/help/enable-custom-bonus-plus-rewards-new), [sign-up bonuses](https://www.clover.com/en-US/help/enable-birthday-and-signup-bonuses), [device settings](https://www.clover.com/en-US/help/award-points-using-the-register-app) and [redemption](https://www.clover.com/en-US/help/redeem-points).

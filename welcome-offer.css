@@ -1,0 +1,115 @@
+/* The offer sits above the existing navigation, including on short phones. */
+html:has(#welcome-offer) { scroll-padding-top: var(--welcome-offset); }
+html:has(#welcome-details[open]) { overflow: hidden; }
+#welcome-offer + .topbar,
+#welcome-offer + .shop-header { top: var(--welcome-height, 0px); }
+@media (min-width: 761px) {
+  #welcome-offer + .home-topbar { top: var(--welcome-height, 0px); }
+}
+#welcome-offer, #welcome-details {
+  --berry: #922149;
+  --chocolate: #48262c;
+  --blush: #ffdde7;
+  --serif: Georgia, "Times New Roman", serif;
+  color: var(--chocolate);
+  font-family: system-ui, sans-serif;
+}
+#welcome-offer {
+  position: sticky;
+  top: 0;
+  z-index: 94;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(.75rem, 2vw, 1.5rem);
+  padding: .25rem 3.25rem;
+  background: var(--blush);
+}
+.welcome-copy { display: flex; align-items: baseline; gap: 1rem; line-height: 1.25; }
+.welcome-copy strong { font: bold 1.3rem/1.15 var(--serif); letter-spacing: -.02em; }
+.welcome-copy span { font-size: .9rem; }
+.welcome-scoops { display: flex; justify-content: center; align-items: center; }
+.welcome-scoops img { width: 2.65rem; height: auto; }
+.welcome-scoops img + img { margin-left: -.8rem; }
+.welcome-scoops img:nth-child(2) { z-index: 1; transform: translateY(-.2rem); }
+.welcome-action, .welcome-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  min-height: 44px;
+  border-radius: 99px;
+  line-height: 1.2;
+}
+.welcome-action {
+  background: var(--berry);
+  color: white;
+  padding: .6rem 1.25rem;
+  text-decoration: none;
+  font: bold 1rem/1.15 var(--serif);
+  white-space: nowrap;
+}
+.welcome-action:hover { background: #721838; }
+.welcome-close {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: .45rem;
+  width: 44px;
+  padding: 0;
+  font: 1.65rem/1 system-ui, sans-serif;
+  color: var(--chocolate);
+  background: transparent;
+}
+.welcome-close:hover { background: #92214912; }
+.welcome-action:focus-visible, .welcome-close:focus-visible { outline: 2px solid var(--chocolate); outline-offset: 2px; }
+
+#welcome-details {
+  width: min(27rem, calc(100% - 1.5rem));
+  max-height: calc(100svh - 2rem);
+  overflow: auto;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 1.2rem;
+  background: #fffaf5;
+  text-align: center;
+  box-shadow: 0 1rem 4rem #36122040;
+}
+#welcome-details::backdrop { background: #2e0d1cb0; }
+.welcome-body { --inset: clamp(1.15rem, 5vw, 2rem); padding: 0 var(--inset) 1.45rem; }
+#welcome-details .welcome-close { top: .35rem; transform: none; z-index: 2; }
+#welcome-details .welcome-scoops {
+  padding: 1.9rem 0 0;
+  margin: 0 calc(-1 * var(--inset)) .65rem;
+  background: linear-gradient(to bottom, var(--blush) 68%, transparent 68%);
+}
+#welcome-details .welcome-scoops img { width: min(24vw, 6.9rem); }
+#welcome-details .welcome-scoops img + img { margin-left: -1.5rem; }
+#welcome-details .welcome-scoops img:nth-child(2) { transform: translateY(-.85rem); }
+#welcome-details h2 { margin: .42rem 0 1rem; font: bold clamp(1.55rem, 6.5vw, 2.15rem)/1.07 var(--serif); letter-spacing: -.035em; text-wrap: balance; }
+#welcome-details p { margin: .7rem 0; font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
+#welcome-details .welcome-name { font-size: .9rem; color: var(--berry); font-weight: 750; margin: 0; }
+#welcome-details .welcome-action { margin-top: .55rem; min-height: 48px; padding-inline: 2.1rem; font-size: 1.1rem; }
+#welcome-details .welcome-terms { font-size: .8rem; color: #65504c; margin: .95rem auto 0; text-wrap: balance; }
+
+@media (max-width: 800px) {
+  .welcome-copy { display: grid; gap: .08rem; }
+  .welcome-copy strong { font-size: 1.12rem; }
+  .welcome-copy span { font-size: .8rem; }
+}
+@media (max-width: 560px) {
+  #welcome-offer { padding: .35rem 0 .35rem .8rem; gap: .25rem; }
+  #welcome-offer .welcome-scoops { display: none; }
+  .welcome-copy { flex: 1; }
+  .welcome-copy strong { font-size: clamp(.9rem, 4.3vw, 1.16rem); }
+  .welcome-copy span { font-size: clamp(.73rem, 3.35vw, .86rem); }
+  #welcome-offer .welcome-action { font-size: .92rem; padding-inline: .8rem; }
+  #welcome-offer .welcome-close { position: static; transform: none; flex: 0 0 44px; }
+}
+@media (max-width: 355px) {
+  #welcome-offer { padding-left: .5rem; gap: .12rem; }
+  #welcome-offer .welcome-action { font-size: .84rem; padding-inline: .5rem; }
+}
+@media print { #welcome-offer, #welcome-details { display: none; } }

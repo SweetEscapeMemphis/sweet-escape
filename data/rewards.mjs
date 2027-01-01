@@ -11,7 +11,7 @@ export const rewards = [
 export const eligibility = "These are the advertised reward tiers. Clover determines your points, reward eligibility, and redemption.";
 export const cloverRewardsUrl = "https://customers.clover.com/start/";
 export const rewardsFaq = [
-  ["How do I join Sweet Escape Rewards?", "Give your phone number at the Sweet Escape register at 1674 Whitten Rd, Suite 106 in Memphis. Joining is free."],
+  ["How do I join Sweet Escape Rewards?", "Sign up with your phone number or email at the Sweet Escape register at 1674 Whitten Rd, Suite 106 in Memphis. Joining is free."],
   ["What can I redeem my points for?", rewards.map(({ points, title }) => `${points} points for ${title}`).join("; ") + `. ${eligibility}`],
   ["How do I check my points?", "Check your balance and available rewards in the Clover app or ask at the register."],
 ];
