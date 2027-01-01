@@ -1,4 +1,5 @@
 import { getAccountAuth } from "./firebase-auth.js?v=1";
+import { setupPass } from "./website-pass.js?v=1";
 import { setupRewards } from "./rewards.js?v=1";
 import { submitRestock } from "../restock-client.js?v=1";
 
@@ -120,12 +121,14 @@ try {
   const { auth, firebaseAuth } = await getAccountAuth();
   const google = new firebaseAuth.GoogleAuthProvider();
   google.setCustomParameters({ prompt: "select_account" });
+  const showPass = setupPass();
   const showRewards = setupRewards({ auth, firebaseAuth, google });
   let focusAfterChange = false;
   let accountView = 0;
 
   firebaseAuth.onAuthStateChanged(auth, async (signedInUser) => {
     const account = ++accountView;
+    showPass(undefined);
     let user = null;
     try {
       if (signedInUser && (await signedInUser.getIdTokenResult()).signInProvider === "google.com") {
@@ -141,6 +144,7 @@ try {
     name.textContent = user?.displayName ?? "";
     email.textContent = user?.email ?? "";
     status.textContent = "";
+    showPass(user);
     void showAlerts(user);
     showRewards(user);
     if (focusAfterChange) {

@@ -8,8 +8,8 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
     <link rel="stylesheet" href="/home.css?v=20260822-7">
     <link rel="stylesheet" href="/rewards.css?v=20261202-1">
-    <link rel="stylesheet" href="/account/account.css?v=4">
-    <script type="module" src="/account/account.js?v=6"></script>
+    <link rel="stylesheet" href="/account/account.css?v=5">
+    <script type="module" src="/account/account.js?v=7"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to account</a>
@@ -25,8 +25,24 @@
     <main class="account-main" id="main-content">
       <div class="account-card">
         <h1>Your Sweet Escape account</h1>
+        <section id="website-pass" class="website-pass" aria-labelledby="pass-title" hidden>
+          <h2 id="pass-title">15% off your next visit</h2>
+          <p role="status" id="pass-message"></p>
+          <div id="pass-ticket" hidden>
+            <strong id="pass-code"></strong>
+            <p>Show this code before you pay. Find it here anytime by signing in with the same Google account.</p>
+            <small>One use in store. Cannot be combined with other offers.</small>
+          </div>
+          <form id="pass-staff" hidden>
+            <label for="pass-entry">Customer’s website pass</label>
+            <input id="pass-entry" type="text" required maxlength="13" autocapitalize="characters" spellcheck="false" autocomplete="off" placeholder="A1B2C D3E4F">
+            <button id="pass-check" class="home-button secondary" type="submit">Check pass</button>
+            <button id="pass-redeem" class="home-button primary" type="button" hidden>Redeem once</button>
+          </form>
+          <button id="pass-retry" class="home-button secondary" type="button" hidden>Try again</button>
+        </section>
         <div id="account-signed-out" hidden>
-          <p>Use your Google account to sign in or create a Sweet Escape account.</p>
+          <p>Sign in or create a free Sweet Escape account.</p>
           <button class="google-signin" id="account-sign-in" type="button">
             <img src="/account/google-g.png" alt="" width="18" height="18">
             <span>Sign in with Google</span>
@@ -40,7 +56,7 @@
           <button class="home-button secondary" id="account-sign-out" type="button">Sign out</button>
           <section class="account-rewards" id="sweet-escape-rewards" aria-labelledby="account-rewards-heading">
             <h2 id="account-rewards-heading"><span aria-hidden="true" class="account-rewards-icon">✦</span> Sweet Escape Rewards</h2>
-            <p><strong>Your rewards, all in one place.</strong></p>
+            <p>Join the Clover points program at the register with your phone number or email.</p>
             <p id="rewards-intro">Already earning rewards at Sweet Escape? Connect the phone number you use in-store to link your rewards account to your online profile.</p>
             <div id="rewards-connected" hidden>
               <p class="rewards-connected"><strong>Rewards Account Connected</strong></p>
@@ -97,7 +113,7 @@
         <noscript><p>Enable JavaScript to sign in to Sweet Escape.</p></noscript>
         <details class="account-privacy" id="account-privacy">
           <summary>Account privacy</summary>
-          <p>Sweet Escape uses Firebase Authentication to manage sign-in and store your account name and email. Stock alert history includes requests and emails sent to your verified account address. The store can review alerts requested from signed-in accounts. If you connect Clover Rewards, Sweet Escape stores the link and a masked phone number. To request removal of your website account, email <a href="mailto:sweetescapememphis@gmail.com">sweetescapememphis@gmail.com</a>.</p>
+          <p>Sweet Escape uses Firebase Authentication to manage sign-in and store your account name and email. For website passes we keep a coded account identifier, pass code, signup time and redemption time. Stock alert history includes requests and emails sent to your verified account address. The store can review alerts requested from signed-in accounts. If you connect Clover Rewards, Sweet Escape stores the link and a masked phone number. To request removal of your website account, email <a href="mailto:sweetescapememphis@gmail.com">sweetescapememphis@gmail.com</a>.</p>
         </details>
       </div>
       <img class="account-photo" src="/assets/specialties/dubai-dream-photo-20261113.webp" alt="" width="1000" height="1000" decoding="async">
