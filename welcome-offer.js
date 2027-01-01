@@ -1,8 +1,5 @@
 (() => {
-  // Enable only after testing the one-time Welcome Bonus on this store's Clover.
-  const offerEnabled = false;
-  // Optional public Clover enrollment URL. Blank means join at the register.
-  const enrollmentUrl = "";
+  const offerEnabled = true;
   if (!offerEnabled || document.getElementById("welcome-offer")) return;
   const header = document.querySelector("header#top");
   if (!header) return;
@@ -12,17 +9,6 @@
     if (Number(localStorage.getItem(key)) > Date.now()) return;
   } catch { /* Storage can be disabled. The close button still works. */ }
 
-  function cloverLink(value) {
-    if (!value) return null;
-    let url;
-    try { url = new URL(value); } catch { return null; }
-    if (url.protocol !== "https:" || url.username || url.password || url.port ||
-        !["customers.clover.com", "www.clover.com"].includes(url.hostname) ||
-        (["/", "/start", "/start/"].includes(url.pathname) && !url.search)) return null;
-    return url;
-  }
-
-  const signup = cloverLink(enrollmentUrl);
   const scoops = `<span class="welcome-scoops" aria-hidden="true">
     <img src="/assets/scoops/responsive/mint-chip-300.webp" width="300" height="300" alt="">
     <img src="/assets/scoops/responsive/black-cherry-300.webp" width="300" height="300" alt="">
@@ -30,14 +16,14 @@
   </span>`;
   const bar = document.createElement("aside");
   bar.id = "welcome-offer";
-  bar.setAttribute("aria-label", "Sweet Escape Rewards welcome offer");
+  bar.setAttribute("aria-label", "Sweet Escape website welcome offer");
   bar.innerHTML = `
     ${scoops}
     <div class="welcome-copy">
       <strong>15% off your next visit</strong>
-      <span>For new Rewards members</span>
+      <span>For new website accounts</span>
     </div>
-    <button type="button" class="welcome-action" aria-haspopup="dialog" aria-controls="welcome-details">${signup ? "Join free" : "How to join"}</button>
+    <button type="button" class="welcome-action" aria-haspopup="dialog" aria-controls="welcome-details">Get my pass</button>
     <button type="button" class="welcome-close" aria-label="Dismiss welcome offer">&times;</button>`;
 
   const dialog = document.createElement("dialog");
@@ -48,21 +34,13 @@
     <div class="welcome-body">
       <button type="button" class="welcome-close" aria-label="Close offer details" autofocus>&times;</button>
       ${scoops}
-      <p class="welcome-name">Sweet Escape Rewards</p>
+      <p class="welcome-name">Sweet Escape welcome pass</p>
       <h2 id="welcome-title">15% off your next visit</h2>
-      <p id="welcome-join">${signup
-        ? "Join free through Clover with your phone number or email. You can also sign up at the register after you pay."
-        : "After you pay, sign up for free on the Clover screen with your phone number or email."}</p>
-      <p id="welcome-redeem">On your next visit, check in with the same number or email before you pay. We’ll apply your discount.</p>
-      <a class="welcome-action" href="/visit.html#directions">Plan your visit</a>
-      <p class="welcome-terms">One welcome offer per new member. No points needed.</p>
+      <p id="welcome-join">Create your free website account with Google. Your 15% pass will appear in your account automatically.</p>
+      <p id="welcome-redeem">On your next visit, show the pass to our team before you pay.</p>
+      <a class="welcome-action" href="/account/#website-pass">Get my pass</a>
+      <p class="welcome-terms">One use per new website account. Cannot be combined with other offers. Join Clover Rewards separately at the register with your phone number or email.</p>
     </div>`;
-  if (signup) {
-    const link = dialog.querySelector("a");
-    link.href = signup.href;
-    link.textContent = "Join with Clover";
-    link.referrerPolicy = "no-referrer";
-  }
 
   const trigger = bar.querySelector(".welcome-action");
   trigger.addEventListener("click", () => dialog.showModal());

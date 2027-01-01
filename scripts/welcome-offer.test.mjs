@@ -19,9 +19,8 @@ test("menu and visit pages include one welcome bar, with no banner on account or
   }
 });
 
-function preview({ enabled = true, url = "", storage } = {}) {
-  const script = source.replace(/const offerEnabled = (true|false);/, "const offerEnabled = " + enabled + ";")
-    .replace(/const enrollmentUrl = ".*";/, "const enrollmentUrl = " + JSON.stringify(url) + ";");
+function preview({ enabled = true, storage } = {}) {
+  const script = source.replace(/const offerEnabled = (true|false);/, "const offerEnabled = " + enabled + ";");
   const link = {};
   const handlers = {};
   const stub = {
@@ -58,20 +57,13 @@ test("a disabled or previously dismissed offer stays hidden", () => {
   assert.ok(preview({ storage }).bar);
 });
 
-test("in-store guidance works with storage blocked and directs customers to Clover after payment", () => {
+test("online offer links to the account and distinguishes Clover signup", () => {
   const { bar, dialog } = preview();
   assert.match(bar.innerHTML, /15% off your next visit/);
-  assert.match(dialog.innerHTML, /After you pay.*phone number or email/);
+  assert.match(bar.innerHTML, /new website accounts/);
+  assert.match(dialog.innerHTML, /with Google/);
+  assert.match(dialog.innerHTML, /at the register with your phone number or email/);
   assert.match(dialog.innerHTML, /before you pay/);
-  assert.match(dialog.innerHTML, /href="\/visit.html#directions"/);
+  assert.match(dialog.innerHTML, /href="\/account\/#website-pass"/);
   assert.doesNotMatch(dialog.innerHTML, /<form|<input/);
-});
-
-test("only a configured Clover link enables the online action", () => {
-  for (const url of ["", "bad", "https://customers.clover.com/start/", "http://customers.clover.com/signup",
-                     "https://customers.clover.com.example.org/", "javascript:void(0)"]) {
-    assert.equal(preview({ url }).link.href, undefined);
-  }
-  const url = "https://customers.clover.com/start/?merchantUuid=fixture&perkUuid=fixture";
-  assert.equal(preview({ url }).link.href, url);
 });

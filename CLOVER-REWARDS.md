@@ -190,14 +190,26 @@ The test confirms that the emulator's existing Google UID gets the exact
 customer ID from Clover, and that unlink releases the website claim.
 The integration uses the customer-list GET endpoint against sandbox only.
 
-## One-time welcome offer
+## Website Pass 15%
 
-The website banner is off by default. It is separate from the ongoing 15% reward at 50 points. The site never issues an offer or collects a customer's phone number or email for this promotion.
+**Website signup.** The sticky offer opens [Account](https://www.sweetescapememphis.com/account/#website-pass). A customer creating a new website account with Google receives a code there automatically. The same Google account shows the same pass until it is used. Existing website accounts created before the campaign started are ineligible. No email or text is sent.
 
-1. In Clover, open **More → Rewards → Program → Customer bonuses → Welcome Bonus → Add → Customize**. Some dashboards show **Customers → Rewards → Your rewards → Sign-up bonus**. Check the plan and any fee before subscribing. Use a one-time 15% discount for new members on a future purchase. Check the qualifying action and what happens for customers who enroll before they pay. Do not change the points catalog.
-2. On each register open **Rewards → Settings**. Enable **Rewards in customer-facing mode** and **Post-Pay Rewards screen**. On a paired Mini look for **Rewards on the customer-facing Mini**. Invite the customer to join after paying. This is a checkout prompt. Use the counter sign for continuous visibility only once the offer works.
-3. Check separate new phone and email signups. Confirm the completed sale keeps its original total. At the next checkout, choose **Pay → Select customer**, look up the same contact, and redeem the welcome offer before payment. A $20 eligible subtotal should drop to $17 before tax with no points spent. Confirm it cannot be redeemed again and an existing member does not get another welcome offer. Do not rely on the checkout prompt alone to enforce eligibility for customers joining elsewhere.
-4. For web enrollment, use only a tested public Sweet Escape link supplied by Clover, with no customer or account credentials. Verify it enrolls this location and issues the same offer once. The general Clover app download, a receipt code, and the website account page do not establish this. If a verified link is available, set `enrollmentUrl` in `welcome-offer.js`. If empty, the button explains how to sign up in store and links to directions.
-5. After verification, set `offerEnabled` to `true`, update the asset versions on the participating pages, run the site checks and publish through the normal release process. Dismissal hides the strip on that browser for 14 days. To pause, turn the switch off and republish. Honor offers already issued through Clover.
+**At checkout.** Use the store's designated, supervised device. A manager signs in on the Account page using the store Google account. Keep the credentials private. Never sign in on a customer's phone.
 
-See [Clover bonus settings](https://www.clover.com/en-US/help/enable-custom-bonus-plus-rewards-new), [sign-up bonuses](https://www.clover.com/en-US/help/enable-birthday-and-signup-bonuses), [device settings](https://www.clover.com/en-US/help/award-points-using-the-register-app) and [redemption](https://www.clover.com/en-US/help/redeem-points).
+1. Ask to see the customer's pass in their website account before taking payment. Enter the ten characters on the store device and select **Check pass**.
+2. Check the signup time. Confirm this is the customer's next visit and no other offer is being applied. A pass used at signup cannot be distinguished from a later visit by the website. Do not accept an image as proof of validity.
+3. When ready to take payment, select **Redeem once**. Wait for the green **Redeemed** message. In Clover, use the **Website Pass 15%** discount on that order once. Verify the total. A $20 eligible subtotal becomes $17 before tax.
+4. If the pass is missing, used, or cannot be verified, do not give another discount. If the response is lost, check the code again and compare its use time with the order. A manager should resolve payment failures or voids before honoring a consumed pass.
+
+**Separate Clover offers.** This manual Clover discount button does not validate a code. The site does not read or write Clover rewards, orders or balances. Clover phone or email enrollment at the register, receipt promotions and the 50-point reward run independently. The website cannot detect another Google account or an earlier Clover welcome offer. Check for overlapping discounts before redeeming. Do not spend customer points for a website pass.
+
+## Website pass service
+
+The store owns the standalone Google Apps Script project **Sweet Escape Website Passes**. Source is in `welcome-pass/Code.gs`. Keep the project private. The web app is deployed as the owner, accessible to Anyone for POST requests. It checks the Firebase token with Identity Platform on each request and permits staff operations only for the verified store Google identity. Keep pass codes and ID tokens out of URLs, logs and analytics. Deployment uses the web app URL in `account/website-pass.js`.
+
+- Run `initializePasses` only in the private editor. It sets a campaign start and private key on first run and checks the workflow with synthetic records in memory. It preserves existing state on later runs. Update the same deployment for service changes. Do not recreate the project, clear properties or change the campaign key. That could invalidate passes or allow repeat redemption.
+- Script Properties store a keyed identifier, pass code, signup time and use timestamp. Monitor the project's storage and execution quotas. Keep redemption records during any migration. Changes run under a script lock. An unsuccessful response never confirms a discount.
+- To pause, set the script property `paused` to `yes`, turn off `offerEnabled` in `welcome-offer.js`, update asset versions and remove signup claims from the signed-out account panel and FAQ. Existing codes still work. To resume, clear the pause switch and restore the announcements.
+- Run `node --test scripts/pass-service.test.mjs scripts/website-pass.test.mjs scripts/welcome-offer.test.mjs` plus the regular site checks before publishing. Test the store account with an unissued code. Do not consume a customer's pass for testing.
+
+See [Clover sign-up bonuses](https://www.clover.com/en-US/help/enable-birthday-and-signup-bonuses) and [register settings](https://www.clover.com/en-US/help/award-points-using-the-register-app) for the separate in-store program.

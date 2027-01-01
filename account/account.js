@@ -1,6 +1,6 @@
 import { getAccountAuth } from "./firebase-auth.js?v=1";
 import { setupPass } from "./website-pass.js?v=1";
-import { setupRewards } from "./rewards.js?v=1";
+import { setupRewards } from "./rewards.js?v=2";
 import { submitRestock } from "../restock-client.js?v=1";
 
 const signedOut = document.querySelector("#account-signed-out");
@@ -149,7 +149,7 @@ try {
     showRewards(user);
     if (focusAfterChange) {
       focusAfterChange = false;
-      if (user) signOutButton.focus();
+      if (user) document.getElementById("website-pass").focus();
       else {
         status.textContent = "You’re signed out.";
         signInButton.focus();

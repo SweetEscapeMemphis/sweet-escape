@@ -148,7 +148,7 @@ export function setupRewards({ auth, firebaseAuth, google, request = rewardsRequ
 
   function load() {
     if (!enabled) {
-      status.textContent = "Online rewards account linking is currently unavailable.";
+      status.textContent = "Clover points are separate from your website pass.";
       return;
     }
     void run(async ({ call, current }) => {
@@ -160,7 +160,7 @@ export function setupRewards({ auth, firebaseAuth, google, request = rewardsRequ
       link = result;
       available = result.linkingAvailable === true;
       editing = available && !result.linked;
-      status.textContent = available ? "" : "Online rewards account linking is currently unavailable.";
+      status.textContent = available ? "" : "Clover points are separate from your website pass.";
     }, "Your rewards account couldn’t load. Please try again.");
   }
 
