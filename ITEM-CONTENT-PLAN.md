@@ -1,5 +1,8 @@
 # Sweet Escape item indexing and editorial plan
 
+- [x] 2027-01-01 AM: Graceland’s Birthday Cake Tradition and Ice Cream for a Crowd. Verified annual cake tradition and home celebration planning, not an item launch.
+- Item coverage ledger: existing ice cream cake pickup service and cookies-and-cream illustrative cake image, party calculator and live scoop menu. Cake options, dimensions, flavors, prices, notice, pickup and allergens must be confirmed; no current cake or flavor availability claim, no event cake or shop recipe inference. Current label, nutrition, ingredient, facility, shared equipment, handling and cross-contact cautions retained. No article-driven product/stock change.
+
 - [x] 2026-12-31 PM: When Memphis Gave Ice Cream Letter Grades. Local dairy inspection history and personal preference scorecard, not an item launch.
 - Item coverage ledger: existing hand-dipped service, live menu, nutrition and allergen guide, Whitten Road local card; existing vanilla bean image illustrative only. No contemporary grade, ingredient, process, food safety guarantee or stock claim. Current label, ingredient, nutrition, facility, shared equipment, handling and cross-contact cautions retained. No article-driven product data change.
 
