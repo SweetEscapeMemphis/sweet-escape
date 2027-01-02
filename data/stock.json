@@ -1,20 +1,19 @@
 {
-  "updatedAt": "2026-12-31T17:09:22.163Z",
+  "updatedAt": "2027-01-02T02:45:25.016Z",
   "scoops": [
     "amaretto-cherry",
-    "banana-pudding",
     "black-cherry",
     "butter-pecan",
     "chocolate",
     "cool-mint-cookie",
     "cotton-candy-twist",
+    "lemon-cheesecake-bar",
     "mackinac-island-fudge",
     "majestic-milky-way",
     "marion-blackberry",
     "michigan-pot-hole",
     "mocha-almond-fudge",
     "moose-tracks",
-    "o-o-oreo",
     "peanut-butter-bullseye",
     "raspberry-chip-cheesecake",
     "rush-hour",
@@ -22,6 +21,7 @@
     "spumoni",
     "strawberry-cheesecake",
     "superman",
+    "tennessee-toffee",
     "vanilla-bean",
     "chocolate-peanut-butter-cup-swirl",
     "churro",
@@ -29,8 +29,10 @@
     "dulce-de-leche",
     "mango-fiesta",
     "pistachio-with-nuts",
+    "quadruple-chocolate",
     "tiramisu",
     "bubble-gum",
+    "cotton-candy",
     "oregon-strawberry",
     "peaches-and-cream"
   ],
@@ -70,8 +72,8 @@
   ],
   "gelato": [
     "cookie-butter-speculaas",
+    "maple-roasted-butter-pecan",
     "ny-strawberry-cheesecake",
-    "traditional-cookies-cream",
     "rosanna-raspberry"
   ],
   "specialties": [
